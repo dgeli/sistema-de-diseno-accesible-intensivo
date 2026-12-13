@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Banner, TypeScale } from './blocks';
+
+<Meta title="Fundamentos/Tipografía" />
+
+<Banner title="Tipografía">
+  27 estilos de texto compartidos de Figma, todos con la familia Inter (Regular 400 y Semi Bold 600).
+</Banner>
+
+## Reglas
+
+- **La jerarquía no depende solo del tamaño o del color.** La estructura se marca con etiquetas HTML (`h1`, `h2`, `h3`…) y en orden; el estilo visual va aparte.
+- **Base de lectura: `Retomo / Body`** (16 px / 25 px). Los textos largos no usan estilos más pequeños.
+  - `Retomo / Small` (13 px) es para metadatos breves, no para párrafos.
+- **El texto se adapta.** Los tamaños se escriben en variables, sin fijar alturas a los contenedores. Así, al ampliar el texto, el contenido refluye sin cortarse (WCAG 1.4.4 y 1.4.10).
+- **Estilos de icono.** Los estilos `Icon / …` (Back, Activity, Disclosure, Check) se usan para símbolos de texto. Un símbolo que transmite información lleva una alternativa accesible; si es decorativo, `aria-hidden`.
+
+## Cómo se aplica un estilo
+
+Cada estilo da cuatro variables. Por ejemplo, `Retomo / Heading / Section` se convierte en:
+
+```css
+font-family: var(--retomo-heading-section-font-family);
+font-weight: var(--retomo-heading-section-font-weight);
+font-size: var(--retomo-heading-section-font-size);
+line-height: var(--retomo-heading-section-line-height);
+```
+
+## Escala
+
+<TypeScale />

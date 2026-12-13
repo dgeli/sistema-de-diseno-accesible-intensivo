@@ -1,0 +1,89 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Banner, RuleGrid } from './blocks';
+
+<Meta title="Fundamentos/Introducción" />
+
+<Banner title="Fundamentos y reglas compartidas">
+  Retomo · sistema de diseño accesible. Refleja la sección «02 · Fundamentos y reglas compartidas» de Figma.
+</Banner>
+
+<RuleGrid
+  rules={[
+    {
+      title: 'Color',
+      text: 'Colección «Retomo / Color»: 44 variables, incluidos colores semánticos de acción, texto, superficie, bordes y foco.',
+    },
+    {
+      title: 'Foco visible',
+      text: 'Diseño debe proporcionar un indicador de foco claramente distinguible. QA debe comprobar el contraste y verificar que ningún contenedor recorte el indicador.',
+      owners: 'Diseño, QA',
+    },
+    {
+      title: 'Tipografía',
+      text: 'Retomo incluye estilos de texto compartidos para títulos, párrafos y etiquetas. Diseño no debe utilizar solo el tamaño o el color para comunicar jerarquía o significado.',
+      owners: 'Diseño',
+    },
+    {
+      title: 'Teclado y lectura',
+      text: 'Diseño debe definir un orden lógico de navegación. El orden de Tab debe omitir los elementos no interactivos, mientras que Desarrollo debe asignar a Enter y Espacio el comportamiento apropiado para cada control HTML.',
+      owners: 'Diseño, Desarrollo',
+    },
+    {
+      title: 'Medidas',
+      text: 'La colección «Retomo / Medidas» reúne 32 variables de espaciado y geometría. Diseño debe permitir que los contenedores crezcan cuando aumenta el contenido.',
+      owners: 'Diseño',
+    },
+    {
+      title: 'Objetivos y reflujo',
+      text: 'QA debe comprobar el criterio WCAG 2.2 AA 2.5.8 (objetivos de al menos 24 × 24 CSS px o excepciones aplicables), el contraste, la ampliación y el reflujo sin pérdida de contenido.',
+      owners: 'QA',
+    },
+    {
+      title: 'Estados no solo visuales',
+      text: 'Diseño debe comunicar los estados marcado, abierto, deshabilitado, los errores y los resultados mediante información adicional al color o a los cambios de apariencia.',
+      owners: 'Diseño',
+    },
+  ]}
+/>
+
+## Fuente de verdad
+
+El diseño está en Figma, en el archivo [Retomo · página «Sistema de diseño»](https://www.figma.com/design/OUjThXVPzo0oHoNTt2yRTE/Retomo). Si el código y Figma no coinciden, se pregunta antes de cambiar nada.
+
+| Fundamento | Origen en Figma | En el código |
+| --- | --- | --- |
+| [Color · paleta y roles](?path=/docs/fundamentos-color--docs) | Colección de variables «Retomo / Color» (modo «Claro»): 36 colores base y 8 roles `semantic/color/*` | `src/tokens/tokens.ts` → `color`, `semanticColor` |
+| [Tipografía](?path=/docs/fundamentos-tipografía--docs) | 27 estilos de texto «Retomo / …» con la familia Inter | `typography` |
+| [Medidas](?path=/docs/fundamentos-medidas--docs) | Colección de variables «Retomo / Medidas» (modo «Base»): 18 espaciados, 12 radios y 2 tamaños | `measures` |
+
+La colección «Retomo / Prototipo dinámico» no forma parte del sistema: Figma la marca como «Solo prototipo Figma (no token de diseño)».
+
+## Cómo se usan los tokens
+
+**Solo se usan tokens**: nada de colores en hexadecimal, píxeles ni tamaños de letra escritos a mano.
+
+- **Mismos nombres que en Figma.** En TypeScript, el nombre es exacto (`brand/violet`). En CSS se cambian `/` y espacios por `-` y se pasa a minúsculas (`--brand-violet`).
+- **Roles antes que colores base.** Si existe un rol para la función (`semantic/color/action-default`), se usa el rol.
+- **Estilos de texto completos.** Cada estilo da cuatro variables: `-font-family`, `-font-weight`, `-font-size` y `-line-height`.
+
+```css
+.boton-primario {
+  background: var(--semantic-color-action-default);
+  color: var(--surface-white);
+  min-height: var(--size-control-md);
+  padding: var(--space-12) var(--space-20);
+  border-radius: var(--radius-control);
+  font-size: var(--retomo-control-action-font-size);
+  font-weight: var(--retomo-control-action-font-weight);
+}
+.boton-primario:hover { background: var(--semantic-color-action-hover); }
+.boton-primario:focus-visible { outline: var(--space-4) solid var(--semantic-color-focus); }
+```
+
+```ts
+import { color, cssVarRef } from '../tokens/tokens';
+
+const fondo = cssVarRef('brand/violet'); // "var(--brand-violet)"
+```
+
+`src/tokens/tokens.css` se genera desde `tokens.ts` con `npm run tokens`, y un test (`npm test`) comprueba que los dos archivos coinciden y que hay tantas variables como en Figma.

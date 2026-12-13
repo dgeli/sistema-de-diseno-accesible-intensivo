@@ -1,0 +1,232 @@
+/* Estilos de las páginas de Fundamentos. Solo tokens de Figma (src/tokens/tokens.css). */
+
+.fd {
+  font-family: var(--retomo-body-font-family);
+  color: var(--semantic-color-body-text);
+}
+
+.fd *,
+.fd *::before,
+.fd *::after {
+  box-sizing: border-box;
+}
+
+/* Encabezado violeta, como «Encabezado violeta · 02» en Figma */
+.fd-banner {
+  background: var(--brand-violet);
+  color: var(--surface-white);
+  padding: var(--space-32) var(--space-40);
+  border-radius: var(--radius-card);
+  margin-block-end: var(--space-32);
+}
+
+.fd-banner h2 {
+  margin: 0;
+  border: 0;
+  color: inherit;
+  font-family: var(--retomo-library-title-font-family);
+  font-size: var(--retomo-library-title-font-size);
+  font-weight: var(--retomo-library-title-font-weight);
+  line-height: var(--retomo-library-title-line-height);
+}
+
+.fd-banner-text,
+.fd-banner-text p {
+  margin: var(--space-8) 0 0;
+  color: inherit;
+  font-size: var(--retomo-body-introduction-font-size);
+}
+
+/* Reglas compartidas en dos columnas, como en Figma */
+.fd-rules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--size-control-md) * 7)), 1fr));
+  gap: var(--space-24) var(--space-40);
+}
+
+.fd-rule h3 {
+  margin: 0 0 var(--space-8);
+  font-size: var(--retomo-h3-font-size);
+  font-weight: var(--retomo-h3-font-weight);
+  line-height: var(--retomo-h3-line-height);
+}
+
+.fd-rule p {
+  margin: 0;
+  font-size: var(--retomo-label-font-size);
+  line-height: var(--retomo-label-line-height);
+}
+
+.fd-rule .fd-owner {
+  display: inline-block;
+  margin-block-start: var(--space-8);
+  padding: var(--space-4) var(--space-10);
+  border-radius: var(--radius-pill);
+  background: var(--surface-lavender);
+  color: var(--text-secondary);
+  font-size: var(--retomo-small-font-size);
+}
+
+/* Paleta */
+.fd-group {
+  margin-block-end: var(--space-40);
+}
+
+.fd-group-title {
+  margin: 0 0 var(--space-16);
+  font-size: var(--retomo-h2-font-size);
+  font-weight: var(--retomo-h2-font-weight);
+  line-height: var(--retomo-h2-line-height);
+}
+
+.fd-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--size-control-md) * 6)), 1fr));
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fd-card {
+  border: thin solid var(--border-card);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--surface-white);
+}
+
+.fd-swatch {
+  height: calc(var(--size-control-md) * 2);
+  border-block-end: thin solid var(--separator-header);
+}
+
+.fd-card-body {
+  padding: var(--space-12) var(--space-16) var(--space-16);
+  display: grid;
+  gap: var(--space-4);
+  font-size: var(--retomo-small-font-size);
+  line-height: var(--retomo-small-line-height);
+}
+
+.fd-card-title {
+  font-size: var(--retomo-label-font-size);
+  font-weight: var(--retomo-body-emphasis-font-weight);
+}
+
+.fd-muted {
+  color: var(--semantic-color-subtle-text);
+}
+
+.fd-code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: var(--retomo-small-font-size);
+  background: var(--surface-soft);
+  border-radius: var(--radius-checkbox);
+  padding: 0 var(--space-4);
+  white-space: nowrap;
+}
+
+.fd-contrast {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-8) 0 0;
+  padding: var(--space-8) 0 0;
+  border-block-start: thin solid var(--separator-header);
+}
+
+.fd-contrast div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.fd-contrast dt,
+.fd-contrast dd {
+  margin: 0;
+}
+
+.fd-note {
+  margin: var(--space-4) 0 0;
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-control);
+  background: var(--status-progress-bg);
+  color: var(--status-progress-text);
+  border-inline-start: var(--space-4) solid var(--status-progress-border);
+}
+
+/* Tablas (roles, tipografía, medidas) */
+.fd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--retomo-label-font-size);
+  line-height: var(--retomo-label-line-height);
+}
+
+.fd-table caption {
+  text-align: start;
+  padding-block-end: var(--space-12);
+  color: var(--semantic-color-subtle-text);
+}
+
+.fd-table th,
+.fd-table td {
+  text-align: start;
+  vertical-align: middle;
+  padding: var(--space-12);
+  border-block-end: thin solid var(--separator-header);
+}
+
+.fd-table th[scope='col'] {
+  background: var(--surface-soft);
+  font-weight: var(--retomo-body-emphasis-font-weight);
+}
+
+.fd-chip {
+  display: inline-block;
+  width: var(--size-target-min);
+  height: var(--size-target-min);
+  border-radius: var(--radius-control);
+  border: thin solid var(--border-default);
+  vertical-align: middle;
+}
+
+/* Medidas */
+.fd-bar {
+  display: block;
+  height: var(--space-16);
+  background: var(--brand-violet);
+  border-radius: var(--radius-checkbox);
+}
+
+.fd-radius {
+  display: block;
+  width: calc(var(--size-control-md) * 2);
+  height: var(--size-control-md);
+  background: var(--surface-lavender);
+  border: thin solid var(--border-default);
+}
+
+.fd-size {
+  display: grid;
+  place-items: center;
+  background: var(--brand-violet-light);
+  border: thin dashed var(--border-strong);
+  color: var(--text-primary);
+  font-size: var(--retomo-small-font-size);
+}
+
+/* Tipografía */
+.fd-specimen {
+  margin: 0;
+  color: var(--semantic-color-body-text);
+}
+
+.fd dt {
+  font-style: normal;
+  font-weight: var(--retomo-body-font-weight);
+}
+
+.fd-table-wrap {
+  overflow-x: auto;
+  margin-block-end: var(--space-24);
+}
