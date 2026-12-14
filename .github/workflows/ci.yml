@@ -1,5 +1,5 @@
 # Revisa cada pull request y cada cambio en main:
-# tipos, lint, tests de tokens y tests de historias de Storybook (con accesibilidad).
+# tipos, lint (oxlint y regla «solo tokens»), tests de tokens y tests de historias de Storybook (con accesibilidad).
 name: CI
 
 on:
@@ -36,7 +36,7 @@ jobs:
       - name: Comprobar tipos
         run: npx tsc -b
 
-      - name: Lint
+      - name: Lint (oxlint y regla «solo tokens»)
         run: npm run lint
 
       - name: Tests (tokens e historias de Storybook)
