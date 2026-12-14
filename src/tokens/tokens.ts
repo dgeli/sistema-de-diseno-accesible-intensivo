@@ -21,6 +21,8 @@ export type FigmaScope =
   | 'TEXT_FILL'
   | 'STROKE_COLOR'
   | 'GAP'
+  | 'STROKE_FLOAT'
+  | 'EFFECT_FLOAT'
   | 'CORNER_RADIUS'
   | 'WIDTH_HEIGHT';
 
@@ -161,8 +163,11 @@ export const semanticColor: SemanticColorToken[] = [
   s('semantic/color/info-surface', 'surface/soft'),
 ];
 
-const m = (name: string, value: number): MeasureToken => {
+const m = (name: string, value: number, description?: string): MeasureToken => {
   const group = name.split('/')[0];
+  if (group === 'border') return { name, value, scopes: ['STROKE_FLOAT'], description: description ?? '' };
+  if (group === 'focus') return { name, value, scopes: ['EFFECT_FLOAT'], description: description ?? '' };
+  if (group === 'size' && description) return { name, value, scopes: ['WIDTH_HEIGHT'], description };
   if (group === 'space') return { name, value, scopes: ['GAP'], description: D_SPACE };
   if (group === 'radius') return { name, value, scopes: ['CORNER_RADIUS'], description: D_RADIUS };
   return { name, value, scopes: ['WIDTH_HEIGHT'], description: D_SIZE };
@@ -202,6 +207,14 @@ export const measures: MeasureToken[] = [
   m('radius/inner-panel', 17),
   m('radius/search-area', 22),
   m('radius/outer-panel', 23),
+  m('space/3', 3),
+  m('space/5', 5),
+  m('space/11', 11),
+  m('size/step-number', 26, 'Ancho de la columna del número de paso (Paso / Casilla y etiqueta).'),
+  m('size/step-row-min', 36, 'Altura mínima de una fila de paso (Paso / Casilla y etiqueta).'),
+  m('border/width-default', 1.4, 'Grosor de borde de los controles en reposo y deshabilitados.'),
+  m('border/width-strong', 2, 'Grosor de borde de los controles con hover o foco.'),
+  m('focus/ring-width', 5, 'Grosor del anillo exterior de foco (semantic/color/focus).'),
 ];
 
 const WEIGHT: Record<string, number> = { Regular: 400, 'Semi Bold': 600, Bold: 700 };

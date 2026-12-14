@@ -23,6 +23,8 @@ const SCOPE_LABEL: Record<FigmaScope, string> = {
   GAP: 'Separación (gap)',
   CORNER_RADIUS: 'Radio de esquina',
   WIDTH_HEIGHT: 'Ancho y alto',
+  STROKE_FLOAT: 'Grosor de borde',
+  EFFECT_FLOAT: 'Efectos (sombra, anillo)',
 };
 
 const scopeText = (scopes: FigmaScope[]) => scopes.map((s) => SCOPE_LABEL[s]).join(', ');
@@ -259,10 +261,12 @@ export function TypeScale({ sample = 'Retoma tus actividades paso a paso' }: { s
 
 /* ---------- Medidas ---------- */
 
-type MeasureGroup = 'space' | 'radius' | 'size';
+type MeasureGroup = 'space' | 'radius' | 'size' | 'grosor';
+
+const GRUPOS: Record<MeasureGroup, string[]> = { space: ['space/'], radius: ['radius/'], size: ['size/'], grosor: ['border/', 'focus/'] };
 
 const sortedMeasures = (group: MeasureGroup) =>
-  measures.filter((t) => t.name.startsWith(`${group}/`)).sort((a, b) => a.value - b.value);
+  measures.filter((t) => GRUPOS[group].some((p) => t.name.startsWith(p))).sort((a, b) => a.value - b.value);
 
 export function MeasureTable({ group }: { group: MeasureGroup }) {
   const tokens = sortedMeasures(group);
@@ -270,6 +274,7 @@ export function MeasureTable({ group }: { group: MeasureGroup }) {
     space: 'Espaciados (space/*), de menor a mayor. La barra muestra el valor a escala ×4.',
     radius: 'Radios de esquina (radius/*), de menor a mayor.',
     size: 'Tamaños de controles y superficies de interacción (size/*).',
+    grosor: 'Grosores de borde (border/width-*) y del anillo de foco (focus/ring-width).',
   }[group];
   return (
     <div className="sb-unstyled fd fd-table-wrap" role="region" aria-label={caption} tabIndex={0}>
@@ -297,6 +302,9 @@ export function MeasureTable({ group }: { group: MeasureGroup }) {
               )}
               {group === 'radius' && (
                 <span className="fd-radius" style={{ borderRadius: cssVarRef(tok.name) }} aria-hidden="true" />
+              )}
+              {group === 'grosor' && (
+                <span className="fd-stroke" style={{ borderBlockStartWidth: cssVarRef(tok.name) }} aria-hidden="true" />
               )}
               {group === 'size' && (
                 <span
