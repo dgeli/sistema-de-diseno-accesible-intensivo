@@ -1,0 +1,121 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import { Banner, RuleGrid } from '../../../foundations/blocks';
+import { CriteriosWcag, OrigenFigma, PruebasManuales, TablaAtributos, TablaTeclado } from '../../docs/bloques';
+import * as Historias from './RetomoSistema.stories';
+import contrato from './RetomoSistema.a11y.json';
+
+<Meta of={Historias} />
+
+<Banner title="Botón / Retomo · sistema">
+  El botón de Retomo. Ejecuta una acción, como retomar una actividad, buscar o guardar los pasos.
+</Banner>
+
+<OrigenFigma contrato={contrato} />
+
+## Cuándo usarlo
+
+Para una acción en la misma pantalla: enviar un formulario, confirmar o abrir un paso. El **Primario** es la acción principal de la pantalla y debe haber uno. El **Secundario** es para las acciones de apoyo.
+
+## Cuándo no usarlo
+
+Para ir a otra página se usa un enlace. Un estado que se queda activado (encendido o apagado, seleccionado) no se hace con este botón, sino con un conmutador o con «Filtro / Selección semántica».
+
+## Variantes
+
+Una historia por variante de Figma, con el mismo nombre. Hover, foco y presionado no son props: son `:hover`, `:focus-visible` y `:active`, forzados en estas historias.
+
+### Primario
+
+<Canvas of={Historias.PrimarioNormal} />
+
+<Canvas of={Historias.PrimarioHover} />
+
+<Canvas of={Historias.PrimarioFoco} />
+
+<Canvas of={Historias.PrimarioPresionado} />
+
+<Canvas of={Historias.PrimarioDeshabilitado} />
+
+### Secundario
+
+<Canvas of={Historias.SecundarioNormal} />
+
+<Canvas of={Historias.SecundarioHover} />
+
+<Canvas of={Historias.SecundarioFoco} />
+
+<Canvas of={Historias.SecundarioPresionado} />
+
+<Canvas of={Historias.SecundarioDeshabilitado} />
+
+### Nombre accesible y etiqueta larga
+
+Cuando la etiqueta sola no basta, `nombreAccesible` añade contexto, pero siempre empezando por la etiqueta visible. El botón crece con la etiqueta.
+
+<Canvas of={Historias.ConNombreAccesible} />
+
+<Canvas of={Historias.EtiquetaLarga} />
+
+## Propiedades
+
+| En Figma | En código |
+| --- | --- |
+| `Etiqueta` | `etiqueta` |
+| `Tipo` | `tipo`: `'Primario'` (por defecto) o `'Secundario'` |
+| `Estado` | `deshabilitado`; hover, foco y presionado, con CSS |
+| `Nombre accesible · handoff` | `nombreAccesible`, solo si hace falta |
+| — | `type` (`'button'` por defecto, `'submit'` en formularios) y `onClick` |
+
+<Controls of={Historias.PrimarioNormal} />
+
+## Accesibilidad
+
+<RuleGrid
+  rules={[
+    {
+      title: 'Botón nativo',
+      text: 'Un <button>: Enter, Espacio y foco sin role ni tabindex. type="button" por defecto.',
+      owners: 'Desarrollo',
+    },
+    {
+      title: 'Foco distinto del hover',
+      text: 'Borde de 4 px en semantic/color/focus con :focus-visible. En modo de contraste forzado se ve un outline.',
+      owners: 'Diseño, Desarrollo, QA',
+    },
+    {
+      title: 'Deshabilitado con motivo',
+      text: 'Solo cuando la acción no se puede hacer, y explicando por qué en la pantalla. Un botón deshabilitado no recibe el foco.',
+      owners: 'Diseño',
+    },
+  ]}
+/>
+
+### Patrón
+
+Patrón **Button** de la APG, con el `<button>` nativo. El nombre accesible es la etiqueta. «Presionado» es el estado momentáneo mientras se pulsa (`:active`): no es un conmutador y no lleva `aria-pressed`.
+
+### Teclado
+
+<TablaTeclado contrato={contrato} />
+
+### Semántica
+
+<TablaAtributos contrato={contrato} />
+
+### Criterios WCAG 2.2
+
+<CriteriosWcag contrato={contrato} />
+
+### Pruebas manuales pendientes
+
+<PruebasManuales contrato={contrato} />
+
+## Uso en código
+
+```tsx
+import { Boton } from './componentes/Boton/RetomoSistema/RetomoSistema';
+
+<Boton etiqueta="Retomar" onClick={retomar} />
+<Boton etiqueta="Elige una actividad" tipo="Secundario" onClick={volver} />
+<Boton etiqueta="Buscar" type="submit" />
+```

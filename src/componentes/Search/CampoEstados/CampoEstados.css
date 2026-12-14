@@ -1,0 +1,96 @@
+/* Search / Campo · estados (Figma 112:127) y ficha 03. Solo tokens. */
+
+.retomo-search__formulario {
+  margin: 0;
+}
+
+/* Etiqueta visible siempre («Retomo / Label / Large» en text/primary). */
+.retomo-search__etiqueta {
+  display: block;
+  margin-block-end: var(--space-15);
+  font-family: var(--retomo-label-large-font-family);
+  font-weight: var(--retomo-label-large-font-weight);
+  font-size: var(--retomo-label-large-font-size);
+  line-height: var(--retomo-label-large-line-height);
+  color: var(--text-primary);
+}
+
+/* Campo y botón en fila; a 320 px el botón pasa debajo (1.4.10). */
+.retomo-search__fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-18);
+}
+
+/* Campo «Normal». El borde base es de 1,4 px; los más gruesos se suman por dentro
+   con box-shadow, así el texto no se mueve. */
+.retomo-search__campo {
+  flex: 1 1 calc(var(--size-control-md) * 4);
+  min-inline-size: 0;
+  min-block-size: var(--size-field-min);
+  margin: 0;
+  padding: 0 var(--space-15);
+  border: var(--border-width-default) solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface-white);
+  color: var(--text-secondary);
+  font-family: var(--retomo-body-font-family);
+  font-weight: var(--retomo-body-font-weight);
+  font-size: var(--retomo-body-font-size);
+  line-height: var(--retomo-body-line-height);
+  appearance: none;
+}
+
+/* «Con texto»: borde de 2 px en semantic/color/border-control. */
+.retomo-search[data-con-texto] .retomo-search__campo {
+  border-color: var(--semantic-color-border-control);
+  box-shadow: inset 0 0 0 calc(var(--border-width-strong) - var(--border-width-default)) var(--semantic-color-border-control);
+}
+
+/* «Hover»: fondo lavanda y borde de 2 px. */
+.retomo-search__campo:hover:enabled {
+  background: var(--surface-lavender);
+  border-color: var(--semantic-color-border-control);
+  box-shadow: inset 0 0 0 calc(var(--border-width-strong) - var(--border-width-default)) var(--semantic-color-border-control);
+}
+
+/* «Foco»: borde de 3 px en semantic/color/focus; gana a hover y a «Con texto». */
+.retomo-search .retomo-search__campo:focus-visible {
+  border-color: var(--semantic-color-focus);
+  box-shadow: inset 0 0 0 calc(var(--border-width-focus) - var(--border-width-default)) var(--semantic-color-focus);
+  /* Solo se ve en el modo de contraste forzado, donde box-shadow no se pinta. */
+  outline: var(--border-width-strong) solid transparent;
+  outline-offset: var(--border-width-strong);
+}
+
+/* «Deshabilitado». */
+.retomo-search__campo:disabled {
+  background: var(--surface-lavender);
+  border-color: var(--semantic-color-border-control);
+  cursor: not-allowed;
+}
+
+/* Instrucción permanente («Retomo / Body» en text/primary). */
+.retomo-search__ayuda {
+  margin: var(--space-9) 0 0;
+  font-family: var(--retomo-body-font-family);
+  font-weight: var(--retomo-body-font-weight);
+  font-size: var(--retomo-body-font-size);
+  line-height: var(--retomo-body-line-height);
+  color: var(--text-primary);
+}
+
+/* Región de estado: siempre en el DOM; vacía no ocupa sitio. */
+.retomo-search__estado {
+  margin: var(--space-16) 0 0;
+  font-family: var(--retomo-status-counter-font-family);
+  font-weight: var(--retomo-status-counter-font-weight);
+  font-size: var(--retomo-status-counter-font-size);
+  line-height: var(--retomo-status-counter-line-height);
+  color: var(--text-primary);
+}
+
+.retomo-search__estado:empty {
+  margin: 0;
+}

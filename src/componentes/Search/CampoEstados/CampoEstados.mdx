@@ -1,0 +1,136 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import { Banner, RuleGrid } from '../../../foundations/blocks';
+import { CriteriosWcag, OrigenFigma, PruebasManuales, TablaAtributos, TablaTeclado } from '../../docs/bloques';
+import * as Historias from './CampoEstados.stories';
+import contrato from './CampoEstados.a11y.json';
+
+<Meta of={Historias} />
+
+<Banner title="Search / Campo · estados">
+  Search de Retomo: sirve para encontrar una actividad escribiendo palabras clave o su nombre, y lanzar la búsqueda con «Buscar».
+</Banner>
+
+<OrigenFigma contrato={contrato} />
+
+## Cuándo usarlo
+
+Cuando hay varias actividades y a la persona le cuesta encontrar una entre todas. En Retomo aparece en la pantalla «Elige una actividad».
+
+## Cuándo no usarlo
+
+Si la lista es corta y todas las actividades se reconocen de un vistazo, no hace falta: basta con la lista.
+
+## Anatomía
+
+<Canvas of={Historias.ConTexto} />
+
+1. **Etiqueta** «Busca una actividad»: visible siempre y asociada al campo.
+2. **Campo** `type="search"`, sin placeholder.
+3. **Ayuda** permanente bajo el campo: «Puedes buscar por palabras clave o por el nombre de una actividad.», enlazada con `aria-describedby`.
+4. **Botón «Buscar»**: el [Botón](?path=/docs/componentes-boton-retomosistema--docs) primario, de tipo `submit`.
+5. **Región de estado**: está en la página desde el principio, vacía. La pantalla escribe en ella el número de resultados.
+
+## Variantes
+
+Una por cada valor de «Estado» en Figma, con el mismo nombre. «Con texto» sale del valor del campo; hover y foco se hacen con CSS y aquí están forzados.
+
+### Normal
+
+<Canvas of={Historias.Normal} />
+
+### Hover
+
+<Canvas of={Historias.Hover} />
+
+### Foco
+
+<Canvas of={Historias.Foco} />
+
+### Con texto
+
+<Canvas of={Historias.ConTexto} />
+
+### Deshabilitado
+
+Solo cuando de verdad no se puede buscar, y explicando por qué en la pantalla.
+
+<Canvas of={Historias.Deshabilitado} />
+
+## Comportamiento y resultados
+
+Escribir no cambia la lista ni anuncia nada: la búsqueda se hace al pulsar Enter o «Buscar». Con el campo vacío se muestran todas las actividades. La región de estado dice cuántas hay: «1 actividad encontrada», «4 actividades encontradas».
+
+<Canvas of={Historias.Resultados} />
+
+Si no hay coincidencias, la pantalla lo dice con texto y ofrece «Mostrar todas las actividades». Ese botón vacía la búsqueda y devuelve el foco al campo.
+
+<Canvas of={Historias.SinCoincidencias} />
+
+## Propiedades
+
+| En Figma o en la ficha | En código |
+| --- | --- |
+| `Contenido` | `contenidoInicial` |
+| `Estado` | `deshabilitado`; «Con texto», del valor; hover y foco, con CSS |
+| Etiqueta, ayuda y botón | `etiqueta`, `ayuda` y `textoBoton` (por defecto, los textos de la ficha) |
+| Región «Buscar actividades» | `nombreRegion` |
+| Contador de resultados | `mensajeResultados` |
+| — | `onBuscar(consulta)`, `id` y `ref` (al campo) |
+
+<Controls of={Historias.Normal} />
+
+## Accesibilidad
+
+<RuleGrid
+  rules={[
+    {
+      title: 'Etiqueta y ayuda siempre visibles',
+      text: 'Con label for/id y aria-describedby; sin placeholder. Se ven con el campo vacío y mientras se escribe.',
+      owners: 'Diseño, Desarrollo',
+    },
+    {
+      title: 'Buscar solo al enviar',
+      text: 'Ni resultados ni anuncios al escribir. Enter y «Buscar» hacen lo mismo y el foco no se mueve.',
+      owners: 'Desarrollo, QA',
+    },
+    {
+      title: 'Resultados anunciados',
+      text: 'Una región role="status" presente desde el principio anuncia el número de resultados, una sola vez.',
+      owners: 'Desarrollo, QA',
+    },
+  ]}
+/>
+
+### Patrón
+
+La APG no tiene un patrón para un campo de búsqueda sin sugerencias (Combobox es para campos con lista emergente). Search se hace con controles nativos dentro de un punto de referencia de búsqueda (**Landmarks · Search**: `form role="search"` con nombre). El botón sigue el patrón **Button**.
+
+### Teclado
+
+<TablaTeclado contrato={contrato} />
+
+### Semántica
+
+<TablaAtributos contrato={contrato} />
+
+### Criterios WCAG 2.2
+
+<CriteriosWcag contrato={contrato} />
+
+### Pruebas manuales pendientes
+
+<PruebasManuales contrato={contrato} />
+
+## Uso en código
+
+```tsx
+import { Search } from './componentes/Search/CampoEstados/CampoEstados';
+
+const campo = useRef<HTMLInputElement>(null);
+
+<Search
+  ref={campo}
+  onBuscar={(consulta) => setConsulta(consulta)}
+  mensajeResultados={consulta === null ? '' : `${n} actividades encontradas`}
+/>
+```

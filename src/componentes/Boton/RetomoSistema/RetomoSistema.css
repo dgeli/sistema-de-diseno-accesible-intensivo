@@ -1,0 +1,85 @@
+/* Botón / Retomo · sistema (Figma 102:135). Solo tokens. */
+
+/* Ancho según la etiqueta y alto mínimo de 48: crece con el texto (1.4.12, 2.5.8). */
+.retomo-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--size-control-md);
+  margin: 0;
+  padding: 0 var(--space-14);
+  border: var(--border-width-strong) solid;
+  border-radius: var(--radius-control);
+  font-family: var(--retomo-control-action-font-family);
+  font-weight: var(--retomo-control-action-font-weight);
+  font-size: var(--retomo-control-action-font-size);
+  line-height: var(--retomo-control-action-line-height);
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+/* «Foco»: borde de 4 px en semantic/color/focus; fondo y etiqueta no cambian. El borde
+   base se queda y el resto se suma por dentro, así la etiqueta no se mueve. */
+.retomo-boton:focus-visible {
+  border-color: var(--semantic-color-focus);
+  box-shadow: inset 0 0 0 calc(var(--border-width-focus-control) - var(--border-width-strong)) var(--semantic-color-focus);
+  /* Solo se ve en el modo de contraste forzado, donde box-shadow no se pinta. */
+  outline: var(--border-width-strong) solid transparent;
+  outline-offset: var(--border-width-strong);
+}
+
+/* Primario */
+.retomo-boton--primario {
+  background: var(--semantic-color-action-default);
+  border-color: var(--semantic-color-action-default);
+  color: var(--semantic-color-surface);
+}
+
+.retomo-boton--primario:hover {
+  background: var(--semantic-color-action-hover);
+  border-color: var(--semantic-color-action-hover);
+}
+
+.retomo-boton--primario:active {
+  background: var(--semantic-color-action-hover);
+  border-color: var(--semantic-color-focus);
+}
+
+/* Secundario */
+.retomo-boton--secundario {
+  background: var(--semantic-color-surface);
+  border-color: var(--semantic-color-action-default);
+  color: var(--semantic-color-action-hover);
+}
+
+.retomo-boton--secundario:hover {
+  background: var(--brand-violet-light);
+}
+
+.retomo-boton--secundario:active {
+  background: var(--surface-lavender);
+  border-color: var(--semantic-color-focus);
+}
+
+/* Foco por encima de hover y presionado. */
+.retomo-boton--primario:focus-visible,
+.retomo-boton--secundario:focus-visible {
+  border-color: var(--semantic-color-focus);
+}
+
+/* «Deshabilitado» */
+.retomo-boton:disabled {
+  border-color: var(--border-default);
+  color: var(--semantic-color-subtle-text);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.retomo-boton--primario:disabled {
+  background: var(--brand-violet-light);
+}
+
+.retomo-boton--secundario:disabled {
+  background: var(--surface-lavender);
+}
