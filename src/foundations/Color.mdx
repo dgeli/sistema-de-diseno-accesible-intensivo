@@ -1,0 +1,30 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Banner, ColorPalette, RoleTable } from './blocks';
+
+<Meta title="Fundamentos/Color" />
+
+<Banner title="Color">
+  Colección «Retomo / Color» de Figma, modo «Claro»: 36 colores base (paleta) y 8 roles semánticos.
+</Banner>
+
+## Cómo leer esta página
+
+- **Paleta.** Son los valores base, agrupados por familia. Cada tarjeta muestra:
+  - el nombre de Figma, su variable CSS y su valor;
+  - dónde se puede usar según Figma («Uso en Figma»: texto, relleno o borde);
+  - el contraste calculado frente al fondo blanco (`surface/white`) y frente al texto principal (`text/primary`).
+- **Alias en la paleta.** Algunos colores base son alias de otro en Figma: por ejemplo, `border/card` es alias de `border/default`. En CSS se escriben como `var(--border-default)`, así que al cambiar el color base cambian todos.
+  - Si dos colores comparten valor sin ser alias, la tarjeta lo avisa con «Mismo valor que…».
+- **Roles.** Son alias con significado (`semantic/color/*`). Siempre que exista un rol para la función, el código usa el rol.
+- **Umbrales WCAG 2.2.**
+  - Texto normal: 4,5:1 (AA) y 7:1 (AAA).
+  - Texto grande, iconos y bordes que transmiten información: 3:1.
+- **Estados.** El color nunca es la única señal de un estado. Siempre lo acompaña un texto, un icono o un cambio de forma.
+
+## Roles
+
+<RoleTable />
+
+## Paleta
+
+<ColorPalette />

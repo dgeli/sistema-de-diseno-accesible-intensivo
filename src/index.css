@@ -1,0 +1,25 @@
+/* Estilos base de Retomo. Solo tokens: ver src/tokens/tokens.css (generado desde Figma). */
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/600.css';
+@import './tokens/tokens.css';
+
+:root {
+  font-family: var(--retomo-body-font-family);
+  font-weight: var(--retomo-body-font-weight);
+  font-size: var(--retomo-body-font-size);
+  line-height: var(--retomo-body-line-height);
+  color: var(--semantic-color-body-text);
+  background: var(--semantic-color-surface);
+  color-scheme: light;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: var(--space-4) solid var(--semantic-color-focus);
+  outline-offset: var(--space-4);
+}
