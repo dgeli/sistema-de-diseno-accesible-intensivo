@@ -228,10 +228,6 @@
     {
       "punto": "Estilo de hover",
       "motivo": "Figma no tiene variantes de hover (la descripción que las nombraba se ha corregido): solo cursor de mano."
-    },
-    {
-      "punto": "Sombra morada de 5 px en las variantes con foco",
-      "motivo": "El efecto existe en Figma con un color fuera de tokens (#66136f), pero no se ve en el render: se implementa lo que se ve, el borde de 3 px."
     }
   ],
   "tokensQueFaltan": [],
