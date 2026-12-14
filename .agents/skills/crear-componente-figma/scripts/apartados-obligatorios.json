@@ -1,0 +1,5 @@
+{
+  "Diseño": ["Cuándo usarlo", "Cuándo no usarlo", "Anatomía", "Comportamiento", "Estados", "Consideraciones de accesibilidad"],
+  "Desarrollo": ["Semántica HTML", "Implementación de la interacción", "Ejemplo de implementación"],
+  "QA": ["Teclado y foco", "Semántica y tecnologías asistivas", "Comportamiento", "Estados visuales y adaptabilidad", "Métodos de verificación"]
+}

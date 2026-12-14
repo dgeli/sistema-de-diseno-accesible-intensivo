@@ -26,3 +26,4 @@ Archivo de Figma: https://www.figma.com/design/OUjThXVPzo0oHoNTt2yRTE/Retomo (p�
   - En CSS (`src/tokens/tokens.css`) el nombre es el mismo cambiando `/` y espacios por `-` y en minúsculas, por ejemplo `--brand-violet` o `--retomo-h1-font-size`. Ese archivo se genera con `npm run tokens`; no se edita a mano.
 - Solo se usan tokens: nada de valores en crudo ni medidas escritas a mano.
 - Si el código y Figma no coinciden, pregunta antes de cambiar nada.
+- Para crear una componente nueva en Figma, con su ficha de documentación, usa la skill `/crear-componente-figma`.
