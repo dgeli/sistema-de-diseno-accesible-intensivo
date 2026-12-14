@@ -1,0 +1,92 @@
+/* Ayuda / Acordeón interactivo (Figma 101:170). Solo tokens. */
+
+/* Tarjeta: ancho fluido y sin alturas fijas; crece con el texto (1.4.10, 1.4.12). */
+.retomo-acordeon {
+  padding: var(--space-16) var(--space-12) var(--space-23);
+  background: var(--surface-white);
+  border: var(--border-width-default) solid var(--border-accordion);
+  border-radius: var(--radius-control);
+}
+
+/* «Expandido»: relleno inferior de 20 y separación de 18 entre pregunta y respuesta. */
+.retomo-acordeon:has(.retomo-acordeon__boton[aria-expanded='true']) {
+  padding-block-end: var(--space-20);
+}
+
+/* «… con foco»: borde de 3 px en toda la tarjeta. El borde base se queda y el resto se
+   suma por dentro, así el contenido no se mueve. */
+.retomo-acordeon:has(.retomo-acordeon__boton:focus-visible) {
+  border-color: var(--semantic-color-focus);
+  box-shadow: inset 0 0 0 calc(var(--border-width-focus) - var(--border-width-default)) var(--semantic-color-focus);
+}
+
+.retomo-acordeon__encabezado {
+  margin: 0;
+}
+
+/* El botón es la fila de la pregunta: todo su ancho es objetivo (2.5.8). */
+.retomo-acordeon__boton {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  inline-size: 100%;
+  min-block-size: var(--size-accordion-row-min);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: start;
+  color: var(--text-primary);
+  font-family: var(--retomo-accordion-question-font-family);
+  font-weight: var(--retomo-accordion-question-font-weight);
+  font-size: var(--retomo-accordion-question-font-size);
+  line-height: var(--retomo-accordion-question-line-height);
+  cursor: pointer;
+}
+
+/* El foco se dibuja en la tarjeta. Este outline transparente solo se ve en el modo de
+   contraste forzado, donde box-shadow no se pinta. */
+.retomo-acordeon__boton:focus-visible {
+  outline: var(--border-width-focus) solid transparent;
+  outline-offset: 0;
+}
+
+.retomo-acordeon__pregunta {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* + / − (estilo «Retomo / Icon / Disclosure»): solo visual, aria-hidden. */
+.retomo-acordeon__indicador {
+  flex: none;
+  font-family: var(--retomo-icon-disclosure-font-family);
+  font-weight: var(--retomo-icon-disclosure-font-weight);
+  font-size: var(--retomo-icon-disclosure-font-size);
+  line-height: var(--retomo-icon-disclosure-line-height);
+  color: var(--brand-violet-hover);
+}
+
+/* Panel: sin display propio, para que hidden lo oculte de la vista, del árbol
+   accesible y del orden de Tab. */
+.retomo-acordeon__panel {
+  margin-block-start: var(--space-18);
+  font-family: var(--retomo-body-font-family);
+  font-weight: var(--retomo-body-font-weight);
+  font-size: var(--retomo-body-font-size);
+  line-height: var(--retomo-body-line-height);
+  color: var(--semantic-color-body-text);
+  overflow-wrap: anywhere;
+}
+
+.retomo-acordeon__panel > :first-child {
+  margin-block-start: 0;
+}
+
+.retomo-acordeon__panel > :last-child {
+  margin-block-end: 0;
+}
+
+.retomo-acordeon__panel a {
+  color: var(--semantic-color-action-default);
+}

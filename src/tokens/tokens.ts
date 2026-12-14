@@ -215,6 +215,9 @@ export const measures: MeasureToken[] = [
   m('border/width-default', 1.4, 'Grosor de borde de los controles en reposo y deshabilitados.'),
   m('border/width-strong', 2, 'Grosor de borde de los controles con hover o foco.'),
   m('focus/ring-width', 5, 'Grosor del anillo exterior de foco (semantic/color/focus).'),
+  m('space/23', 23),
+  m('size/accordion-row-min', 46, 'Altura mínima de la fila de pregunta (Ayuda / Acordeón interactivo).'),
+  m('border/width-focus', 3, 'Grosor del borde de foco de las tarjetas (Ayuda / Acordeón interactivo).'),
 ];
 
 const WEIGHT: Record<string, number> = { Regular: 400, 'Semi Bold': 600, Bold: 700 };
