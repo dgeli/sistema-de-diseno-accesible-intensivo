@@ -25,6 +25,9 @@ Archivo de Figma: https://www.figma.com/design/OUjThXVPzo0oHoNTt2yRTE/Retomo (p�
   - En TypeScript (`src/tokens/tokens.ts`) los tokens llevan el nombre exacto de Figma, por ejemplo `brand/violet`.
   - En CSS (`src/tokens/tokens.css`) el nombre es el mismo cambiando `/` y espacios por `-` y en minúsculas, por ejemplo `--brand-violet` o `--retomo-h1-font-size`. Ese archivo se genera con `npm run tokens`; no se edita a mano.
 - Solo se usan tokens: nada de valores en crudo ni medidas escritas a mano.
+  - Se comprueba solo, con `scripts/comprobar-tokens.ts`. Revisa los `.css`, los estilos en línea (`style={{…}}`, `style="…"`, `<style>`) y las cadenas de color de `.tsx`/`.ts`/`.mdx` en `src/` y `.storybook/`. No admite colores (`#hex`, `rgb()`, `hsl()`, `oklch()`, nombres como `white`), ni medidas con unidad (`px`, `rem`, `em`, `%` en espaciados…), ni números en `style={{}}` (React los convierte en px), ni peso o interlineado escritos a mano. Sí admite `0`, `auto`, `transparent`, `currentColor`, `inherit` y multiplicadores como `calc(var(--size-control-md) * 6)`.
+  - En Claude Code, los hooks de `.claude/settings.json` lo ejecutan tras cada edición, no dejan terminar con valores sin token y bloquean editar `src/tokens/tokens.css` a mano. Para el resto de agentes y personas, lo comprueban `npm run lint` y la CI.
+  - Ejecútalo con `npm run lint:tokens`. El error dice qué token usar. Si no hay token para ese valor, no lo inventes ni busques cómo saltarte la regla: pregunta.
 - Si el código y Figma no coinciden, pregunta antes de cambiar nada.
 - Para crear una componente nueva en Figma, con su ficha de documentación, usa la skill `/crear-componente-figma`.
 - Para pasar una componente de Figma a código (React, historias y documentación en Storybook), usa la skill `/crear-componente-codigo`. Antes de escribir código, busca su patrón en la APG y escribe el contrato de accesibilidad, que la persona tiene que aprobar.
