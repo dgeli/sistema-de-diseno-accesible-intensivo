@@ -60,7 +60,7 @@ Sigue [patron-apg.md](references/patron-apg.md):
 - Elemento nativo del contrato, en una componente React con props tipadas ([nombres.md](references/nombres.md)).
 - CSS en `<Nombre>.css`, importado desde el `.tsx`. Solo `var(--…)`. Los estados visuales van con pseudoclases reales (`:hover`, `:focus-visible`, `:active`, `:checked`, `:disabled`), **nunca con props de estado visual**. Así el addon de pseudoestados puede forzarlos en las historias.
 - El foco visible tiene que coincidir con Figma, tener contraste de 3:1 y no quedar recortado (`overflow`).
-- Objetivo de al menos 24 × 24 CSS px (2.5.8), o la excepción anotada en el contrato.
+- Objetivo de al menos 24 × 24 CSS px (2.5.8), o la excepción anotada en el contrato. Se recomienda 44 × 44 (`size/target-min`, 2.5.5) para los controles principales y táctiles: si la componente no llega, no es un error, pero el contrato dice por qué.
 - Los textos largos ocupan varias líneas: nada de alturas fijas ni `white-space: nowrap` en textos.
 - Si Figma dibuja un icono con un carácter de texto (estilos `Retomo / Icon / …`, como ✓ o ↩), comprueba en el navegador que se pinta con Inter y no con otra fuente. `src/inter-simbolos.css` carga los símbolos de Inter que no trae `@fontsource`. Si el carácter cae fuera de sus `unicode-range`, amplía el rango ahí.
 - Cada `role` y cada `aria-*` que pongas en el `.tsx` tiene que estar en `atributos` del contrato. `auditar` lo comprueba.

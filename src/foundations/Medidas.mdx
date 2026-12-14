@@ -13,7 +13,8 @@ import { Banner, MeasureTable } from './blocks';
 - **Los contenedores crecen con el contenido.** Se usan alturas mínimas (`min-height`), no alturas fijas, para que nada se corte al ampliar o al traducir.
 - **Objetivos táctiles.**
   - WCAG 2.2 AA 2.5.8 pide objetivos de al menos 24 × 24 CSS px.
-  - Retomo va más allá: `size/target-min` (44 px) es el mínimo de cualquier objetivo interactivo y `size/control-md` (48 px) es la altura habitual de los controles.
+  - Retomo recomienda más: `size/target-min` (44 px) es el tamaño recomendado para los objetivos interactivos, sobre todo los principales y los táctiles (WCAG 2.5.5, AAA). Es una recomendación, no un mínimo: una componente que se quede entre 24 y 44 px cumple.
+  - `size/control-md` (48 px) es la altura habitual de los controles.
 - **Correspondencia con Figma.**
   - Los `space/*` son las separaciones del Auto Layout (`gap` y `padding` en CSS).
   - Los `radius/*` son los radios de esquina. Unos son genéricos (`control`, `card`, `panel`, `pill`) y otros llevan el nombre del componente que los usa (`checkbox`, `search-area`…).
