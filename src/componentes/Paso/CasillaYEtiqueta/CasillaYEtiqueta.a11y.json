@@ -1,0 +1,229 @@
+{
+  "figma": {
+    "fileKey": "OUjThXVPzo0oHoNTt2yRTE",
+    "nodeId": "101:134",
+    "nombre": "Paso / Casilla y etiqueta",
+    "ficha": {
+      "id": "230:313",
+      "nombre": "04 · Checkbox · Ficha completa"
+    },
+    "propiedades": {
+      "Número": "numero",
+      "Texto": "texto",
+      "Estado": "marcado y deshabilitado (props); hover y foco con :hover y :focus-visible"
+    },
+    "variantes": [
+      "Marcado",
+      "Sin marcar",
+      "Marcado con foco",
+      "Sin marcar con foco",
+      "Sin marcar con hover",
+      "Marcado con hover",
+      "Sin marcar · deshabilitado"
+    ]
+  },
+  "apg": {
+    "patron": "Checkbox",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/",
+    "ejemplos": [
+      {
+        "nombre": "Checkbox (Two-State) Example",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/examples/checkbox/"
+      }
+    ],
+    "consultado": "2026-12-13",
+    "actualizado": "2025-08-12",
+    "sinPatron": null,
+    "partes": []
+  },
+  "html": {
+    "elemento": "<input type=\"checkbox\"> nativo con <label for> visible",
+    "estructura": "La componente es un <li>: número del paso (oculto a lectores), casilla y etiqueta. El <ol> y su nombre de grupo los pone la pantalla («Pasos de la actividad»); si la pantalla quita los marcadores con CSS, el <ol> lleva role=\"list\"."
+  },
+  "nombreAccesible": {
+    "origen": "Texto de la etiqueta visible (prop texto), asociada con id y for.",
+    "excluye": [
+      "El número del paso («1.»): la posición la comunica la lista ordenada."
+    ]
+  },
+  "teclado": [
+    {
+      "tecla": "Tab",
+      "efecto": "Mueve el foco a la casilla; el foco es visible y la selección no cambia.",
+      "fuente": "APG (ejemplo) y ficha 04",
+      "historia": "SinMarcar"
+    },
+    {
+      "tecla": "Espacio",
+      "efecto": "Marca la casilla. El foco se queda en ella.",
+      "fuente": "APG y ficha 04",
+      "historia": "SinMarcar"
+    },
+    {
+      "tecla": "Espacio",
+      "efecto": "Desmarca una casilla marcada: desmarcar siempre es posible.",
+      "fuente": "Descripción de Figma y ficha 04",
+      "historia": "Marcado"
+    },
+    {
+      "tecla": "Shift+Tab",
+      "efecto": "Recorre los pasos en orden inverso; el orden de foco es el de la lista.",
+      "fuente": "Ficha 04 (QA · Teclado y foco)",
+      "historia": "ListaDePasos"
+    },
+    {
+      "tecla": "Tab",
+      "efecto": "Una casilla deshabilitada no recibe el foco: Tab la salta.",
+      "fuente": "Descripción de la variante «Sin marcar · deshabilitado»",
+      "historia": "SinMarcarDeshabilitado"
+    },
+    {
+      "tecla": "Clic",
+      "efecto": "Un clic en cualquier parte de la etiqueta, también en textos de varias líneas, alterna la casilla.",
+      "fuente": "Ficha 04 (QA · Comportamiento)",
+      "historia": "TextoLargo"
+    }
+  ],
+  "foco": "Indicador de las variantes «… con foco» de Figma: borde de border/width-strong (2 px) en semantic/color/surface junto a la casilla y anillo exterior de focus/ring-width (5 px) en semantic/color/focus. Se aplica con :focus-visible (no con :focus) y ningún contenedor lo recorta.",
+  "atributos": [
+    {
+      "atributo": "type=\"checkbox\"",
+      "donde": "input",
+      "motivo": "Rol checkbox nativo; expone marcado/sin marcar y responde a Espacio sin JavaScript.",
+      "fuente": "APG (role checkbox) y ficha 04"
+    },
+    {
+      "atributo": "id + for",
+      "donde": "input y label",
+      "motivo": "Nombre accesible desde la etiqueta visible; el clic en la etiqueta activa la casilla.",
+      "fuente": "APG (nombre por etiqueta visible) y ficha 04"
+    },
+    {
+      "atributo": "checked (propiedad)",
+      "donde": "input",
+      "motivo": "Estado marcado; se sincroniza con el dato del paso.",
+      "fuente": "Ficha 04"
+    },
+    {
+      "atributo": "disabled",
+      "donde": "input",
+      "motivo": "Saca la casilla del orden de Tab y anuncia que no está disponible.",
+      "fuente": "Variante «Sin marcar · deshabilitado»"
+    },
+    {
+      "atributo": "aria-hidden=\"true\"",
+      "donde": "número del paso y marca ✓",
+      "motivo": "El número lo comunica la lista y la marca la comunica el estado checked: no se leen dos veces.",
+      "fuente": "Ficha 04 (Consideraciones de accesibilidad)"
+    }
+  ],
+  "wcag": [
+    {
+      "criterio": "1.3.1",
+      "nombre": "Información y relaciones",
+      "como": "Casilla nativa con etiqueta asociada, dentro de un <li> de lista ordenada."
+    },
+    {
+      "criterio": "1.4.1",
+      "nombre": "Uso del color",
+      "como": "Marcado se distingue por la marca ✓, no solo por el color; hover y foco cambian el grosor del borde y el anillo."
+    },
+    {
+      "criterio": "1.4.3",
+      "nombre": "Contraste mínimo",
+      "como": "Etiqueta con text/primary y número con text/secondary sobre blanco."
+    },
+    {
+      "criterio": "1.4.10",
+      "nombre": "Reflujo",
+      "como": "A 320 CSS px la etiqueta pasa a varias líneas sin desplazamiento horizontal."
+    },
+    {
+      "criterio": "1.4.11",
+      "nombre": "Contraste sin texto",
+      "como": "Borde de la casilla (brand/violet) y anillo de foco (semantic/color/focus) a 3:1 o más sobre blanco."
+    },
+    {
+      "criterio": "1.4.12",
+      "nombre": "Espaciado del texto",
+      "como": "Sin alturas fijas en el texto; la fila crece."
+    },
+    {
+      "criterio": "2.1.1",
+      "nombre": "Teclado",
+      "como": "Tab llega a la casilla y Espacio la alterna (input nativo)."
+    },
+    {
+      "criterio": "2.4.3",
+      "nombre": "Orden del foco",
+      "como": "El orden de Tab es el de la lista de pasos."
+    },
+    {
+      "criterio": "2.4.7",
+      "nombre": "Foco visible",
+      "como": "Anillo de foco de Figma (2 px + 5 px) con :focus-visible."
+    },
+    {
+      "criterio": "2.4.11",
+      "nombre": "Foco no oculto (mínimo)",
+      "como": "Sin overflow que recorte el anillo; la pantalla no tapa la casilla con elementos fijos."
+    },
+    {
+      "criterio": "2.5.8",
+      "nombre": "Tamaño del objetivo (mínimo)",
+      "como": "Casilla de 24 × 24 CSS px (cumple AA); la etiqueta entera también activa la casilla. 44 × 44 (2.5.5) es AAA y no se exige aquí."
+    },
+    {
+      "criterio": "3.3.2",
+      "nombre": "Etiquetas o instrucciones",
+      "como": "Cada casilla tiene su etiqueta visible pegada a ella."
+    },
+    {
+      "criterio": "4.1.2",
+      "nombre": "Nombre, función y valor",
+      "como": "Nombre = texto del paso; función checkbox; estado checked nativo."
+    }
+  ],
+  "noAplica": [
+    {
+      "punto": "aria-checked y role=\"checkbox\"",
+      "motivo": "El ejemplo de la APG usa un div con ARIA; aquí el input nativo ya expone rol y estado. Añadirlos sería redundante (ficha 04: «no añadir aria-checked a un checkbox nativo»)."
+    },
+    {
+      "punto": "Estado mixto (aria-checked=\"mixed\")",
+      "motivo": "Cada paso es independiente: no hay casilla que agrupe a otras (ejemplo Mixed-State de la APG)."
+    },
+    {
+      "punto": "Grupo con role=\"group\" / fieldset",
+      "motivo": "La APG pide agrupar con nombre visible; aquí el grupo es la lista de pasos de la pantalla, no esta componente."
+    },
+    {
+      "punto": "Enter",
+      "motivo": "Ni la APG ni la ficha piden que Enter alterne una casilla; en un formulario Enter envía."
+    },
+    {
+      "punto": "Prop de estado visual (hover/foco)",
+      "motivo": "Hover y foco son pseudoclases CSS; en Storybook se fuerzan con el addon de pseudoestados."
+    },
+    {
+      "punto": "Casilla marcada y deshabilitada como variante",
+      "motivo": "En código marcado y deshabilitado son independientes, pero Figma solo tiene «Sin marcar · deshabilitado»: solo esa tiene historia."
+    }
+  ],
+  "tokensQueFaltan": [],
+  "preguntas": [],
+  "pruebasManuales": [
+    "NVDA + Firefox y NVDA + Chrome: al llegar con Tab se anuncia «Preparar el cuaderno, casilla de verificación, no marcada» y no se lee el número; al pulsar Espacio se anuncia el nuevo estado.",
+    "VoiceOver + Safari (macOS e iOS): mismo anuncio; la lista se anuncia como lista con su número de elementos.",
+    "Zoom del navegador al 200 % y al 400 %: no se corta ni se solapa nada.",
+    "Reflujo a 320 CSS px: la etiqueta pasa a varias líneas y no hay desplazamiento horizontal.",
+    "Espaciado de texto (1.4.12) con un marcador de espaciado: la fila crece y no se recorta.",
+    "Modo de contraste forzado de Windows: la casilla, la marca ✓ y el foco se siguen viendo.",
+    "Pantalla «Retoma tu actividad»: el anillo de foco no queda tapado por la cabecera ni por el panel de progreso (2.4.11)."
+  ],
+  "aprobado": {
+    "por": "Daniela Geli",
+    "fecha": "2026-12-13",
+    "notas": "Aprobado con las recomendaciones: foco 2 + 5 px (descripción de Figma corregida); casilla 24 × 24 con la etiqueta como área activable; la componente es el <li> y la pantalla pone el <ol>; marcado y deshabilitado independientes; API numero, texto, marcado, marcadoInicial, deshabilitado + id, name y onChange. Tokens nuevos creados en Figma y enlazados en 101:134: space/3, space/5, space/11, size/step-number, size/step-row-min, border/width-default, border/width-strong y focus/ring-width."
+  }
+}

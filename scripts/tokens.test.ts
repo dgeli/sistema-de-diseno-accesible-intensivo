@@ -10,7 +10,7 @@ describe('tokens de Figma', () => {
 
   it('tiene el mismo número de variables que las colecciones de Figma', () => {
     expect(color.length + semanticColor.length).toBe(44); // «Retomo / Color»
-    expect(measures.length).toBe(32); // «Retomo / Medidas»
+    expect(measures.length).toBe(40); // «Retomo / Medidas»
     expect(typography.length).toBe(28); // estilos de texto locales
   });
 

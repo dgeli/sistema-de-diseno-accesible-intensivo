@@ -4,7 +4,7 @@ import { Banner, MeasureTable } from './blocks';
 <Meta title="Fundamentos/Medidas" />
 
 <Banner title="Medidas">
-  Colección «Retomo / Medidas» de Figma, modo «Base»: 32 variables de espaciado y geometría.
+  Colección «Retomo / Medidas» de Figma, modo «Base»: 40 variables de espaciado, geometría y grosor.
 </Banner>
 
 ## Reglas
@@ -18,6 +18,7 @@ import { Banner, MeasureTable } from './blocks';
   - Los `space/*` son las separaciones del Auto Layout (`gap` y `padding` en CSS).
   - Los `radius/*` son los radios de esquina. Unos son genéricos (`control`, `card`, `panel`, `pill`) y otros llevan el nombre del componente que los usa (`checkbox`, `search-area`…).
   - Los `size/*` son anchos y altos.
+  - Los `border/width-*` son grosores de borde y `focus/ring-width` es el grosor del anillo de foco.
 
 ## Espaciado
 
@@ -30,3 +31,7 @@ import { Banner, MeasureTable } from './blocks';
 ## Tamaños
 
 <MeasureTable group="size" />
+
+## Grosores
+
+<MeasureTable group="grosor" />

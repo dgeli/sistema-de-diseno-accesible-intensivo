@@ -206,6 +206,13 @@
   border: thin solid var(--border-default);
 }
 
+.fd-stroke {
+  display: block;
+  inline-size: calc(var(--size-control-md) * 2);
+  border-block-start-style: solid;
+  border-block-start-color: var(--brand-violet);
+}
+
 .fd-size {
   display: grid;
   place-items: center;

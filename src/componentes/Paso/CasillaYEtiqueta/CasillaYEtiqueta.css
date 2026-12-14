@@ -1,0 +1,98 @@
+/* Paso / Casilla y etiqueta (Figma 101:134). Solo tokens. */
+
+.retomo-casilla-y-etiqueta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-11);
+  min-block-size: var(--size-step-row-min);
+  padding-block: var(--space-5);
+  padding-inline: var(--space-3) var(--space-12);
+  font-family: var(--retomo-label-font-family);
+  font-weight: var(--retomo-label-font-weight);
+  font-size: var(--retomo-label-font-size);
+  line-height: var(--retomo-label-line-height);
+  color: var(--text-primary);
+}
+
+.retomo-casilla-y-etiqueta__numero {
+  flex: none;
+  inline-size: var(--size-step-number);
+  color: var(--text-secondary);
+}
+
+/* Casilla de 24 × 24 (2.5.8). La marca va encima y no recibe el puntero. */
+.retomo-casilla-y-etiqueta__control {
+  position: relative;
+  flex: none;
+  display: grid;
+  inline-size: var(--space-24);
+  block-size: var(--space-24);
+}
+
+.retomo-casilla-y-etiqueta__casilla {
+  appearance: none;
+  margin: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  background: var(--surface-white);
+  border: var(--border-width-default) solid var(--brand-violet);
+  border-radius: var(--radius-checkbox);
+  cursor: pointer;
+}
+
+/* Hover: fondo lavanda y borde fuerte («… con hover»). */
+.retomo-casilla-y-etiqueta__casilla:hover:not(:disabled) {
+  background: var(--surface-lavender);
+  border-width: var(--border-width-strong);
+  border-color: var(--semantic-color-border-control);
+}
+
+/* Foco de teclado («… con foco»): borde claro de 2 px y anillo exterior de 5 px.
+   El outline transparente se vuelve visible en el modo de contraste forzado,
+   donde box-shadow no se pinta. */
+.retomo-casilla-y-etiqueta__casilla:focus-visible {
+  border-width: var(--border-width-strong);
+  border-color: var(--semantic-color-surface);
+  box-shadow: 0 0 0 var(--focus-ring-width) var(--semantic-color-focus);
+  outline: var(--border-width-strong) solid transparent;
+  outline-offset: 0;
+}
+
+/* «Sin marcar · deshabilitado». */
+.retomo-casilla-y-etiqueta__casilla:disabled {
+  background: var(--surface-lavender);
+  border-color: var(--border-default);
+  cursor: default;
+}
+
+/* La marca ✓ (estilo «Retomo / Icon / Check») solo se ve si está marcada:
+   no depende solo del color (1.4.1). */
+.retomo-casilla-y-etiqueta__marca {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  visibility: hidden;
+  font-family: var(--retomo-icon-check-font-family);
+  font-weight: var(--retomo-icon-check-font-weight);
+  font-size: var(--retomo-icon-check-font-size);
+  line-height: var(--retomo-icon-check-line-height);
+  color: var(--brand-violet);
+}
+
+.retomo-casilla-y-etiqueta__casilla:checked + .retomo-casilla-y-etiqueta__marca {
+  visibility: visible;
+}
+
+/* Toda la etiqueta activa la casilla; los textos largos ocupan varias líneas. */
+.retomo-casilla-y-etiqueta__etiqueta {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.retomo-casilla-y-etiqueta:has(:disabled) .retomo-casilla-y-etiqueta__etiqueta {
+  cursor: default;
+}

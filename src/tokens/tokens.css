@@ -82,6 +82,14 @@
   --radius-inner-panel: 17px;
   --radius-search-area: 22px;
   --radius-outer-panel: 23px;
+  --space-3: 3px;
+  --space-5: 5px;
+  --space-11: 11px;
+  --size-step-number: 26px;
+  --size-step-row-min: 36px;
+  --border-width-default: 1.4px;
+  --border-width-strong: 2px;
+  --focus-ring-width: 5px;
 
   /* Estilos de texto */
   --retomo-h1-font-family: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;

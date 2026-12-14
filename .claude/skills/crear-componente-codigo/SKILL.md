@@ -1,0 +1,99 @@
+---
+name: crear-componente-codigo
+description: Receta para pasar una componente del sistema de diseño Retomo de Figma a código React con Storybook, accesible y documentada. Antes de escribir código busca su patrón en la APG (WAI-ARIA Authoring Practices), redacta un contrato de accesibilidad (teclado, roles, estados, nombre accesible) y espera el visto bueno de la persona. Luego implementa con tokens, escribe una historia por variante de Figma con pruebas de teclado y una página de documentación cuidada. Úsala cuando pidan «crea una componente en Storybook», «pasa a código», «implementa en React» o «lleva de Figma a código» una componente de Retomo. Es la inversa de crear-componente-figma.
+---
+
+# Crear una componente en código desde Figma (Retomo)
+
+Archivo de Figma: `https://www.figma.com/design/OUjThXVPzo0oHoNTt2yRTE/Retomo` · `fileKey` `OUjThXVPzo0oHoNTt2yRTE` · página «Sistema de diseño» (`34:2`). Las componentes están en el marco `00 / Base de componentes de Retomo` y cada una tiene su ficha `NN · <Nombre> · Ficha completa`.
+
+Cada componente se entrega con cinco archivos en `src/componentes/<Categoría>/<Nombre>/`:
+
+| Archivo | Qué es |
+| --- | --- |
+| `<Nombre>.a11y.json` | **Contrato de accesibilidad**: patrón APG, teclado, semántica y pruebas. Se aprueba antes de escribir código. |
+| `<Nombre>.tsx` | La componente React. |
+| `<Nombre>.css` | Sus estilos, solo con tokens. |
+| `<Nombre>.stories.tsx` | Una historia por variante de Figma y una prueba por tecla del contrato. |
+| `<Nombre>.mdx` | La página de documentación. |
+
+Ejemplo completo: `src/componentes/Paso/CasillaYEtiqueta/` (el Checkbox).
+
+## Reglas que no se saltan
+
+- **La accesibilidad va antes que el código.** No se escribe `.tsx`, `.css` ni historias hasta que el contrato existe y la persona lo ha aprobado (`aprobado` relleno). `auditar` falla si no lo está.
+- **Figma es la fuente de verdad.** Si Figma, la ficha y la APG no coinciden, **para y pregunta**. No elijas tú.
+- **Primero HTML nativo.** La APG dice qué comportamiento y qué semántica debe tener la componente. Sus ejemplos no son código de producción. Si existe un elemento nativo (`button`, `input`, `details`, `dialog`…), se usa ese y no se añade ARIA que repita su semántica (nada de `aria-checked` en un `input type="checkbox"`). Sin ARIA es mejor que con ARIA mal puesto.
+- **Solo tokens.** Ningún color, medida, radio, borde ni tipografía en crudo. Si falta un token, **para y pregunta**: el token se crea en Figma y se regenera con `npm run tokens`. No edites `tokens.css` a mano.
+- **Mismos nombres que Figma**, con las conversiones de [nombres.md](references/nombres.md).
+- **Axe en modo error.** `.storybook/preview.tsx` tiene `a11y: { test: 'error' }`. No lo bajes a `todo` ni lo desactives en una historia sin el visto bueno de la persona, que debe quedar escrito en el contrato.
+- **Sé honesto con lo que no se automatiza.** Los tests no sustituyen las pruebas con lector de pantalla, zoom y reflujo. Quedan listadas como pendientes en el contrato y en la documentación.
+- Escribe en español, con el mismo tono que las fichas de Figma.
+
+## Pasos
+
+### 0. Skills de Storybook (AGENTS.md)
+Invoca `/component-docs` y `/write-stories` antes de editar nada y sigue lo que digan. Reutiliza las componentes que ya existen (por ejemplo, un botón) en lugar de duplicarlas.
+
+### 1. Leer Figma (solo lectura)
+1. `create_session` con el `fileKey`. Carga la skill de Figma `figma-design-to-code` (`get_figma_skill`) y pon `resource:figma-design-to-code` en `skillNames`.
+2. Localiza la componente en `00` con `use_figma` (solo lectura): `id`, `name`, `description`, `componentPropertyDefinitions` y las variantes con sus ids.
+3. `get_design_context` del set (con captura) para medidas, variables y estilos de texto. Trátalo como un prototipo visual: lo conviertes a CSS con tokens, nunca copias el Tailwind.
+4. Lee la ficha: `figma/fichas/NN-nombre.json` si existe; si no, los textos de la ficha en Figma con `use_figma`. Los apartados de **Desarrollo** y **QA** son la especificación que el código debe cumplir.
+5. Si la componente **no tiene ficha**, para y propón hacerla primero con `/crear-componente-figma`.
+6. Anota cada valor del diseño que no tenga token y cada contradicción entre la descripción, la ficha y las variantes. Van al contrato como `preguntas`.
+
+### 2. Buscar el patrón en la APG
+Sigue [patron-apg.md](references/patron-apg.md):
+1. Elige el patrón en el índice `https://www.w3.org/WAI/ARIA/apg/patterns/`.
+2. **Lee en directo** la página del patrón y la de cada ejemplo que aplique (con WebFetch o el agente `web-fetch`). De los ejemplos interesan «Keyboard Support» y «Role, Property, State, and Tabindex Attributes».
+3. Si ningún patrón encaja (una tarjeta, una etiqueta informativa), escribe por qué y qué patrón aplica a cada parte interactiva (por ejemplo, Button para su acción), además de la semántica de estructura que use (lista, encabezados, landmarks).
+4. Coteja la APG con la ficha. Lo que la APG pida y la ficha no diga, o al revés, va a `preguntas`.
+
+### 3. Escribir el contrato y pedir el visto bueno — BARRERA
+1. Escribe `<Nombre>.a11y.json` con el formato de [contrato-accesibilidad.md](references/contrato-accesibilidad.md), con `aprobado: null`.
+2. Ejecuta `auditar` con `--fase contrato`. Debe fallar solo por `aprobado`.
+3. **Para.** Enséñale a la persona un resumen legible del contrato: patrón y enlaces de la APG, elemento HTML, nombre accesible, tabla de teclado, atributos, criterios WCAG, lo que no aplica y por qué, y **todas las `preguntas`** (tokens que faltan, contradicciones, decisiones de API). Pídele que lo apruebe o lo corrija.
+4. Con su visto bueno, rellena `aprobado` (`{ "por": "<nombre>", "fecha": "AAAA-MM-DD", "notas": "…" }`), vacía `preguntas` con las respuestas aplicadas y sigue. Sin visto bueno, no hay código.
+
+### 4. Implementar la componente
+- Elemento nativo del contrato, en una componente React con props tipadas ([nombres.md](references/nombres.md)).
+- CSS en `<Nombre>.css`, importado desde el `.tsx`. Solo `var(--…)`. Los estados visuales van con pseudoclases reales (`:hover`, `:focus-visible`, `:active`, `:checked`, `:disabled`), **nunca con props de estado visual**. Así el addon de pseudoestados puede forzarlos en las historias.
+- El foco visible tiene que coincidir con Figma, tener contraste de 3:1 y no quedar recortado (`overflow`).
+- Objetivo de al menos 24 × 24 CSS px (2.5.8), o la excepción anotada en el contrato.
+- Los textos largos ocupan varias líneas: nada de alturas fijas ni `white-space: nowrap` en textos.
+- Si Figma dibuja un icono con un carácter de texto (estilos `Retomo / Icon / …`, como ✓ o ↩), comprueba en el navegador que se pinta con Inter y no con otra fuente. `src/inter-simbolos.css` carga los símbolos de Inter que no trae `@fontsource`. Si el carácter cae fuera de sus `unicode-range`, amplía el rango ahí.
+- Cada `role` y cada `aria-*` que pongas en el `.tsx` tiene que estar en `atributos` del contrato. `auditar` lo comprueba.
+
+### 5. Escribir las historias
+Sigue [historias.md](references/historias.md) y las reglas de `/write-stories` (CSF Factories, `play` con `canvas`):
+- **Una historia por variante de Figma**, con `name` igual al valor de `Estado` (o de la propiedad que la defina). Los estados de interacción se fuerzan con `parameters.pseudo`.
+- **Una prueba por cada fila de `teclado`** del contrato, en la historia que diga `historia`, con la tecla de verdad (`userEvent.tab()`, `userEvent.keyboard(' ')`…), comprobando el resultado y el foco.
+- Pruebas de semántica: nombre accesible (`getByRole(rol, { name })`), estado (`toBeChecked`, `toHaveAttribute('aria-expanded', …)`), y que lo que no forma parte del nombre no está en él.
+- Una historia con texto largo y una en una pantalla estrecha (reflujo).
+
+### 6. Escribir la documentación
+Sigue [documentacion-mdx.md](references/documentacion-mdx.md): una página MDX enlazada a las historias, con los bloques de Fundamentos (`Banner`, `RuleGrid`) y estos apartados: uso, anatomía, variantes, propiedades, accesibilidad (patrón APG, teclado, semántica, criterios y pruebas manuales pendientes) y enlace a Figma.
+
+### 7. Verificar
+1. `node .claude/skills/crear-componente-codigo/scripts/auditar.mjs src/componentes/<Categoría>/<Nombre>` → tiene que dar `ok: true`.
+2. `npx tsc -b`, `npm run lint` y `npm test`: los tests de la skill pasan `auditar` por todas las componentes de `src/componentes`.
+3. `npx storybook tools test run --changed` (axe en modo error y las `play`). Si una regla de axe falla, se arregla la componente; no se desactiva la regla.
+4. Compara la historia con la captura de Figma: arranca Storybook (`preview_start`) y haz una captura de cada variante.
+5. Resume a la persona: archivos creados, patrón APG, qué tecla prueba cada historia, lo que queda **pendiente de prueba manual** (lector de pantalla, zoom al 400 %, reflujo a 320 px, espaciado de texto) y lo que se haya preguntado o decidido. Recuérdale: «Usa la skill /ui-review para ver las componentes cambiadas en Storybook».
+
+## Checklist final
+
+Automática (`auditar` → `ok: true`):
+- [ ] Están los cinco archivos y el contrato tiene la forma correcta y está **aprobado**.
+- [ ] El contrato enlaza un patrón APG (o justifica que no hay) y dice cuándo se consultó.
+- [ ] Cada variante de Figma tiene una historia con el mismo nombre.
+- [ ] Cada tecla del contrato se prueba en su historia con la tecla real.
+- [ ] Cada `role` y `aria-*` del `.tsx` está justificado en el contrato.
+- [ ] El CSS no tiene valores en crudo.
+- [ ] El MDX tiene los apartados obligatorios y enlaza la APG y Figma.
+
+A mano:
+- [ ] Las historias se parecen a la captura de Figma en cada variante, foco incluido.
+- [ ] `npx storybook tools test run` pasa sin fallos de axe.
+- [ ] Las pruebas manuales pendientes están listadas en el contrato y en la documentación, y se las has dicho a la persona.

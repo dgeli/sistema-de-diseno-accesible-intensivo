@@ -1,0 +1,138 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import { Banner, RuleGrid } from '../../../foundations/blocks';
+import { CriteriosWcag, OrigenFigma, PruebasManuales, TablaAtributos, TablaTeclado } from '../../docs/bloques';
+import * as Historias from './CasillaYEtiqueta.stories';
+import contrato from './CasillaYEtiqueta.a11y.json';
+
+<Meta of={Historias} />
+
+<Banner title="Paso / Casilla y etiqueta">
+  Checkbox de Retomo. Cada paso de una actividad se marca como realizado o pendiente, independientemente de los demás.
+</Banner>
+
+<OrigenFigma contrato={contrato} />
+
+## Cuándo usarlo
+
+Para indicar si un paso de una actividad está realizado o pendiente. Cada paso se marca o se desmarca sin afectar a los demás. En Retomo aparece en «Pasos de la actividad», en la pantalla «Retoma tu actividad».
+
+## Cuándo no usarlo
+
+No se usa para navegar entre pantallas ni para hacer acciones como guardar, eliminar o confirmar cambios: para eso están los botones.
+
+## Anatomía
+
+<Canvas of={Historias.Marcado} />
+
+- **Número del paso** («1.»): indica la posición en la lista. Es visual: la posición la comunica el `<ol>`, así que no forma parte del nombre accesible.
+- **Casilla**: `input type="checkbox"` nativo de 24 × 24 px. Marcada muestra la marca ✓, así que no depende solo del color.
+- **Etiqueta** («Preparar el cuaderno»): identifica el paso, es el nombre accesible y activa la casilla al hacer clic en ella.
+
+## Variantes
+
+Una por cada valor de «Estado» en Figma, con el mismo nombre. Hover y foco no son props: son las pseudoclases `:hover` y `:focus-visible`, forzadas en estas historias.
+
+### Marcado
+
+<Canvas of={Historias.Marcado} />
+
+### Sin marcar
+
+<Canvas of={Historias.SinMarcar} />
+
+### Marcado con foco
+
+<Canvas of={Historias.MarcadoConFoco} />
+
+### Sin marcar con foco
+
+<Canvas of={Historias.SinMarcarConFoco} />
+
+### Sin marcar con hover
+
+<Canvas of={Historias.SinMarcarConHover} />
+
+### Marcado con hover
+
+<Canvas of={Historias.MarcadoConHover} />
+
+### Sin marcar · deshabilitado
+
+<Canvas of={Historias.SinMarcarDeshabilitado} />
+
+### Texto largo y lista de pasos
+
+<Canvas of={Historias.TextoLargo} />
+
+<Canvas of={Historias.ListaDePasos} />
+
+## Propiedades
+
+| En Figma | En código |
+| --- | --- |
+| `Número` | `numero` |
+| `Texto` | `texto` |
+| `Estado` | `marcado` (controlado, con `onChange`) o `marcadoInicial`; `deshabilitado`; hover y foco con CSS |
+| — | `id`, `name` y `onChange`, atributos nativos del input |
+
+<Controls of={Historias.SinMarcar} />
+
+## Accesibilidad
+
+<RuleGrid
+  rules={[
+    {
+      title: 'HTML nativo',
+      text: 'input type="checkbox" con label asociado. Sin role ni aria-checked: el navegador ya da rol, estado y teclado.',
+      owners: 'Desarrollo',
+    },
+    {
+      title: 'Foco visible',
+      text: 'Borde claro de 2 px y anillo de 5 px en semantic/color/focus, con :focus-visible. En modo de contraste forzado se ve un outline.',
+      owners: 'Diseño, Desarrollo, QA',
+    },
+    {
+      title: 'No solo color',
+      text: 'Marcado se distingue por la marca ✓; hover y foco, por el grosor del borde y el anillo.',
+      owners: 'Diseño',
+    },
+  ]}
+/>
+
+### Patrón
+
+Patrón **Checkbox** de la APG, con dos estados. La APG describe el comportamiento con un `div` y ARIA; Retomo lo implementa con la casilla nativa, que da el mismo rol, el mismo estado y la tecla Espacio sin JavaScript. La lista de pasos (el `<ol>` y su nombre de grupo) pertenece a la pantalla, no a esta componente.
+
+### Teclado
+
+<TablaTeclado contrato={contrato} />
+
+### Semántica
+
+<TablaAtributos contrato={contrato} />
+
+### Criterios WCAG 2.2
+
+<CriteriosWcag contrato={contrato} />
+
+### Pruebas manuales pendientes
+
+<PruebasManuales contrato={contrato} />
+
+## Uso en código
+
+```tsx
+import { CasillaYEtiqueta } from './componentes/Paso/CasillaYEtiqueta/CasillaYEtiqueta';
+
+<ol role="list" className="pasos">
+  {pasos.map((paso, i) => (
+    <CasillaYEtiqueta
+      key={paso.id}
+      numero={`${i + 1}.`}
+      texto={paso.texto}
+      marcado={paso.hecho}
+      onChange={(e) => marcarPaso(paso.id, e.target.checked)}
+    />
+  ))}
+</ol>
+```

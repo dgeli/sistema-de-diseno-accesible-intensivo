@@ -1,0 +1,27 @@
+/*
+ * Símbolos de Inter que no vienen en @fontsource/inter.
+ *
+ * Los estilos de texto «Retomo / Icon / …» de Figma son caracteres de Inter:
+ * ✓ (U+2713, Icon / Check) y ↩ (U+21A9, Icon / Back). Los subconjuntos de
+ * @fontsource no los incluyen y el navegador los pintaba con otra fuente.
+ * Aquí se cargan del paquete oficial de Inter (inter-ui, licencia OFL), solo para
+ * los bloques de flechas, formas geométricas, símbolos y dingbats: gracias a
+ * unicode-range, el archivo solo se descarga si la página usa uno de esos caracteres.
+ */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('inter-ui/web/Inter-Regular.woff2') format('woff2');
+  unicode-range: U+2190-21FF, U+25A0-27BF;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('inter-ui/web/Inter-SemiBold.woff2') format('woff2');
+  unicode-range: U+2190-21FF, U+25A0-27BF;
+}
