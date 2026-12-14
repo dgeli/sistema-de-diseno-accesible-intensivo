@@ -1,0 +1,253 @@
+{
+  "figma": {
+    "fileKey": "OUjThXVPzo0oHoNTt2yRTE",
+    "nodeId": "101:170",
+    "nombre": "Ayuda / Acordeón interactivo",
+    "ficha": {
+      "id": "230:354",
+      "nombre": "05 · Acordeón · Ficha completa"
+    },
+    "propiedades": {
+      "Pregunta": "pregunta",
+      "Respuesta": "respuesta",
+      "Estado": "expandido (prop); foco con :focus-visible"
+    },
+    "variantes": [
+      "Contraído",
+      "Expandido",
+      "Contraído con foco",
+      "Expandido con foco"
+    ]
+  },
+  "apg": {
+    "patron": "Accordion",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/accordion/",
+    "ejemplos": [
+      {
+        "nombre": "Accordion Example",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/accordion/examples/accordion/"
+      }
+    ],
+    "consultado": "2026-12-13",
+    "actualizado": "2026-01-20",
+    "sinPatron": null,
+    "partes": []
+  },
+  "html": {
+    "elemento": "<h3> (nivel configurable con nivelEncabezado, 3 por defecto) que contiene solo un <button type=\"button\"> con la pregunta; panel <div hidden> con la respuesta",
+    "estructura": "La componente es un elemento del acordeón: encabezado, botón y panel. La sección «¿Necesitas ayuda?» y su <h2> los pone la pantalla. Cada elemento es independiente: pueden estar varios expandidos a la vez."
+  },
+  "nombreAccesible": {
+    "origen": "Texto de la pregunta, contenido del <button>.",
+    "excluye": [
+      "El indicador + / −: es visual; el estado lo comunica aria-expanded."
+    ]
+  },
+  "teclado": [
+    {
+      "tecla": "Tab",
+      "efecto": "Mueve el foco al botón de la pregunta; el foco es visible y el estado no cambia.",
+      "fuente": "APG y ficha 05",
+      "historia": "Contraido"
+    },
+    {
+      "tecla": "Enter",
+      "efecto": "Expande el panel. El foco se queda en el botón.",
+      "fuente": "APG y ficha 05",
+      "historia": "Contraido"
+    },
+    {
+      "tecla": "Espacio",
+      "efecto": "Expande el panel, igual que Enter.",
+      "fuente": "APG y ficha 05",
+      "historia": "Contraido"
+    },
+    {
+      "tecla": "Enter",
+      "efecto": "Contrae un panel expandido. El foco se queda en el botón.",
+      "fuente": "APG y ficha 05",
+      "historia": "Expandido"
+    },
+    {
+      "tecla": "Espacio",
+      "efecto": "Contrae un panel expandido, igual que Enter.",
+      "fuente": "APG y ficha 05",
+      "historia": "Expandido"
+    },
+    {
+      "tecla": "Shift+Tab",
+      "efecto": "Recorre las preguntas en orden inverso; el orden es el de la página.",
+      "fuente": "APG y ficha 05 (QA · Teclado y foco)",
+      "historia": "VariasPreguntas"
+    },
+    {
+      "tecla": "Tab",
+      "efecto": "Los controles de un panel contraído no reciben el foco; al expandirlo, sí.",
+      "fuente": "Ficha 05 (Implementación de la interacción)",
+      "historia": "RespuestaConEnlace"
+    },
+    {
+      "tecla": "Clic",
+      "efecto": "Un clic en la pregunta expande o contrae su panel; expandir uno no contrae los demás.",
+      "fuente": "Ficha 05 (Comportamiento)",
+      "historia": "VariasPreguntas"
+    }
+  ],
+  "foco": "Borde de border/width-focus (3 px) en semantic/color/focus alrededor de toda la tarjeta (pregunta y respuesta), como en las variantes «… con foco». Se activa con :has(:focus-visible) desde el botón; un outline transparente lo hace visible en el modo de contraste forzado. Ningún contenedor lo recorta.",
+  "atributos": [
+    {
+      "atributo": "<h3> (heading nativo)",
+      "donde": "envoltorio del botón",
+      "motivo": "Sitúa la pregunta en la jerarquía de encabezados; el botón es su único contenido.",
+      "fuente": "APG y ficha 05"
+    },
+    {
+      "atributo": "type=\"button\"",
+      "donde": "button",
+      "motivo": "Botón nativo: Enter, Espacio y clic sin JavaScript de teclado; no envía formularios.",
+      "fuente": "APG y ficha 05"
+    },
+    {
+      "atributo": "aria-expanded",
+      "donde": "button",
+      "motivo": "\"true\" con el panel visible y \"false\" con el panel oculto; sincronizado con hidden.",
+      "fuente": "APG y ficha 05"
+    },
+    {
+      "atributo": "aria-controls + id",
+      "donde": "button y panel",
+      "motivo": "Relaciona el botón con su panel; ids únicos por instancia.",
+      "fuente": "APG y ficha 05"
+    },
+    {
+      "atributo": "hidden",
+      "donde": "panel",
+      "motivo": "Oculta el panel contraído de la vista, del árbol accesible y del orden de Tab.",
+      "fuente": "Ficha 05"
+    },
+    {
+      "atributo": "aria-hidden=\"true\"",
+      "donde": "indicador + / −",
+      "motivo": "No forma parte del nombre; el estado ya lo da aria-expanded.",
+      "fuente": "Ficha 05 (Anatomía)"
+    }
+  ],
+  "wcag": [
+    {
+      "criterio": "1.3.1",
+      "nombre": "Información y relaciones",
+      "como": "Encabezado nativo con botón; panel asociado con aria-controls."
+    },
+    {
+      "criterio": "1.4.1",
+      "nombre": "Uso del color",
+      "como": "Expandido se distingue por el panel visible y el indicador −, no solo por color."
+    },
+    {
+      "criterio": "1.4.3",
+      "nombre": "Contraste mínimo",
+      "como": "Pregunta y respuesta en text/primary sobre blanco."
+    },
+    {
+      "criterio": "1.4.10",
+      "nombre": "Reflujo",
+      "como": "Ancho fluido: a 320 CSS px pregunta y respuesta pasan a varias líneas sin desplazamiento horizontal."
+    },
+    {
+      "criterio": "1.4.11",
+      "nombre": "Contraste sin texto",
+      "como": "Borde border/accordion e indicador de foco en semantic/color/focus a 3:1 o más sobre blanco."
+    },
+    {
+      "criterio": "1.4.12",
+      "nombre": "Espaciado del texto",
+      "como": "Sin alturas fijas (las de Figma, 85 y 190 px, no se trasladan): la tarjeta crece con el texto."
+    },
+    {
+      "criterio": "1.4.13",
+      "nombre": "Contenido en hover o foco",
+      "como": "El panel solo aparece al activar el botón, nunca por hover o foco."
+    },
+    {
+      "criterio": "2.1.1",
+      "nombre": "Teclado",
+      "como": "Enter y Espacio en el botón nativo."
+    },
+    {
+      "criterio": "2.4.3",
+      "nombre": "Orden del foco",
+      "como": "Orden de la página; los controles de un panel contraído quedan fuera con hidden."
+    },
+    {
+      "criterio": "2.4.6",
+      "nombre": "Encabezados y etiquetas",
+      "como": "Cada pregunta es un encabezado que describe su respuesta."
+    },
+    {
+      "criterio": "2.4.7",
+      "nombre": "Foco visible",
+      "como": "Borde de foco de 3 px alrededor de la tarjeta cuando el botón tiene :focus-visible."
+    },
+    {
+      "criterio": "2.4.11",
+      "nombre": "Foco no oculto (mínimo)",
+      "como": "Sin overflow que recorte el indicador."
+    },
+    {
+      "criterio": "2.5.8",
+      "nombre": "Tamaño del objetivo (mínimo)",
+      "como": "Toda la fila de la pregunta es el botón: más de 24 × 24 CSS px."
+    },
+    {
+      "criterio": "4.1.2",
+      "nombre": "Nombre, función y valor",
+      "como": "Nombre = pregunta; función botón; estado aria-expanded."
+    }
+  ],
+  "noAplica": [
+    {
+      "punto": "role=\"region\" + aria-labelledby en el panel",
+      "motivo": "La APG lo deja opcional y la ficha 05 lo descarta: los paneles son ayuda breve y crearían puntos de referencia de más."
+    },
+    {
+      "punto": "aria-disabled en el botón",
+      "motivo": "La APG lo pide si un panel no se puede contraer; aquí todos se contraen."
+    },
+    {
+      "punto": "Un solo panel abierto a la vez",
+      "motivo": "La ficha 05 pide que varios puedan estar expandidos: cada elemento es independiente."
+    },
+    {
+      "punto": "Flechas, Inicio y Fin",
+      "motivo": "La versión actual del patrón Accordion de la APG no las incluye; la ficha tampoco."
+    },
+    {
+      "punto": "<details>/<summary>",
+      "motivo": "La descripción de Figma lo admite, pero la ficha 05 (Desarrollo) fija encabezado + button + aria-expanded, que es el patrón de la APG y deja el encabezado en la jerarquía."
+    },
+    {
+      "punto": "Estilo de hover",
+      "motivo": "Figma no tiene variantes de hover (la descripción que las nombraba se ha corregido): solo cursor de mano."
+    },
+    {
+      "punto": "Sombra morada de 5 px en las variantes con foco",
+      "motivo": "El efecto existe en Figma con un color fuera de tokens (#66136f), pero no se ve en el render: se implementa lo que se ve, el borde de 3 px."
+    }
+  ],
+  "tokensQueFaltan": [],
+  "preguntas": [],
+  "pruebasManuales": [
+    "NVDA + Firefox y NVDA + Chrome: al llegar con Tab se anuncia «¿Cómo puedo continuar este paso?, botón, contraído» y el nivel de encabezado en modo exploración; al pulsar Enter o Espacio se anuncia «expandido».",
+    "VoiceOver + Safari (macOS e iOS): mismo anuncio; la lista de encabezados del rotor muestra cada pregunta como h3.",
+    "Con un enlace en la respuesta: no se alcanza con Tab ni con el lector en modo exploración mientras el panel está contraído.",
+    "Zoom al 200 % y al 400 % y reflujo a 320 CSS px con respuestas largas: no se corta ni se solapa nada.",
+    "Espaciado de texto (1.4.12): la tarjeta crece y el indicador + / − no se superpone a la pregunta.",
+    "Modo de contraste forzado de Windows: el borde, el indicador + / − y el foco se siguen viendo.",
+    "Sección «¿Necesitas ayuda?»: el foco no queda tapado por elementos fijos de la pantalla (2.4.11)."
+  ],
+  "aprobado": {
+    "por": "Daniela Geli",
+    "fecha": "2026-12-13",
+    "notas": "Aprobado con las recomendaciones: foco como borde de 3 px en toda la tarjeta (descripción de Figma corregida); el botón es la fila de la pregunta y el panel va fuera; sin hover propio (descripción corregida); nivelEncabezado 2–6, 3 por defecto; API pregunta, respuesta, expandido + alCambiar, expandidoInicial, nivelEncabezado e id. Tokens nuevos en Figma y enlazados en 101:170: space/23, size/accordion-row-min y border/width-focus."
+  }
+}

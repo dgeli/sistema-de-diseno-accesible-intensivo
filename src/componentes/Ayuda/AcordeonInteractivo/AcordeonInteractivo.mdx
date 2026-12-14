@@ -1,0 +1,124 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import { Banner, RuleGrid } from '../../../foundations/blocks';
+import { CriteriosWcag, OrigenFigma, PruebasManuales, TablaAtributos, TablaTeclado } from '../../docs/bloques';
+import * as Historias from './AcordeonInteractivo.stories';
+import contrato from './AcordeonInteractivo.a11y.json';
+
+<Meta of={Historias} />
+
+<Banner title="Ayuda / Acordeón interactivo">
+  Acordeón de Retomo. Ofrece respuestas de ayuda que la persona abre solo cuando las necesita.
+</Banner>
+
+<OrigenFigma contrato={contrato} />
+
+## Cuándo usarlo
+
+Para ofrecer respuestas o indicaciones adicionales que la persona consulta cuando las necesita. En Retomo aparece en la sección «¿Necesitas ayuda?» de «Retoma tu actividad». Las preguntas se ven siempre, aunque las respuestas estén contraídas.
+
+## Cuándo no usarlo
+
+No se esconden en un panel contraído instrucciones indispensables, mensajes de error ni información crítica. Si una indicación es necesaria para todas las personas, se muestra siempre.
+
+## Anatomía
+
+<Canvas of={Historias.Expandido} />
+
+- **Encabezado** (`h3` bajo el `h2` «¿Necesitas ayuda?»): sitúa la pregunta en la jerarquía de la página. Su único contenido es el botón.
+- **Botón**: toda la fila de la pregunta. Su nombre accesible es la pregunta y expone si el panel está expandido o contraído.
+- **Indicador + / −**: solo visual. No forma parte del nombre; el estado lo comunica `aria-expanded`.
+- **Panel**: la respuesta. Con el panel contraído no se ve, los lectores de pantalla no lo leen y sus enlaces no reciben el foco.
+
+## Variantes
+
+Una por cada valor de «Estado» en Figma, con el mismo nombre. El foco no es una prop: es `:focus-visible` en el botón, forzado en estas historias. Figma no tiene estado de hover.
+
+### Contraído
+
+<Canvas of={Historias.Contraido} />
+
+### Expandido
+
+<Canvas of={Historias.Expandido} />
+
+### Contraído con foco
+
+<Canvas of={Historias.ContraidoConFoco} />
+
+### Expandido con foco
+
+<Canvas of={Historias.ExpandidoConFoco} />
+
+### Varias preguntas y respuesta con enlace
+
+Cada elemento es independiente: pueden estar varias respuestas abiertas a la vez.
+
+<Canvas of={Historias.VariasPreguntas} />
+
+<Canvas of={Historias.RespuestaConEnlace} />
+
+## Propiedades
+
+| En Figma | En código |
+| --- | --- |
+| `Pregunta` | `pregunta` |
+| `Respuesta` | `respuesta` (texto, o párrafos y enlaces) |
+| `Estado` | `expandido` (controlado, con `alCambiar`) o `expandidoInicial`; el foco, con CSS |
+| — | `nivelEncabezado` (2 a 6, por defecto 3) e `id` |
+
+<Controls of={Historias.Contraido} />
+
+## Accesibilidad
+
+<RuleGrid
+  rules={[
+    {
+      title: 'Encabezado y botón nativos',
+      text: 'Un h3 que contiene solo un button con aria-expanded y aria-controls. Sin role="button" ni role="region".',
+      owners: 'Desarrollo',
+    },
+    {
+      title: 'Foco visible',
+      text: 'Borde de 3 px en semantic/color/focus alrededor de toda la tarjeta, con :focus-visible en el botón. En modo de contraste forzado se ve un outline.',
+      owners: 'Diseño, Desarrollo, QA',
+    },
+    {
+      title: 'Ayuda opcional',
+      text: 'Lo esencial se queda fuera del acordeón. El panel solo se abre al activar la pregunta, nunca con hover o foco.',
+      owners: 'Diseño',
+    },
+  ]}
+/>
+
+### Patrón
+
+Patrón **Accordion** de la APG. El encabezado contiene solo el botón, que expone `aria-expanded` y señala su panel con `aria-controls`. El panel contraído lleva `hidden`. Se pueden expandir varios paneles a la vez y todos se pueden contraer, así que no hace falta `aria-disabled`. Los paneles son ayuda breve: la ficha descarta `role="region"` para no llenar la página de puntos de referencia.
+
+### Teclado
+
+<TablaTeclado contrato={contrato} />
+
+### Semántica
+
+<TablaAtributos contrato={contrato} />
+
+### Criterios WCAG 2.2
+
+<CriteriosWcag contrato={contrato} />
+
+### Pruebas manuales pendientes
+
+<PruebasManuales contrato={contrato} />
+
+## Uso en código
+
+```tsx
+import { AcordeonInteractivo } from './componentes/Ayuda/AcordeonInteractivo/AcordeonInteractivo';
+
+<section aria-labelledby="ayuda">
+  <h2 id="ayuda">¿Necesitas ayuda?</h2>
+  {ayudas.map((ayuda) => (
+    <AcordeonInteractivo key={ayuda.id} pregunta={ayuda.pregunta} respuesta={ayuda.respuesta} />
+  ))}
+</section>
+```

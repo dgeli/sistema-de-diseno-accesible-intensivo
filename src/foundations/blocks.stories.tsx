@@ -62,7 +62,7 @@ export const Tipografia = meta.story({
 export const Espaciado = meta.story({
   render: () => <MeasureTable group="space" />,
   play: async ({ canvas }) => {
-    await expect(canvas.getAllByRole('row')).toHaveLength(22);
+    await expect(canvas.getAllByRole('row')).toHaveLength(23);
   },
 });
 
@@ -84,7 +84,7 @@ export const Tamanos = meta.story({
 export const Grosores = meta.story({
   render: () => <MeasureTable group="grosor" />,
   play: async ({ canvas }) => {
-    await expect(canvas.getAllByRole('row')).toHaveLength(4);
+    await expect(canvas.getAllByRole('row')).toHaveLength(5);
     await expect(canvas.getByRole('rowheader', { name: /^focus\/ring-width/ })).toBeVisible();
   },
 });
