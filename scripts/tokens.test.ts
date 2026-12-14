@@ -11,7 +11,7 @@ describe('tokens de Figma', () => {
   it('tiene el mismo número de variables que las colecciones de Figma', () => {
     expect(color.length + semanticColor.length).toBe(44); // «Retomo / Color»
     expect(measures.length).toBe(32); // «Retomo / Medidas»
-    expect(typography.length).toBe(27); // estilos de texto locales
+    expect(typography.length).toBe(28); // estilos de texto locales
   });
 
   it('cada rol apunta a un color base que existe', () => {

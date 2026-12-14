@@ -1,0 +1,133 @@
+{
+  "componente": { "id": "88:19", "nombre": "Tarjeta / Actividad" },
+  "ficha": { "nn": "06", "nombre": "Tarjeta", "uso": "Actividad", "usoCorto": "actividad" },
+  "apartados": {
+    "Diseño": ["Cuándo usarlo", "Cuándo no usarlo", "Anatomía", "Comportamiento", "Estados", "Consideraciones de accesibilidad"],
+    "Desarrollo": ["Semántica HTML", "Implementación de la interacción", "Integración con la lista de actividades", "Ejemplo de implementación"],
+    "QA": ["Teclado y foco", "Semántica y tecnologías asistivas", "Comportamiento", "Integración en la lista de actividades", "Estados visuales y adaptabilidad", "Métodos de verificación"]
+  },
+  "contenido": {
+    "Diseño/Cuándo usarlo": [
+      { "tipo": "parrafo", "texto": "Utilizar la tarjeta para presentar una actividad pendiente o en curso dentro de una lista y permitir retomarla. Cada tarjeta reúne la ilustración, el título, una descripción breve, el estado de progreso y la acción «Retomar». En Retomo, el componente aparece en «Actividades / Lista de tarjetas», en la pantalla «Elige una actividad»." }
+    ],
+    "Diseño/Cuándo no usarlo": [
+      { "tipo": "parrafo", "texto": "No utilizar la tarjeta para información sin una actividad asociada, para agrupar varias acciones ni como un enlace o botón que ocupe toda la tarjeta. Para avisos y resúmenes deben utilizarse los componentes de Resumen; para filtrar actividades, Filtro / Selección semántica. La tarjeta tiene una sola acción: «Retomar»." }
+    ],
+    "Diseño/Anatomía": [
+      { "tipo": "parrafo", "texto": "La tarjeta es un elemento de la lista de actividades formado por seis partes. La ilustración y la etiqueta de estado se cambian mediante Instance Swap; el título, la descripción y el nombre accesible del botón son propiedades de texto." },
+      {
+        "tipo": "ejemplo",
+        "nombre": "Ejemplo visual · Anatomía de tarjeta",
+        "titulo": "Tarjeta de actividad · ejemplo de Retomo",
+        "componenteId": "88:19",
+        "leyenda": "Contenedor: superficie blanca con borde y esquinas redondeadas; agrupa una única actividad.\nIlustración: imagen de la actividad (Ilustración · elegir); decorativa salvo que aporte información.\nTítulo: nombre de la actividad, encabezado de nivel 2 (Título).\nDescripción: frase breve que recuerda en qué consiste la actividad (Descripción).\nEtiqueta de estado: Sin empezar, En progreso o Finalizada (Estado · componente); informativa, no interactiva.\nBotón Retomar: única acción de la tarjeta; su nombre accesible incluye el título de la actividad."
+      }
+    ],
+    "Diseño/Comportamiento": [
+      { "tipo": "lista", "numerada": true, "items": [
+        "La tarjeta no es interactiva en sí misma: solo el botón «Retomar» recibe el foco y se activa.",
+        "Al activar «Retomar», la persona pasa a «Retoma tu actividad» con los datos de esa actividad.",
+        "La etiqueta de estado refleja el progreso guardado: Sin empezar, En progreso o Finalizada. Solo cambia cuando cambia el progreso.",
+        "Al buscar o filtrar, la lista muestra solo las tarjetas que coinciden; si no hay ninguna, aparece el mensaje «No hay actividades para esta búsqueda».",
+        "Los textos largos ocupan varias líneas: la tarjeta crece en altura y no recorta el título ni la descripción."
+      ] }
+    ],
+    "Diseño/Estados": [
+      { "tipo": "tabla", "nombre": "Tabla · Estados de Tarjeta", "columnas": [{ "titulo": "Estado", "ancho": 270 }, { "titulo": "Descripción" }], "filas": [
+        ["Sin empezar", "Etiqueta «Sin empezar»: la actividad todavía no tiene pasos realizados."],
+        ["En progreso", "Etiqueta «En progreso»: hay pasos realizados y otros pendientes."],
+        ["Finalizada", "Etiqueta «Finalizada»: todos los pasos están realizados."],
+        ["Retomar · Normal", "Botón en reposo."],
+        ["Retomar · Hover", "Puntero sobre el botón; cambia el fondo."],
+        ["Retomar · Foco", "Foco de teclado en el botón; indicador visible alrededor, distinto de hover."],
+        ["Retomar · Presionado", "Momento de activación del botón."]
+      ] },
+      { "tipo": "instancias", "nombre": "Ejemplos visuales · Estados de progreso de la tarjeta", "titulo": "Estado de la actividad · Estado · componente", "componenteId": "88:19", "porFila": 1, "items": [
+        { "etiqueta": "Sin empezar", "props": { "Estado · componente": "84:20", "Estado textual · documentación": "Sin empezar" } },
+        { "etiqueta": "En progreso", "props": { "Estado · componente": "84:22", "Estado textual · documentación": "En progreso" } },
+        { "etiqueta": "Finalizada", "props": { "Estado · componente": "84:24", "Estado textual · documentación": "Finalizada" } }
+      ] },
+      { "tipo": "estados", "nombre": "Ejemplos visuales · Estados del botón Retomar", "titulo": "Botón «Retomar» dentro de la tarjeta · estados de interacción", "setId": "102:135", "propiedad": "Estado", "fijas": { "Tipo": "Primario" }, "valores": ["Normal", "Hover", "Foco", "Presionado"], "porFila": 2 }
+    ],
+    "Diseño/Consideraciones de accesibilidad": [
+      { "tipo": "lista", "items": [
+        "Mantener el orden visual y de lectura: título, descripción, estado y botón. La ilustración no debe separar el título de su acción.",
+        "Comunicar el estado con texto visible en la etiqueta, no solo con el color (WCAG 1.4.1).",
+        "Asegurar contraste de 4,5:1 en título, descripción y etiqueta, y de 3:1 en el indicador de foco y en el borde cuando sea necesario para identificar la tarjeta (WCAG 1.4.3 y 1.4.11).",
+        "El foco del botón debe verse completo, sin quedar recortado por la tarjeta ni tapado por otros elementos (WCAG 2.4.7 y 2.4.11).",
+        "Permitir textos largos y ampliación al 200 % sin solapes: la tarjeta crece en altura y el botón no tapa el texto (WCAG 1.4.4 y 1.4.10).",
+        "El botón mide al menos 24 × 24 CSS px (WCAG 2.5.8); en Retomo usa el alto de control de 48 px."
+      ] }
+    ],
+    "Desarrollo/Semántica HTML": [
+      { "tipo": "parrafo", "texto": "Representar la lista con <ul> y cada tarjeta con un <li> que contiene un <article> nombrado por su título. El título es un <h2>, por debajo del <h1> de la pantalla («Elige una actividad»). La etiqueta de estado es texto, no un control. La acción es un <button> nativo cuyo nombre accesible empieza por el texto visible e incluye la actividad: «Retomar: Preparar materiales para la clase». La ilustración es decorativa: alt=\"\" en la imagen." }
+    ],
+    "Desarrollo/Implementación de la interacción": [
+      { "tipo": "lista", "items": [
+        "Hacer enfocable solo el botón «Retomar»; no añadir tabindex a la tarjeta ni convertirla entera en un enlace.",
+        "Activar «Retomar» con Enter y Espacio (botón nativo) y abrir «Retoma tu actividad» con los datos de la actividad elegida; al llegar, llevar el foco al encabezado principal de la nueva pantalla.",
+        "Construir el nombre accesible a partir del texto visible y del título, de modo que empiece por «Retomar» (WCAG 2.5.3). La propiedad «Nombre accesible Retomar · handoff» de Figma documenta este valor, pero no crea ningún atributo.",
+        "Generar la etiqueta de estado a partir del progreso guardado. La propiedad «Estado textual · documentación» es solo documentación y no cambia la etiqueta visible."
+      ] }
+    ],
+    "Desarrollo/Integración con la lista de actividades": [
+      { "tipo": "parrafo", "texto": "El buscador, los filtros, el contador «N actividades encontradas» y el mensaje sin resultados pertenecen a la pantalla, no a la tarjeta. Al cambiar los resultados, anunciar el nuevo número con una región aria-live=\"polite\" en el contador, sin mover el foco. La tarjeta solo recibe sus datos: título, descripción, ilustración, estado y destino de «Retomar»." }
+    ],
+    "Desarrollo/Ejemplo de implementación": [
+      { "tipo": "parrafo", "texto": "Estructura HTML de referencia: una tarjeta dentro de la lista de actividades. La navegación al activar «Retomar» y la carga del progreso guardado requieren lógica adicional." },
+      { "tipo": "codigo", "nombre": "Código HTML accesible · Tarjeta", "archivo": "tarjeta-actividad.html", "lenguaje": "HTML", "codigo": "<ul class=\"actividades\">\n  <li>\n    <article class=\"tarjeta\" aria-labelledby=\"actividad-1-titulo\">\n      <img src=\"preparar-materiales.svg\" alt=\"\">\n      <h2 id=\"actividad-1-titulo\">Preparar materiales para la clase</h2>\n      <p>Reunir los materiales para la próxima clase.</p>\n      <p class=\"etiqueta\">En progreso</p>\n      <button type=\"button\"\n              aria-label=\"Retomar: Preparar materiales para la clase\">\n        Retomar\n      </button>\n    </article>\n  </li>\n</ul>" },
+      { "tipo": "subtitulo", "texto": "Elementos de accesibilidad del código" },
+      { "tipo": "tabla", "nombre": "Tabla · Elementos de accesibilidad de Tarjeta", "columnas": [{ "titulo": "Elemento", "ancho": 290 }, { "titulo": "Función de accesibilidad", "ancho": 530 }, { "titulo": "Implementación en Retomo" }], "filas": [
+        ["<ul> / <li>", "Comunican que hay una lista y cuántas actividades contiene.", "La lista pertenece a la pantalla; cada tarjeta es un elemento."],
+        ["<article aria-labelledby>", "Agrupa la actividad y le da nombre con su título.", "aria-labelledby apunta al id del <h2> de la tarjeta."],
+        ["<h2>", "Permite saltar entre actividades con la navegación por encabezados.", "Por debajo del <h1> «Elige una actividad»."],
+        ["<img alt=\"\">", "Oculta la ilustración decorativa a los lectores de pantalla.", "Si la ilustración aporta información, usar un alt descriptivo."],
+        ["<p class=\"etiqueta\">", "El estado se lee como texto, no como un control.", "Texto visible: Sin empezar, En progreso o Finalizada."],
+        ["<button aria-label>", "Acción única de la tarjeta, operable con Enter y Espacio.", "El nombre empieza por el texto visible «Retomar» e incluye la actividad."]
+      ] }
+    ],
+    "QA/Teclado y foco": [
+      { "tipo": "lista", "items": [
+        "Recorrer la lista con Tab y Shift+Tab: solo el botón «Retomar» de cada tarjeta recibe el foco, en el orden visual de las tarjetas.",
+        "Comprobar que el indicador de foco es visible, completo y no queda tapado por la tarjeta ni por otros elementos.",
+        "Activar «Retomar» con Enter y con Espacio y verificar que se abre la actividad correcta y que el foco llega al encabezado de la nueva pantalla."
+      ] }
+    ],
+    "QA/Semántica y tecnologías asistivas": [
+      { "tipo": "lista", "items": [
+        "Con lector de pantalla, comprobar que se anuncian la lista y su número de elementos, y que cada título se anuncia como encabezado de nivel 2.",
+        "Verificar que cada botón se anuncia como «Retomar: <título de la actividad>, botón», distinto en cada tarjeta.",
+        "Comprobar que la etiqueta de estado se lee como texto y que la ilustración decorativa no se anuncia."
+      ] }
+    ],
+    "QA/Comportamiento": [
+      { "tipo": "lista", "items": [
+        "Probar las tres etiquetas de estado y confirmar que coinciden con el progreso guardado de cada actividad.",
+        "Activar «Retomar» en varias tarjetas y verificar que cada una abre su propia actividad.",
+        "Probar títulos y descripciones largos: el texto se muestra completo y el botón no lo tapa."
+      ] }
+    ],
+    "QA/Integración en la lista de actividades": [
+      { "tipo": "lista", "items": [
+        "Buscar y filtrar: comprobar que el contador coincide con las tarjetas mostradas y que el cambio se anuncia sin mover el foco.",
+        "Verificar el caso sin resultados: aparece el mensaje y no quedan tarjetas vacías.",
+        "Volver desde la actividad y comprobar que la etiqueta refleja el progreso actualizado."
+      ] }
+    ],
+    "QA/Estados visuales y adaptabilidad": [
+      { "tipo": "lista", "items": [
+        "Comprobar los estados del botón (normal, hover, foco y presionado) y las tres etiquetas, sin depender solo del color.",
+        "Medir el contraste del texto (mínimo 4,5:1) y del borde y el foco (mínimo 3:1 cuando corresponda).",
+        "Probar texto al 200 %, zoom hasta 400 %, reflujo a 320 CSS px y espaciado de texto (WCAG 1.4.12): no se pierde contenido ni aparece desplazamiento horizontal innecesario.",
+        "Verificar el tamaño del objetivo del botón (mínimo 24 × 24 CSS px, WCAG 2.5.8)."
+      ] }
+    ],
+    "QA/Métodos de verificación": [
+      { "tipo": "lista", "items": [
+        "Automáticas: usar axe DevTools o Accessibility Insights para detectar encabezados, nombres de botón, imágenes sin alt y problemas de contraste comprobables mediante reglas.",
+        "Manuales: comprobar la interacción con teclado y con tecnologías asistivas como NVDA o VoiceOver. Registrar navegador, lector de pantalla y versiones.",
+        "Combinadas: validar manualmente los hallazgos automáticos que requieran interpretación, como si la ilustración es decorativa o si el nombre del botón es comprensible. Las herramientas automáticas no sustituyen las pruebas manuales."
+      ] }
+    ]
+  }
+}
