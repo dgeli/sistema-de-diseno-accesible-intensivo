@@ -1,0 +1,259 @@
+{
+  "figma": {
+    "fileKey": "OUjThXVPzo0oHoNTt2yRTE",
+    "nodeId": "112:127",
+    "nombre": "Search / Campo · estados",
+    "ficha": {
+      "id": "230:272",
+      "nombre": "03 · Search · Ficha completa"
+    },
+    "propiedades": {
+      "Contenido": "contenidoInicial (valor inicial del campo)",
+      "Estado": "deshabilitado (prop); «Con texto» sale del valor; hover y foco con :hover y :focus-visible"
+    },
+    "variantes": [
+      "Normal",
+      "Hover",
+      "Foco",
+      "Con texto",
+      "Deshabilitado"
+    ]
+  },
+  "apg": {
+    "patron": null,
+    "url": null,
+    "ejemplos": [],
+    "consultado": "2026-12-13",
+    "actualizado": null,
+    "sinPatron": "La APG no tiene patrón para un campo de búsqueda con botón de envío y sin sugerencias (Combobox es para campos con lista emergente). Search se compone de controles nativos dentro de un punto de referencia de búsqueda.",
+    "partes": [
+      {
+        "parte": "Región de búsqueda (form role=\"search\")",
+        "patron": "Landmarks · Search",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/search.html"
+      },
+      {
+        "parte": "Botón «Buscar»",
+        "patron": "Button (Botón / Retomo · sistema)",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+      }
+    ]
+  },
+  "html": {
+    "elemento": "componente Search: <form role=\"search\" aria-label> con <label for>, <input type=\"search\" aria-describedby>, <p> de ayuda y el Botón (type=\"submit\"); <p role=\"status\" aria-atomic=\"true\"> para los resultados",
+    "estructura": "La componente es el patrón completo de la ficha 03: etiqueta, campo, ayuda, botón «Buscar» y región de estado, siempre presente y vacía al principio. La lista de actividades, el mensaje sin coincidencias y «Mostrar todas las actividades» los pone la pantalla."
+  },
+  "nombreAccesible": {
+    "origen": "Campo: la etiqueta visible «Busca una actividad» (label for/id); descripción: la ayuda con aria-describedby. Región: aria-label «Buscar actividades». Botón: su texto «Buscar».",
+    "excluye": []
+  },
+  "teclado": [
+    {
+      "tecla": "Tab",
+      "efecto": "Lleva el foco al campo y después al botón «Buscar»; el foco es visible en los dos.",
+      "fuente": "Ficha 03 (QA · Teclado y foco)",
+      "historia": "Normal"
+    },
+    {
+      "tecla": "Shift+Tab",
+      "efecto": "Vuelve del botón al campo.",
+      "fuente": "Ficha 03 (QA · Teclado y foco)",
+      "historia": "Normal"
+    },
+    {
+      "tecla": "Enter",
+      "efecto": "En el campo, ejecuta la búsqueda (envía el formulario sin recargar); el foco se queda en el campo.",
+      "fuente": "Ficha 03 (Comportamiento 2)",
+      "historia": "ConTexto"
+    },
+    {
+      "tecla": "Clic",
+      "efecto": "En «Buscar», ejecuta la misma búsqueda que Enter; el foco se queda en el botón.",
+      "fuente": "Ficha 03 (QA · Teclado y foco)",
+      "historia": "ConTexto"
+    },
+    {
+      "tecla": "Enter",
+      "efecto": "Con el campo vacío, ejecuta una búsqueda sin criterio (todas las actividades).",
+      "fuente": "Ficha 03 (Comportamiento 3)",
+      "historia": "Normal"
+    },
+    {
+      "tecla": "Clic",
+      "efecto": "Escribir no cambia nada hasta ejecutar la búsqueda: ni resultados ni anuncios.",
+      "fuente": "Ficha 03 (Implementación de la interacción)",
+      "historia": "Resultados"
+    },
+    {
+      "tecla": "Clic",
+      "efecto": "«Mostrar todas las actividades» (de la pantalla) vacía la consulta y devuelve el foco al campo.",
+      "fuente": "Ficha 03 (Implementación de la interacción)",
+      "historia": "SinCoincidencias"
+    },
+    {
+      "tecla": "Tab",
+      "efecto": "Deshabilitado: el campo y el botón no reciben el foco.",
+      "fuente": "Variante Deshabilitado",
+      "historia": "Deshabilitado"
+    }
+  ],
+  "foco": "Borde de border/width-focus (3 px) en semantic/color/focus con :focus-visible en el campo, como el Acordeón. Un outline transparente lo hace visible en el modo de contraste forzado. El botón usa el foco del Botón.",
+  "atributos": [
+    {
+      "atributo": "role=\"search\" + aria-label",
+      "donde": "form",
+      "motivo": "Punto de referencia de búsqueda con nombre «Buscar actividades», localizable por regiones.",
+      "fuente": "Ficha 03 y APG Landmarks"
+    },
+    {
+      "atributo": "<label for> + id",
+      "donde": "label e input",
+      "motivo": "Nombre del campo «Busca una actividad», visible siempre.",
+      "fuente": "Ficha 03"
+    },
+    {
+      "atributo": "type=\"search\"",
+      "donde": "input",
+      "motivo": "Campo nativo de búsqueda; Enter envía el formulario.",
+      "fuente": "Ficha 03"
+    },
+    {
+      "atributo": "aria-describedby",
+      "donde": "input",
+      "motivo": "Apunta a la ayuda «Puedes buscar por palabras clave…».",
+      "fuente": "Ficha 03"
+    },
+    {
+      "atributo": "type=\"submit\"",
+      "donde": "Botón «Buscar»",
+      "motivo": "Envía el formulario: misma acción que Enter.",
+      "fuente": "Ficha 03"
+    },
+    {
+      "atributo": "role=\"status\" + aria-atomic=\"true\"",
+      "donde": "p de resultados",
+      "motivo": "Anuncia «4 actividades encontradas» sin mover el foco; presente y vacía desde el principio.",
+      "fuente": "Ficha 03"
+    },
+    {
+      "atributo": "disabled",
+      "donde": "input y Botón",
+      "motivo": "Solo en la variante Deshabilitado, cuando de verdad no se puede buscar.",
+      "fuente": "Variante Deshabilitado"
+    }
+  ],
+  "wcag": [
+    {
+      "criterio": "1.3.1",
+      "nombre": "Información y relaciones",
+      "como": "label for/id, aria-describedby y form role=search."
+    },
+    {
+      "criterio": "1.4.3",
+      "nombre": "Contraste mínimo",
+      "como": "Etiqueta y ayuda en text/primary, valor en text/secondary sobre blanco y lavanda."
+    },
+    {
+      "criterio": "1.4.10",
+      "nombre": "Reflujo",
+      "como": "A 320 CSS px el botón pasa debajo del campo, sin desplazamiento horizontal."
+    },
+    {
+      "criterio": "1.4.11",
+      "nombre": "Contraste sin texto",
+      "como": "Borde del campo en border/strong y foco en semantic/color/focus a 3:1 o más."
+    },
+    {
+      "criterio": "1.4.12",
+      "nombre": "Espaciado del texto",
+      "como": "Sin alturas fijas: el campo usa altura mínima."
+    },
+    {
+      "criterio": "2.1.1",
+      "nombre": "Teclado",
+      "como": "Tab, Enter en el campo y Enter/Espacio en el botón."
+    },
+    {
+      "criterio": "2.4.3",
+      "nombre": "Orden del foco",
+      "como": "Campo, botón; el foco no se mueve al actualizar resultados."
+    },
+    {
+      "criterio": "2.4.6",
+      "nombre": "Encabezados y etiquetas",
+      "como": "Etiqueta descriptiva «Busca una actividad»."
+    },
+    {
+      "criterio": "2.4.7",
+      "nombre": "Foco visible",
+      "como": "Borde de 3 px en semantic/color/focus con :focus-visible en el campo; el botón, el del Botón."
+    },
+    {
+      "criterio": "2.4.11",
+      "nombre": "Foco no oculto (mínimo)",
+      "como": "Sin overflow que recorte el indicador."
+    },
+    {
+      "criterio": "2.5.8",
+      "nombre": "Tamaño del objetivo (mínimo)",
+      "como": "Campo de 54 px de alto y botón de 48 px."
+    },
+    {
+      "criterio": "3.2.2",
+      "nombre": "Al introducir datos",
+      "como": "Escribir no cambia resultados: solo al enviar."
+    },
+    {
+      "criterio": "3.3.2",
+      "nombre": "Etiquetas o instrucciones",
+      "como": "Etiqueta e instrucción visibles siempre, también al escribir."
+    },
+    {
+      "criterio": "4.1.2",
+      "nombre": "Nombre, función y valor",
+      "como": "Controles nativos con nombre y descripción."
+    },
+    {
+      "criterio": "4.1.3",
+      "nombre": "Mensajes de estado",
+      "como": "role=status anuncia el número de resultados sin mover el foco."
+    }
+  ],
+  "noAplica": [
+    {
+      "punto": "Combobox (sugerencias al escribir)",
+      "motivo": "La ficha pide que los resultados no cambien al escribir: no hay lista emergente."
+    },
+    {
+      "punto": "Elemento <search>",
+      "motivo": "La APG lo da como alternativa a form role=\"search\"; la ficha fija form role=\"search\", que es equivalente."
+    },
+    {
+      "punto": "Escape para vaciar el campo",
+      "motivo": "Lo hacen algunos navegadores con type=\"search\", no todos; no se programa ni se promete."
+    },
+    {
+      "punto": "Lista de resultados, mensaje sin coincidencias y «Mostrar todas las actividades»",
+      "motivo": "Son de la pantalla; la componente da la región de estado, la búsqueda ejecutada y el foco del campo."
+    },
+    {
+      "punto": "Placeholder",
+      "motivo": "Aprobado sin placeholder: la etiqueta y la ayuda ya explican qué escribir (descripción de Figma corregida)."
+    }
+  ],
+  "tokensQueFaltan": [],
+  "preguntas": [],
+  "pruebasManuales": [
+    "NVDA + Firefox/Chrome y VoiceOver + Safari: el campo se anuncia «Busca una actividad, búsqueda» con la ayuda; la región «Buscar actividades» aparece en la lista de regiones.",
+    "Al buscar, se anuncia una sola vez «4 actividades encontradas»; al escribir no se anuncia nada.",
+    "«Mostrar todas las actividades» devuelve el foco al campo y anuncia el número de actividades.",
+    "Zoom al 200 % y al 400 % y reflujo a 320 CSS px: etiqueta, campo, ayuda y botón visibles sin desplazamiento horizontal.",
+    "Modo de contraste forzado de Windows: borde del campo y foco visibles.",
+    "Teclado móvil (iOS y Android): la tecla de buscar envía el formulario."
+  ],
+  "aprobado": {
+    "por": "Daniela Geli",
+    "fecha": "2026-12-13",
+    "notas": "Aprobado con las recomendaciones: componente Search en Search/CampoEstados (patrón completo de la ficha 03); foco de 3 px (border/width-focus) en semantic/color/focus, enlazado en Figma sin la sombra; sin placeholder; «Con texto» con borde de 2 px; API etiqueta, ayuda, textoBoton, nombreRegion, contenidoInicial, onBuscar, mensajeResultados, deshabilitado, id y ref al campo. Tokens nuevos en Figma: space/15, size/field-min y border/width-focus-control; la ayuda de la pantalla usa Retomo / Body en text/primary."
+  }
+}

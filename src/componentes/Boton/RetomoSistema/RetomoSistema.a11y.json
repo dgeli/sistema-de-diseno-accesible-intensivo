@@ -1,0 +1,188 @@
+{
+  "figma": {
+    "fileKey": "OUjThXVPzo0oHoNTt2yRTE",
+    "nodeId": "102:135",
+    "nombre": "Botón / Retomo · sistema",
+    "ficha": {
+      "id": "230:272",
+      "nombre": "03 · Search · Ficha completa (botón «Buscar»)"
+    },
+    "propiedades": {
+      "Etiqueta": "etiqueta",
+      "Nombre accesible · handoff": "nombreAccesible (solo si el contrato lo pide; no crea aria-label por sí mismo)",
+      "Tipo": "tipo: 'Primario' | 'Secundario'",
+      "Estado": "deshabilitado (prop); hover, foco y presionado con :hover, :focus-visible y :active"
+    },
+    "variantes": [
+      "Tipo=Primario, Estado=Normal",
+      "Tipo=Primario, Estado=Hover",
+      "Tipo=Primario, Estado=Foco",
+      "Tipo=Primario, Estado=Presionado",
+      "Tipo=Primario, Estado=Deshabilitado",
+      "Tipo=Secundario, Estado=Normal",
+      "Tipo=Secundario, Estado=Hover",
+      "Tipo=Secundario, Estado=Foco",
+      "Tipo=Secundario, Estado=Presionado",
+      "Tipo=Secundario, Estado=Deshabilitado"
+    ]
+  },
+  "apg": {
+    "patron": "Button",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
+    "ejemplos": [
+      {
+        "nombre": "Button Examples",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/button/examples/button/"
+      }
+    ],
+    "consultado": "2026-12-13",
+    "actualizado": "2026-01-20",
+    "sinPatron": null,
+    "partes": []
+  },
+  "html": {
+    "elemento": "<button> nativo (componente Boton, carpeta Boton/RetomoSistema), type=\"button\" por defecto o type=\"submit\" dentro de un formulario",
+    "estructura": "Un solo elemento con la etiqueta como texto. El ejemplo de la APG usa div o a con role=\"button\" y tabindex=\"0\"; aquí no hacen falta porque el botón nativo ya da función, foco y teclado."
+  },
+  "nombreAccesible": {
+    "origen": "Texto visible de la etiqueta. Si hace falta más contexto (p. ej. «Buscar actividades»), nombreAccesible, que siempre empieza por la etiqueta visible (2.5.3).",
+    "excluye": []
+  },
+  "teclado": [
+    {
+      "tecla": "Tab",
+      "efecto": "Lleva el foco al botón; el foco es visible.",
+      "fuente": "APG y descripción de Figma",
+      "historia": "PrimarioNormal"
+    },
+    {
+      "tecla": "Enter",
+      "efecto": "Activa el botón; el foco se queda en él.",
+      "fuente": "APG",
+      "historia": "PrimarioNormal"
+    },
+    {
+      "tecla": "Espacio",
+      "efecto": "Activa el botón, igual que Enter.",
+      "fuente": "APG",
+      "historia": "PrimarioNormal"
+    },
+    {
+      "tecla": "Clic",
+      "efecto": "Activa el botón.",
+      "fuente": "APG",
+      "historia": "SecundarioNormal"
+    },
+    {
+      "tecla": "Tab",
+      "efecto": "Un botón deshabilitado no recibe el foco ni se activa.",
+      "fuente": "Descripción de Figma («Deshabilitado no debe activarse»)",
+      "historia": "PrimarioDeshabilitado"
+    }
+  ],
+  "foco": "Borde de border/width-focus-control (4 px) en semantic/color/focus con :focus-visible; el fondo y la etiqueta no cambian. Un outline transparente lo hace visible en el modo de contraste forzado.",
+  "atributos": [
+    {
+      "atributo": "<button> nativo",
+      "donde": "botón",
+      "motivo": "Función button, foco y Enter/Espacio sin ARIA ni tabindex.",
+      "fuente": "APG y descripción de Figma"
+    },
+    {
+      "atributo": "type",
+      "donde": "button",
+      "motivo": "\"button\" por defecto para no enviar formularios sin querer; \"submit\" para «Buscar».",
+      "fuente": "Ficha 03 (Semántica)"
+    },
+    {
+      "atributo": "disabled",
+      "donde": "button",
+      "motivo": "Solo cuando la acción no es operable; lo saca del orden de Tab.",
+      "fuente": "Descripción de Figma"
+    },
+    {
+      "atributo": "aria-label",
+      "donde": "button",
+      "motivo": "Solo con nombreAccesible; debe contener la etiqueta visible.",
+      "fuente": "APG y descripción de Figma (2.5.3)"
+    }
+  ],
+  "wcag": [
+    {
+      "criterio": "1.4.3",
+      "nombre": "Contraste mínimo",
+      "como": "Etiqueta blanca sobre action-default y action-hover; action-hover sobre blanco en el secundario."
+    },
+    {
+      "criterio": "1.4.11",
+      "nombre": "Contraste sin texto",
+      "como": "Borde del secundario y foco en semantic/color/focus a 3:1 o más."
+    },
+    {
+      "criterio": "1.4.12",
+      "nombre": "Espaciado del texto",
+      "como": "Sin ancho ni alto fijos: el botón crece con la etiqueta."
+    },
+    {
+      "criterio": "2.1.1",
+      "nombre": "Teclado",
+      "como": "Enter y Espacio del botón nativo."
+    },
+    {
+      "criterio": "2.4.7",
+      "nombre": "Foco visible",
+      "como": "Borde de 4 px en semantic/color/focus con :focus-visible, distinto del hover."
+    },
+    {
+      "criterio": "2.4.11",
+      "nombre": "Foco no oculto (mínimo)",
+      "como": "Sin overflow que recorte el indicador."
+    },
+    {
+      "criterio": "2.5.3",
+      "nombre": "Etiqueta en el nombre",
+      "como": "El nombre accesible empieza por la etiqueta visible."
+    },
+    {
+      "criterio": "2.5.8",
+      "nombre": "Tamaño del objetivo (mínimo)",
+      "como": "Alto mínimo size/control-md (48 px)."
+    },
+    {
+      "criterio": "4.1.2",
+      "nombre": "Nombre, función y valor",
+      "como": "button nativo con nombre de su texto."
+    }
+  ],
+  "noAplica": [
+    {
+      "punto": "role=\"button\" y tabindex=\"0\"",
+      "motivo": "Los usa el ejemplo de la APG sobre div y a; con <button> nativo sobran."
+    },
+    {
+      "punto": "aria-pressed",
+      "motivo": "«Presionado» es el estado momentáneo (:active), no un conmutador; la descripción de Figma lo dice."
+    },
+    {
+      "punto": "aria-haspopup",
+      "motivo": "No es un botón de menú."
+    },
+    {
+      "punto": "aria-disabled",
+      "motivo": "Aprobado: disabled nativo, como pide Figma; Search no deshabilita el botón por estar vacío."
+    }
+  ],
+  "tokensQueFaltan": [],
+  "preguntas": [],
+  "pruebasManuales": [
+    "NVDA + Firefox/Chrome y VoiceOver + Safari: se anuncia «Buscar, botón» (o el nombre accesible completo).",
+    "Modo de contraste forzado de Windows: borde, etiqueta y foco visibles en los dos tipos.",
+    "Zoom al 200 % y al 400 % y espaciado de texto: la etiqueta no se corta.",
+    "Puntero: el estado presionado se ve al mantener pulsado y no queda fijo."
+  ],
+  "aprobado": {
+    "por": "Daniela Geli",
+    "fecha": "2026-12-13",
+    "notas": "Aprobado con las recomendaciones: componente Boton en Boton/RetomoSistema; foco de 4 px con el token nuevo border/width-focus-control (enlazado en Figma y descripción corregida); disabled nativo; ancho según la etiqueta con relleno space/14 y alto mínimo size/control-md; API etiqueta, tipo, deshabilitado, nombreAccesible, type y onClick."
+  }
+}

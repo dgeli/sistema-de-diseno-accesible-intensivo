@@ -218,6 +218,9 @@ export const measures: MeasureToken[] = [
   m('space/23', 23),
   m('size/accordion-row-min', 46, 'Altura mínima de la fila de pregunta (Ayuda / Acordeón interactivo).'),
   m('border/width-focus', 3, 'Grosor del borde de foco de las tarjetas (Ayuda / Acordeón interactivo).'),
+  m('space/15', 15),
+  m('size/field-min', 54, 'Altura mínima del campo de texto (Search / Campo · estados).'),
+  m('border/width-focus-control', 4, 'Grosor del borde de foco de los botones (Botón / Retomo · sistema).'),
 ];
 
 const WEIGHT: Record<string, number> = { Regular: 400, 'Semi Bold': 600, Bold: 700 };

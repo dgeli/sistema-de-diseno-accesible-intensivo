@@ -93,6 +93,9 @@
   --space-23: 23px;
   --size-accordion-row-min: 46px;
   --border-width-focus: 3px;
+  --space-15: 15px;
+  --size-field-min: 54px;
+  --border-width-focus-control: 4px;
 
   /* Estilos de texto */
   --retomo-h1-font-family: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
