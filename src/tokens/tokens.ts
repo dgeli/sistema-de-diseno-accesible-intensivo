@@ -5,7 +5,7 @@
  * https://www.figma.com/design/OUjThXVPzo0oHoNTt2yRTE/Retomo
  *   - Colección de variables «Retomo / Color» (modo «Claro»)
  *   - Colección de variables «Retomo / Medidas» (modo «Base»)
- *   - Estilos de texto «Retomo / …»
+ *   - Estilos de texto «Retomo / …» (Inter; «Retomo / Code» usa IBM Plex Mono)
  * La colección «Retomo / Prototipo dinámico» no se incluye: Figma la marca
  * como «Solo prototipo Figma (no token de diseño)».
  *
@@ -211,9 +211,10 @@ const t = (
   fontStyle: 'Regular' | 'Semi Bold',
   fontSize: number,
   lineHeight: number | null,
+  fontFamily = 'Inter',
 ): TextStyleToken => ({
   name,
-  fontFamily: 'Inter',
+  fontFamily,
   fontStyle,
   fontWeight: WEIGHT[fontStyle],
   fontSize,
@@ -249,11 +250,13 @@ export const typography: TextStyleToken[] = [
   t('Retomo / Icon / Check', 'Semi Bold', 20, null),
   t('Retomo / Label / Emphasis', 'Semi Bold', 13, 20),
   t('Retomo / Accordion / Question', 'Semi Bold', 15, 23),
+  t('Retomo / Code', 'Regular', 16, 23, 'IBM Plex Mono'),
 ];
 
-/** Pila de fuentes para la familia de Figma (Inter) con respaldo del sistema. */
+/** Pila de fuentes para cada familia de Figma, con respaldo del sistema. */
 export const fontStack: Record<string, string> = {
   Inter: "'Inter', system-ui, 'Segoe UI', Roboto, sans-serif",
+  'IBM Plex Mono': "'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace",
 };
 
 /** Devuelve el valor hexadecimal de un color base o de un rol (resolviendo el alias). */

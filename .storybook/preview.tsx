@@ -1,7 +1,7 @@
 import { definePreview } from '@storybook/react-vite'
 import addonA11y from '@storybook/addon-a11y';
 import addonDocs from '@storybook/addon-docs';
-// Tokens de Figma y fuente Inter para todas las historias y páginas de documentación.
+// Tokens de Figma y fuentes (Inter e IBM Plex Mono) para todas las historias y páginas de documentación.
 import '../src/index.css';
 
 export default definePreview({

@@ -213,7 +213,7 @@ export function TypeScale({ sample = 'Retoma tus actividades paso a paso' }: { s
     <div className="sb-unstyled fd fd-table-wrap" role="region" aria-label="Tabla de estilos de texto" tabIndex={0}>
       <table className="fd-table">
       <caption>
-        Estilos de texto de Figma. Familia Inter. «Auto» significa que Figma calcula el interlineado; en CSS es{' '}
+        Estilos de texto de Figma. Familia Inter, salvo Retomo / Code (IBM Plex Mono). «Auto» significa que Figma calcula el interlineado; en CSS es{' '}
         <Code>normal</Code>.
       </caption>
       <thead>

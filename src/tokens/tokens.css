@@ -192,4 +192,8 @@
   --retomo-accordion-question-font-weight: 600;
   --retomo-accordion-question-font-size: 15px;
   --retomo-accordion-question-line-height: 23px;
+  --retomo-code-font-family: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --retomo-code-font-weight: 400;
+  --retomo-code-font-size: 16px;
+  --retomo-code-line-height: 23px;
 }

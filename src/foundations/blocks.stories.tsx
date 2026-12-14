@@ -54,7 +54,8 @@ export const Tipografia = meta.story({
   render: () => <TypeScale />,
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('rowheader', { name: /^Retomo \/ H1--/ })).toBeVisible();
-    await expect(canvas.getAllByRole('row')).toHaveLength(28);
+    await expect(canvas.getByRole('rowheader', { name: /^Retomo \/ Code--/ })).toBeVisible();
+    await expect(canvas.getAllByRole('row')).toHaveLength(29);
   },
 });
 
