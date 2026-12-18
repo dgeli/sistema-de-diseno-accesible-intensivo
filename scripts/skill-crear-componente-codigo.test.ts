@@ -80,6 +80,18 @@ describe('skill crear-componente-codigo', () => {
     expect(revisarContrato(c)).toContain('apg.sinPatron debe explicar por qué no hay patrón');
   });
 
+  it('sin ficha exige quién lo decidió y por qué', () => {
+    const sinMotivo = { ...contratoValido(), figma: { ...contratoValido().figma, ficha: null } };
+    expect(revisarContrato(sinMotivo)).toContain('figma.sinFicha debe decir quién decidió seguir sin ficha y por qué');
+    const conMotivo = { ...sinMotivo, figma: { ...sinMotivo.figma, sinFicha: 'La persona decidió seguir con la descripción de Figma.' } };
+    expect(revisarContrato(conMotivo)).toEqual([]);
+  });
+
+  it('la ficha no puede ser la propia componente', () => {
+    const c = { ...contratoValido(), figma: { ...contratoValido().figma, ficha: { id: '1:2', nombre: 'Prueba / Botón' } } };
+    expect(revisarContrato(c)).toContain('figma.ficha apunta a la propia componente: si no hay ficha, usa null y figma.sinFicha');
+  });
+
   it('detecta valores en crudo en el CSS, pero no dentro de var() ni en comentarios', () => {
     const css = 'a { color: #fff; }\nb { margin: var(--space-4); }\n/* 3px */\nc { border: 1.4px solid var(--x); }\nd:hover { inline-size: 100%; }';
     expect(valoresEnCrudo(css).map((h: { valor: string }) => h.valor)).toEqual(['#fff', '1.4px']);

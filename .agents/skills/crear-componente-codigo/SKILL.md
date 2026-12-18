@@ -22,7 +22,8 @@ Ejemplo completo: `src/componentes/Paso/CasillaYEtiqueta/` (el Checkbox).
 ## Reglas que no se saltan
 
 - **La accesibilidad va antes que el código.** No se escribe `.tsx`, `.css` ni historias hasta que el contrato existe y la persona lo ha aprobado (`aprobado` relleno). `auditar` falla si no lo está.
-- **Figma es la fuente de verdad.** Si Figma, la ficha y la APG no coinciden, **para y pregunta**. No elijas tú.
+- **Figma es la fuente de verdad.** Si Figma, la ficha y la APG no coinciden, **para y pregunta**. No elijas tú. Que Figma mande no quiere decir que tenga razón: la recomendación de cada pregunta explica qué le pasa a la persona usuaria con cada opción y recomienda la que es accesible, aunque no sea la de Figma ([patron-apg.md](references/patron-apg.md)).
+- **No añadas lo que nadie ha pedido.** Ni props, ni opciones, ni comportamientos que Figma y la ficha no definan (por ejemplo, un texto alternativo opcional para una ilustración que la ficha da como decorativa). Si crees que hace falta, va a `preguntas`.
 - **Primero HTML nativo.** La APG dice qué comportamiento y qué semántica debe tener la componente. Sus ejemplos no son código de producción. Si existe un elemento nativo (`button`, `input`, `details`, `dialog`…), se usa ese y no se añade ARIA que repita su semántica (nada de `aria-checked` en un `input type="checkbox"`). Sin ARIA es mejor que con ARIA mal puesto.
 - **Solo tokens.** Ningún color, medida, radio, borde ni tipografía en crudo. Si falta un token, **para y pregunta**: el token se crea en Figma y se regenera con `npm run tokens`. No edites `tokens.css` a mano.
 - **Mismos nombres que Figma**, con las conversiones de [nombres.md](references/nombres.md).
@@ -40,7 +41,11 @@ Invoca `/component-docs` y `/write-stories` antes de editar nada y sigue lo que 
 2. Localiza la componente en `00` con `use_figma` (solo lectura): `id`, `name`, `description`, `componentPropertyDefinitions` y las variantes con sus ids.
 3. `get_design_context` del set (con captura) para medidas, variables y estilos de texto. Trátalo como un prototipo visual: lo conviertes a CSS con tokens, nunca copias el Tailwind.
 4. Lee la ficha: `figma/fichas/NN-nombre.json` si existe; si no, los textos de la ficha en Figma con `use_figma`. Los apartados de **Desarrollo** y **QA** son la especificación que el código debe cumplir.
-5. Si la componente **no tiene ficha**, para y propón hacerla primero con `/crear-componente-figma`.
+5. Si la componente **no tiene ficha**, para y dale a la persona a elegir entre dos caminos:
+   - **Hacer primero la ficha** con `/crear-componente-figma` (recomendado: la ficha es la especificación de Desarrollo y QA).
+   - **Seguir sin ficha**, con la descripción, las propiedades y las variantes de Figma como especificación.
+
+   Decide la persona, no tú. Si elige seguir, en el contrato `figma.ficha` es `null` y `figma.sinFicha` dice quién lo decidió y por qué. No pongas otro nodo en `ficha` para pasar la auditoría.
 6. Anota cada valor del diseño que no tenga token y cada contradicción entre la descripción, la ficha y las variantes. Van al contrato como `preguntas`.
 
 ### 2. Buscar el patrón en la APG
