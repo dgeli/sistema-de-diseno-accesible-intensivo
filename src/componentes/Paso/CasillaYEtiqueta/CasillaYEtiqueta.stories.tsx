@@ -1,4 +1,5 @@
 import { expect, fn } from 'storybook/test';
+import { iniciarLector } from '../../../../.storybook/lector-pantalla/lector';
 import preview from '../../../../.storybook/preview';
 import { CasillaYEtiqueta } from './CasillaYEtiqueta';
 
@@ -156,5 +157,34 @@ export const Reflujo = meta.story({
     const paso = canvas.getByRole('listitem');
     // Sin desplazamiento horizontal: la etiqueta pasa a varias líneas.
     await expect(paso.scrollWidth).toBeLessThanOrEqual(paso.clientWidth);
+  },
+});
+
+// Lo que anunciaría un lector de pantalla (pestaña «Lector de pantalla»). Sigue la prueba manual del
+// contrato con NVDA y VoiceOver; el lector virtual dice los roles en inglés.
+export const LectorDePantalla = meta.story({
+  name: 'Lector de pantalla',
+  render: (args) => (
+    <>
+      <CasillaYEtiqueta {...args} numero="1." texto="Preparar el cuaderno" />
+      <CasillaYEtiqueta {...args} numero="2." texto="Encontrar la carpeta con las hojas" marcadoInicial />
+    </>
+  ),
+  play: async (contexto) => {
+    const lector = await iniciarLector(contexto);
+    // Modo exploración: la posición de cada paso en la lista. El número «1.» no se lee aparte.
+    await expect(await lector.siguiente()).toEqual(['listitem, level 1, position 1, set size 2']);
+    await expect(await lector.siguiente()).toEqual(['checkbox, Preparar el cuaderno, not checked']);
+
+    // Con Tab: nombre (sin el número), rol y estado; Espacio cambia el estado.
+    await expect(await lector.tab()).toEqual(['checkbox, Preparar el cuaderno, not checked']);
+    await lector.tecla(' ');
+    // Limitación del lector virtual (versión 0.33): lee el atributo HTML «checked» y no el estado
+    // real de la casilla, así que tras Espacio sigue diciendo «not checked». NVDA y VoiceOver leen
+    // el estado real («marcada»): eso queda en las pruebas manuales del contrato. Aquí se comprueba
+    // el estado en el DOM.
+    await expect(contexto.canvas.getByRole('checkbox', { name: 'Preparar el cuaderno' })).toBeChecked();
+    await expect(await lector.tab()).toEqual(['checkbox, Encontrar la carpeta con las hojas, checked']);
+    await expect(contexto.args.onChange).toHaveBeenCalledOnce();
   },
 });

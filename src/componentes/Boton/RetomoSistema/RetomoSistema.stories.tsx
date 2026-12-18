@@ -1,4 +1,5 @@
 import { expect, fn } from 'storybook/test';
+import { iniciarLector } from '../../../../.storybook/lector-pantalla/lector';
 import preview from '../../../../.storybook/preview';
 import { Boton } from './RetomoSistema';
 
@@ -114,5 +115,32 @@ export const EtiquetaLarga = meta.story({
   play: async ({ canvas }) => {
     const boton = canvas.getByRole('button');
     await expect(boton.scrollWidth).toBeLessThanOrEqual(boton.clientWidth);
+  },
+});
+
+// Lo que anunciaría un lector de pantalla (pestaña «Lector de pantalla»). Sigue la prueba manual del
+// contrato con NVDA y VoiceOver; el lector virtual dice los roles en inglés.
+export const LectorDePantalla = meta.story({
+  name: 'Lector de pantalla',
+  render: (args) => (
+    <>
+      <Boton {...args} />
+      <Boton etiqueta="Buscar" nombreAccesible="Buscar actividades" />
+      <Boton etiqueta="Guardar los pasos" tipo="Secundario" deshabilitado />
+    </>
+  ),
+  play: async (contexto) => {
+    const lector = await iniciarLector(contexto);
+    await expect(await lector.tab()).toEqual(['button, Retomar']);
+    // Activarlo no cambia lo que se anuncia: no es un conmutador (sin aria-pressed).
+    await lector.tecla('{Enter}');
+    await expect(await lector.anunciarFoco()).toEqual(['button, Retomar']);
+    await expect(contexto.args.onClick).toHaveBeenCalledOnce();
+    // El nombre accesible empieza por la etiqueta visible.
+    await expect(await lector.tab()).toEqual(['button, Buscar actividades']);
+    // El deshabilitado no recibe el foco, pero se encuentra en modo exploración.
+    await expect(await lector.siguiente()).toEqual(['Buscar']);
+    await lector.siguiente();
+    await expect(await lector.siguiente()).toEqual(['button, Guardar los pasos, disabled']);
   },
 });
