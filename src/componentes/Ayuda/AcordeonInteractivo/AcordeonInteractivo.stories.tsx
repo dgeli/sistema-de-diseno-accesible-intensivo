@@ -1,4 +1,5 @@
 import { expect, fn } from 'storybook/test';
+import { iniciarLector } from '../../../../.storybook/lector-pantalla/lector';
 import preview from '../../../../.storybook/preview';
 import { AcordeonInteractivo } from './AcordeonInteractivo';
 
@@ -180,5 +181,38 @@ export const Reflujo = meta.story({
     const boton = canvas.getByRole('button', { name: PREGUNTA });
     const tarjeta = boton.closest('.retomo-acordeon') as HTMLElement;
     await expect(tarjeta.scrollWidth).toBeLessThanOrEqual(tarjeta.clientWidth);
+  },
+});
+
+// Lo que anunciaría un lector de pantalla (pestaña «Lector de pantalla»). Sigue la prueba manual del
+// contrato con NVDA y VoiceOver; el lector virtual dice los roles en inglés.
+export const LectorDePantalla = meta.story({
+  name: 'Lector de pantalla',
+  play: async (contexto) => {
+    const lector = await iniciarLector(contexto);
+    const boton = `button, ${PREGUNTA}, 1 control`;
+
+    // Modo exploración: la pregunta está en la jerarquía de encabezados, como h3 bajo el h2.
+    await expect(await lector.siguienteEncabezado()).toEqual(['heading, ¿Necesitas ayuda?, level 2']);
+    await expect(await lector.siguienteEncabezado()).toEqual([`heading, ${PREGUNTA}, level 3`]);
+
+    // Con Tab: nombre (sin el +), rol y estado.
+    await expect(await lector.tab()).toEqual([`${boton}, not expanded`]);
+    await lector.tecla('{Enter}');
+    await expect(await lector.anunciarFoco()).toEqual([`${boton}, expanded`]);
+    // En modo exploración, la respuesta se lee justo después de la pregunta.
+    const leido = [];
+    for (let i = 0; i < 5; i++) leido.push(...(await lector.siguiente()));
+    await expect(leido).toEqual([
+      PREGUNTA,
+      `end of ${boton}, expanded`,
+      `end of heading, ${PREGUNTA}, level 3`,
+      'paragraph',
+      RESPUESTA,
+    ]);
+
+    await lector.tecla(' ');
+    await expect(await lector.anunciarFoco()).toEqual([`${boton}, not expanded`]);
+    await expect(contexto.args.alCambiar).toHaveBeenLastCalledWith(false);
   },
 });
