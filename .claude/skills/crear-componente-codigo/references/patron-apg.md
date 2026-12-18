@@ -65,3 +65,9 @@ Muchas componentes de Retomo no son widgets: una tarjeta, una etiqueta de estado
 ## Cuando la APG y Figma no coinciden
 
 Ejemplos: la APG pide Flecha abajo y la ficha no lo menciona, la ficha pide una tecla que la APG no recoge o la variante de Figma no tiene estado de foco. No elijas tú: ponlo en `preguntas` del contrato con las dos fuentes citadas y una recomendación.
+
+La recomendación **no es «seguir Figma» por defecto**. Las descripciones de Figma también se equivocan. Por ejemplo, el indicador de progreso pedía una región `<nav>` y no es navegación, porque no tiene nada que se pueda elegir ni activar. En cada pregunta:
+
+1. Di qué oye o qué puede hacer la persona usuaria con cada opción (lector de pantalla, teclado, zoom).
+2. Recomienda la opción accesible, con su criterio WCAG o su apartado de la APG, aunque contradiga a Figma.
+3. Si la persona elige cambiar lo que dice Figma, apunta en el contrato que hay que corregir la descripción o la ficha en Figma, para que la siguiente vez no vuelva el error.

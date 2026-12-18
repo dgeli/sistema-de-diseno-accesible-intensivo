@@ -9,7 +9,9 @@ export interface Contrato {
     fileKey: string;
     nodeId: string;
     nombre: string;
-    ficha: { id: string; nombre: string };
+    /** null si la persona decidió seguir sin ficha; el motivo va en sinFicha. */
+    ficha: { id: string; nombre: string } | null;
+    sinFicha?: string | null;
     propiedades: Record<string, string>;
     variantes: string[];
   };
@@ -52,7 +54,11 @@ export function OrigenFigma({ contrato }: { contrato: Contrato }) {
       <div>
         <dt>Ficha</dt>
         <dd>
-          <a href={urlFigma(figma.fileKey, figma.ficha.id)}>{figma.ficha.nombre}</a>
+          {figma.ficha ? (
+            <a href={urlFigma(figma.fileKey, figma.ficha.id)}>{figma.ficha.nombre}</a>
+          ) : (
+            `Sin ficha. ${figma.sinFicha ?? ''}`.trim()
+          )}
         </dd>
       </div>
       <div>

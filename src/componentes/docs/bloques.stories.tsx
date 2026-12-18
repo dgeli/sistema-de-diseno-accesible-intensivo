@@ -23,6 +23,21 @@ export const Origen = meta.story({
   },
 });
 
+export const OrigenSinFicha = meta.story({
+  name: 'Origen sin ficha',
+  args: {
+    contrato: {
+      ...contrato,
+      figma: { ...contrato.figma, ficha: null, sinFicha: 'La persona decidió seguir con la descripción de Figma.' },
+    },
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('Sin ficha. La persona decidió seguir con la descripción de Figma.')).toBeVisible();
+    await expect(canvas.queryAllByRole('link', { name: /Ficha completa/ })).toHaveLength(0);
+    await expect(canvas.getByRole('link', { name: 'Paso / Casilla y etiqueta' })).toBeVisible();
+  },
+});
+
 export const Teclado = meta.story({
   render: () => <TablaTeclado contrato={contrato} />,
   play: async ({ canvas }) => {
