@@ -263,11 +263,12 @@
     "Control por voz: «pulsar Retomar» encuentra los botones y permite elegir uno.",
     "Zoom al 200 % (1.4.4) y al 400 %, reflujo a 320 CSS px (1.4.10) y espaciado de texto (1.4.12): no se pierde contenido ni hay desplazamiento horizontal.",
     "Modo de contraste forzado de Windows: se ven el borde de la tarjeta, la etiqueta y el foco.",
-    "En la pantalla real: «Retomar» abre la actividad correcta y el foco llega al encabezado principal."
+    "En la pantalla real: «Retomar» abre la actividad correcta y el foco llega al encabezado principal.",
+    "En la pantalla real, al recorrer la lista con Tab y Shift+Tab, nada tapa el botón con foco, por ejemplo una cabecera fija (2.4.11)."
   ],
   "aprobado": {
     "por": "Daniela Geli",
     "fecha": "2026-12-28",
-    "notas": "Aprobado con las recomendaciones: «Retomar» es un botón y se aclara la documentación de Boton; el foco de Boton (1,45:1 frente a su fondo) se corrige aparte, primero en Figma (corregido el 2026-12-28: anillo exterior de 4 px con hueco blanco de 3 px); etiqueta de estado interna hasta que tenga ficha; en pantallas estrechas, ilustración arriba, textos y al final estado y botón; «Finalizada» mantiene «Retomar», como en Figma; ancho del botón según la etiqueta; componente Tarjeta con nivelEncabezado 2–6, 2 por defecto. Ampliado el mismo día con su visto bueno, tras la auditoría independiente: criterio 1.4.4 y dónde queda el foco con Enter y Espacio. También aprobó dejar escrito que la ilustración siempre es decorativa."
+    "notas": "Aprobado con las recomendaciones: «Retomar» es un botón y se aclara la documentación de Boton; el foco de Boton (1,45:1 frente a su fondo) se corrige aparte, primero en Figma (corregido el 2026-12-28: anillo exterior de 4 px con hueco blanco de 3 px); etiqueta de estado interna hasta que tenga ficha; en pantallas estrechas, ilustración arriba, textos y al final estado y botón; «Finalizada» mantiene «Retomar», como en Figma; ancho del botón según la etiqueta; componente Tarjeta con nivelEncabezado 2–6, 2 por defecto. Ampliado el mismo día con su visto bueno, tras la auditoría independiente: criterio 1.4.4 y dónde queda el foco con Enter y Espacio. También aprobó dejar escrito que la ilustración siempre es decorativa y añadir la prueba manual de foco no tapado (2.4.11)."
   }
 }
