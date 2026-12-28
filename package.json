@@ -1,8 +1,51 @@
 {
-  "name": "sistema-diseno",
-  "private": true,
-  "version": "0.0.0",
+  "name": "@dgeli/retomo",
+  "version": "0.1.0",
+  "description": "Retomo: sistema de diseño accesible en React. Trae su documentación funcional para personas y agentes en docs/.",
+  "keywords": [
+    "design-system",
+    "react",
+    "accesibilidad",
+    "tanstack-intent"
+  ],
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dgeli/sistema-de-diseno-accesible-intensivo.git"
+  },
   "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./estilos.css": "./dist/estilos.css",
+    "./fuentes.css": "./dist/fuentes.css",
+    "./docs/*": "./docs/*",
+    "./package.json": "./package.json"
+  },
+  "agents": {
+    "docs": "./docs/llms.txt",
+    "skills": "./skills"
+  },
+  "bin": {
+    "retomo": "./bin/retomo.mjs"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "skills",
+    "bin",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -10,18 +53,25 @@
     "lint:tokens": "node scripts/comprobar-tokens.ts",
     "preview": "vite preview",
     "tokens": "node scripts/build-tokens.ts",
-    "test": "vitest run",
+    "test": "vitest run --project unit --project storybook",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "build:lib": "vite build -c vite.lib.config.ts && tsc -p tsconfig.lib.json",
+    "docs": "storybook build -o node_modules/.cache/retomo-storybook --quiet && node scripts/build-docs.ts",
+    "prepack": "npm run build:lib && npm run docs",
+    "test:paquete": "vitest run --project paquete"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",
     "@fontsource/inter": "^5.3.2",
-    "inter-ui": "^4.1.1",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "inter-ui": "^4.1.1"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.2.0",
     "@chromatic-com/storybook": "latest",
     "@guidepup/virtual-screen-reader": "^0.33.0",
     "@storybook/addon-a11y": "^11.0.5",
@@ -37,7 +87,9 @@
     "@vitest/coverage-v8": "latest",
     "oxlint": "^1.94.0",
     "playwright": "latest",
+    "react": "^19.3.1",
     "react-docgen": "^8.0.2",
+    "react-dom": "^19.3.1",
     "remark-gfm": "^4.0.1",
     "storybook": "^11.0.5",
     "storybook-addon-pseudo-states": "^11.0.5",

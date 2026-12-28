@@ -32,3 +32,13 @@ Archivo de Figma: https://www.figma.com/design/OUjThXVPzo0oHoNTt2yRTE/Retomo (p�
 - Para crear una componente nueva en Figma, con su ficha de documentación, usa la skill `/crear-componente-figma`.
 - Para pasar una componente de Figma a código (React, historias y documentación en Storybook), usa la skill `/crear-componente-codigo`. Antes de escribir código, busca su patrón en la APG y escribe el contrato de accesibilidad, que la persona tiene que aprobar.
 - La accesibilidad la revisa siempre el subagente `auditor-accesibilidad` (`.claude/agents/auditor-accesibilidad.md`), nunca quien construye la componente. Empieza con el contexto limpio y solo puede leer. Lánzalo con `Agent` y `subagent_type: "auditor-accesibilidad"` (nunca `fork`), pasándole solo la carpeta y la fase (`contrato` o `final`).
+
+## Documentación para agentes de otros proyectos
+
+La librería se publica como `@dgeli/retomo` y lleva dentro su documentación, generada de lo que ya existe (MDX, contratos `.a11y.json`, props e historias del manifiesto de Storybook, tokens). No se escribe documentación aparte para agentes.
+
+- `npm run docs` genera `docs/` (`llms.txt`, una ficha por componente, fundamentos, `tokens.json`, `manifest.json`) y `skills/retomo/SKILL.md`. No se editan a mano y no van en git; `prepack` los genera antes de empaquetar.
+- Una componente entra en el paquete cuando se exporta en `src/index.ts`.
+- `npm run test:paquete` empaqueta la librería, la instala en un proyecto vacío y prueba `npx retomo agentes`, que escribe el índice en el `AGENTS.md` de ese proyecto.
+- Cada cambio que note quien usa la librería lleva un changeset (`npx changeset`): de ahí salen la versión y el `CHANGELOG.md` del paquete.
+- La publicación en GitHub Packages está preparada pero no se hace sola: hay que lanzarla a mano y con permiso de la persona.

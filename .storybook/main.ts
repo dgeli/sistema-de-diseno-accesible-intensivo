@@ -19,6 +19,7 @@ export default defineMain({
     "storybook-addon-pseudo-states"
   ],
   "framework": "@storybook/react-vite",
+  features: { componentsManifest: true },
   // Pestaña «Lector de pantalla»: el lector virtual usa la misma copia de user-event que las
   // historias (ver lector-pantalla/user-event.ts). El lector no se preempaqueta: si Vite lo
   // empaquetara, metería dentro otra copia de storybook/test y volvería el problema.

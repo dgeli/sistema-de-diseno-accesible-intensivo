@@ -1,5 +1,6 @@
 # Revisa cada pull request y cada cambio en main:
-# tipos, lint (oxlint y regla «solo tokens»), tests de tokens y tests de historias de Storybook (con accesibilidad).
+# tipos, lint (oxlint y regla «solo tokens»), tests de tokens y de historias de Storybook (con accesibilidad),
+# y la librería empaquetada con su documentación, instalada en un proyecto vacío.
 name: CI
 
 on:
@@ -39,8 +40,22 @@ jobs:
       - name: Lint (oxlint y regla «solo tokens»)
         run: npm run lint
 
-      - name: Tests (tokens e historias de Storybook)
-        run: npm test
-
+      # Storybook primero: su manifiesto de componentes es la fuente de la documentación del paquete.
       - name: Compilar Storybook
         run: npm run build-storybook
+
+      - name: Compilar la librería
+        run: npm run build:lib
+
+      - name: Generar la documentación del paquete (docs/ y skills/)
+        run: node scripts/build-docs.ts
+        env:
+          RETOMO_STORYBOOK: storybook-static
+
+      - name: Tests (tokens, documentación e historias de Storybook)
+        run: npm test
+        env:
+          RETOMO_DOCS: obligatoria
+
+      - name: Prueba de consumidor (instalar el paquete en un proyecto vacío)
+        run: npm run test:paquete
