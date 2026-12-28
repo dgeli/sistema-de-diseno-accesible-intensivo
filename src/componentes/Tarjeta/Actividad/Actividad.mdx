@@ -26,7 +26,7 @@ No se usa para información sin una actividad asociada, para agrupar varias acci
 
 - **Contenedor**: superficie blanca con borde y esquinas redondeadas. Agrupa una sola actividad y se llama como su título.
 - **Ilustración**: imagen decorativa. Los lectores de pantalla no la anuncian.
-- **Título**: nombre de la actividad, encabezado de nivel 2 bajo el `h1` de la pantalla.
+- **Título**: nombre de la actividad, encabezado de nivel 2 por defecto, bajo el `h1` de la pantalla. El nivel se adapta a la página con `nivelEncabezado`.
 - **Descripción**: frase breve que recuerda en qué consiste la actividad.
 - **Etiqueta de estado**: «Sin empezar», «En progreso» o «Finalizada». Es texto, no un control.
 - **Botón «Retomar»**: la única acción. Es la componente [Boton](?path=/docs/componentes-boton-retomosistema--docs).
@@ -64,6 +64,12 @@ Los estados de la ficha de Figma, con el mismo nombre. Hover, foco y presionado 
 La pantalla pone la lista (`ul`) y un `li` por tarjeta.
 
 <Canvas of={Historias.ListaDeActividades} />
+
+### Otro nivel de encabezado
+
+Si la lista va dentro de una sección con su propio encabezado, el título baja de nivel. A la vista no cambia.
+
+<Canvas of={Historias.OtroNivelDeEncabezado} />
 
 ### Texto largo
 
@@ -109,7 +115,7 @@ La tarjeta crece en altura y no recorta el texto.
 
 ### Patrón
 
-La APG no tiene patrón de tarjeta: es contenido con una acción. El botón sigue el patrón **Button**. «Retomar» es un botón y no un enlace porque pasa al paso siguiente del mismo proceso.
+La APG no tiene patrón de tarjeta: es contenido con una acción. El botón sigue el patrón [Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/), y los nombres del artículo y del botón, la práctica [Providing Accessible Names and Descriptions](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/). «Retomar» es un botón y no un enlace porque pasa al paso siguiente del mismo proceso.
 
 ### Teclado
 
