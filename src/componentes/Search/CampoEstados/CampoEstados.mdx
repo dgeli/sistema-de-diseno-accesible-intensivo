@@ -68,11 +68,13 @@ La etiqueta, la ayuda, el botón y el mensaje ocupan las líneas que necesitan. 
 
 ## Comportamiento y resultados
 
-Escribir no cambia la lista ni anuncia nada: la búsqueda se hace al pulsar Enter o «Buscar». Con el campo vacío se muestran todas las actividades. La región de estado dice cuántas hay: «1 actividad encontrada», «4 actividades encontradas».
+Escribir no cambia la lista ni anuncia nada: la búsqueda se hace al pulsar Enter o «Buscar». Con el campo vacío se muestran todas las actividades. La región de estado dice cuántas hay: «4 actividades encontradas».
+
+Cuando se ha buscado algo, el mensaje también lo dice: «1 actividad encontrada para “plantas”». Así cambia aunque dos búsquedas seguidas den el mismo número de resultados. Si el texto fuera idéntico, el lector de pantalla no tendría nada nuevo que anunciar y parecería que la segunda búsqueda no ha hecho nada.
 
 <Canvas of={Historias.Resultados} />
 
-Si no hay coincidencias, la pantalla lo dice con texto y ofrece «Mostrar todas las actividades». Ese botón vacía la búsqueda y devuelve el foco al campo.
+Si no hay coincidencias, la pantalla lo dice con texto, también con lo buscado, y ofrece «Mostrar todas las actividades». Ese botón vacía la búsqueda y devuelve el foco al campo.
 
 <Canvas of={Historias.SinCoincidencias} />
 
@@ -105,7 +107,7 @@ Si no hay coincidencias, la pantalla lo dice con texto y ofrece «Mostrar todas 
     },
     {
       title: 'Resultados anunciados',
-      text: 'Una región role="status" presente desde el principio anuncia el número de resultados, una sola vez.',
+      text: 'Una región role="status" presente desde el principio anuncia el número de resultados y lo buscado, una sola vez.',
       owners: 'Desarrollo, QA',
     },
   ]}
@@ -138,9 +140,16 @@ import { Search } from '@dgeli/retomo';
 
 const campo = useRef<HTMLInputElement>(null);
 
+// Con lo buscado, el mensaje cambia en cada búsqueda y el lector de pantalla lo anuncia.
+const mensaje = (n: number, consulta: string) => {
+  if (n === 0) return `No hay actividades que coincidan con “${consulta}”.`;
+  const cantidad = n === 1 ? '1 actividad encontrada' : `${n} actividades encontradas`;
+  return consulta ? `${cantidad} para “${consulta}”` : cantidad;
+};
+
 <Search
   ref={campo}
   onBuscar={(consulta) => setConsulta(consulta)}
-  mensajeResultados={consulta === null ? '' : n === 1 ? '1 actividad encontrada' : `${n} actividades encontradas`}
+  mensajeResultados={consulta === null ? '' : mensaje(n, consulta)}
 />
 ```
