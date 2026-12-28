@@ -13,7 +13,8 @@ Es la especificación de accesibilidad de la componente. Reúne Figma (la compon
     "fileKey": "OUjThXVPzo0oHoNTt2yRTE",
     "nodeId": "101:134",                         // COMPONENT_SET o COMPONENT en 00
     "nombre": "Paso / Casilla y etiqueta",       // nombre exacto en Figma
-    "ficha": { "id": "230:313", "nombre": "04 · Checkbox · Ficha completa" },
+    "ficha": { "id": "230:313", "nombre": "04 · Checkbox · Ficha completa" }, // null si la persona decidió seguir sin ficha
+    "sinFicha": null,                            // si ficha es null: quién lo decidió y por qué
     "propiedades": { "Número": "numero", "Texto": "texto", "Estado": "marcado, deshabilitado y pseudoclases" },
     "variantes": ["Marcado", "Sin marcar", "…"] // valores exactos: cada uno será una historia
   },

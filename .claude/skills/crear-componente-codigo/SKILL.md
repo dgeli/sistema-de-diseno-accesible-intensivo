@@ -22,11 +22,13 @@ Ejemplo completo: `src/componentes/Paso/CasillaYEtiqueta/` (el Checkbox).
 ## Reglas que no se saltan
 
 - **La accesibilidad va antes que el código.** No se escribe `.tsx`, `.css` ni historias hasta que el contrato existe y la persona lo ha aprobado (`aprobado` relleno). `auditar` falla si no lo está.
-- **Figma es la fuente de verdad.** Si Figma, la ficha y la APG no coinciden, **para y pregunta**. No elijas tú.
+- **Figma es la fuente de verdad.** Si Figma, la ficha y la APG no coinciden, **para y pregunta**. No elijas tú. Que Figma mande no quiere decir que tenga razón: la recomendación de cada pregunta explica qué le pasa a la persona usuaria con cada opción y recomienda la que es accesible, aunque no sea la de Figma ([patron-apg.md](references/patron-apg.md)).
+- **No añadas lo que nadie ha pedido.** Ni props, ni opciones, ni comportamientos que Figma y la ficha no definan (por ejemplo, un texto alternativo opcional para una ilustración que la ficha da como decorativa). Si crees que hace falta, va a `preguntas`.
 - **Primero HTML nativo.** La APG dice qué comportamiento y qué semántica debe tener la componente. Sus ejemplos no son código de producción. Si existe un elemento nativo (`button`, `input`, `details`, `dialog`…), se usa ese y no se añade ARIA que repita su semántica (nada de `aria-checked` en un `input type="checkbox"`). Sin ARIA es mejor que con ARIA mal puesto.
 - **Solo tokens.** Ningún color, medida, radio, borde ni tipografía en crudo. Si falta un token, **para y pregunta**: el token se crea en Figma y se regenera con `npm run tokens`. No edites `tokens.css` a mano.
 - **Mismos nombres que Figma**, con las conversiones de [nombres.md](references/nombres.md).
 - **Axe en modo error.** `.storybook/preview.tsx` tiene `a11y: { test: 'error' }`. No lo bajes a `todo` ni lo desactives en una historia sin el visto bueno de la persona, que debe quedar escrito en el contrato.
+- **Quien construye no se audita a sí mismo.** El contrato y la componente terminada los revisa el subagente `auditor-accesibilidad`, con contexto limpio y sin poder escribir ([Auditoría independiente](#auditoría-independiente)).
 - **Sé honesto con lo que no se automatiza.** Los tests no sustituyen las pruebas con lector de pantalla, zoom y reflujo. Quedan listadas como pendientes en el contrato y en la documentación.
 - Escribe en español, con el mismo tono que las fichas de Figma.
 
@@ -40,7 +42,11 @@ Invoca `/component-docs` y `/write-stories` antes de editar nada y sigue lo que 
 2. Localiza la componente en `00` con `use_figma` (solo lectura): `id`, `name`, `description`, `componentPropertyDefinitions` y las variantes con sus ids.
 3. `get_design_context` del set (con captura) para medidas, variables y estilos de texto. Trátalo como un prototipo visual: lo conviertes a CSS con tokens, nunca copias el Tailwind.
 4. Lee la ficha: `figma/fichas/NN-nombre.json` si existe; si no, los textos de la ficha en Figma con `use_figma`. Los apartados de **Desarrollo** y **QA** son la especificación que el código debe cumplir.
-5. Si la componente **no tiene ficha**, para y propón hacerla primero con `/crear-componente-figma`.
+5. Si la componente **no tiene ficha**, para y dale a la persona a elegir entre dos caminos:
+   - **Hacer primero la ficha** con `/crear-componente-figma` (recomendado: la ficha es la especificación de Desarrollo y QA).
+   - **Seguir sin ficha**, con la descripción, las propiedades y las variantes de Figma como especificación.
+
+   Decide la persona, no tú. Si elige seguir, en el contrato `figma.ficha` es `null` y `figma.sinFicha` dice quién lo decidió y por qué. No pongas otro nodo en `ficha` para pasar la auditoría.
 6. Anota cada valor del diseño que no tenga token y cada contradicción entre la descripción, la ficha y las variantes. Van al contrato como `preguntas`.
 
 ### 2. Buscar el patrón en la APG
@@ -53,8 +59,9 @@ Sigue [patron-apg.md](references/patron-apg.md):
 ### 3. Escribir el contrato y pedir el visto bueno — BARRERA
 1. Escribe `<Nombre>.a11y.json` con el formato de [contrato-accesibilidad.md](references/contrato-accesibilidad.md), con `aprobado: null`.
 2. Ejecuta `auditar` con `--fase contrato`. Debe fallar solo por `aprobado`.
-3. **Para.** Enséñale a la persona un resumen legible del contrato: patrón y enlaces de la APG, elemento HTML, nombre accesible, tabla de teclado, atributos, criterios WCAG, lo que no aplica y por qué, y **todas las `preguntas`** (tokens que faltan, contradicciones, decisiones de API). Pídele que lo apruebe o lo corrija.
-4. Con su visto bueno, rellena `aprobado` (`{ "por": "<nombre>", "fecha": "AAAA-MM-DD", "notas": "…" }`), vacía `preguntas` con las respuestas aplicadas y sigue. Sin visto bueno, no hay código.
+3. **Auditoría independiente del contrato.** Lanza el subagente `auditor-accesibilidad` como se explica en [Auditoría independiente](#auditoría-independiente), con la fase `contrato`. Corrige los hallazgos que sean errores tuyos y vuelve a lanzarlo hasta que no queden bloqueantes ni importantes que puedas arreglar tú. Lo que el auditor deje como pregunta pasa a `preguntas` del contrato.
+4. **Para.** Enséñale a la persona el informe del auditor tal cual y un resumen legible del contrato: patrón y enlaces de la APG, elemento HTML, nombre accesible, tabla de teclado, atributos, criterios WCAG, lo que no aplica y por qué, y **todas las `preguntas`** (tokens que faltan, contradicciones, decisiones de API). Pídele que lo apruebe o lo corrija.
+5. Con su visto bueno, rellena `aprobado` (`{ "por": "<nombre>", "fecha": "AAAA-MM-DD", "notas": "…" }`), vacía `preguntas` con las respuestas aplicadas y sigue. Sin visto bueno, no hay código.
 
 ### 4. Implementar la componente
 - Elemento nativo del contrato, en una componente React con props tipadas ([nombres.md](references/nombres.md)).
@@ -80,7 +87,19 @@ Sigue [documentacion-mdx.md](references/documentacion-mdx.md): una página MDX e
 2. `npx tsc -b`, `npm run lint` y `npm test`: los tests de la skill pasan `auditar` por todas las componentes de `src/componentes`.
 3. `npx storybook tools test run --changed` (axe en modo error y las `play`). Si una regla de axe falla, se arregla la componente; no se desactiva la regla.
 4. Compara la historia con la captura de Figma: arranca Storybook (`preview_start`) y haz una captura de cada variante.
-5. Resume a la persona: archivos creados, patrón APG, qué tecla prueba cada historia, lo que queda **pendiente de prueba manual** (lector de pantalla, zoom al 400 %, reflujo a 320 px, espaciado de texto) y lo que se haya preguntado o decidido. Recuérdale: «Usa la skill /ui-review para ver las componentes cambiadas en Storybook».
+5. **Auditoría independiente final.** Con Storybook abierto, lanza el subagente `auditor-accesibilidad` con la fase `final` ([Auditoría independiente](#auditoría-independiente)). Arregla cada hallazgo bloqueante e importante y vuelve a lanzarlo, con un subagente nuevo cada vez, hasta que dé **APTA** o **APTA CON CAMBIOS** solo por cosas que tiene que decidir la persona.
+6. Resume a la persona: el último informe del auditor tal cual, archivos creados, patrón APG, qué tecla prueba cada historia, lo que queda **pendiente de prueba manual** (lector de pantalla, zoom al 400 %, reflujo a 320 px, espaciado de texto) y lo que se haya preguntado o decidido. Recuérdale: «Usa la skill /ui-review para ver las componentes cambiadas en Storybook».
+
+## Auditoría independiente
+
+Quien construye la componente no es quien la audita. El subagente `auditor-accesibilidad` (`.claude/agents/auditor-accesibilidad.md`) empieza con el contexto limpio, solo puede leer (archivos, la APG en línea y Storybook en el navegador) y no puede escribir, editar ni ejecutar nada.
+
+Para que la revisión no herede tu sesgo:
+- Lánzalo con la herramienta `Agent` y `subagent_type: "auditor-accesibilidad"`. Nunca uses `fork`, que copiaría esta conversación.
+- El mensaje lleva **solo** la carpeta y la fase, por ejemplo: «Audita `src/componentes/Paso/CasillaYEtiqueta` en fase final». Si Storybook está abierto, añade su dirección. No le cuentes qué has hecho, qué crees que está bien, qué has comprobado ni qué decisiones has tomado: eso lo lee él en los archivos.
+- Cada nueva ronda es un subagente nuevo, no una continuación del anterior.
+- No descartes un hallazgo por tu cuenta. Si crees que el auditor se equivoca, enséñale a la persona el hallazgo y tu motivo, y que decida ella.
+- Enséñale a la persona el informe completo, sin resumirlo ni filtrarlo.
 
 ## Checklist final
 
@@ -92,6 +111,10 @@ Automática (`auditar` → `ok: true`):
 - [ ] Cada `role` y `aria-*` del `.tsx` está justificado en el contrato.
 - [ ] El CSS no tiene valores en crudo.
 - [ ] El MDX tiene los apartados obligatorios y enlaza la APG y Figma.
+
+Auditor independiente (`auditor-accesibilidad`):
+- [ ] El contrato se auditó antes de enseñárselo a la persona.
+- [ ] La auditoría final da APTA, o APTA CON CAMBIOS solo por decisiones de la persona, y ella ha visto el informe completo.
 
 A mano:
 - [ ] Las historias se parecen a la captura de Figma en cada variante, foco incluido.

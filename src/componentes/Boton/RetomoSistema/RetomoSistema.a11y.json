@@ -80,7 +80,7 @@
       "historia": "PrimarioDeshabilitado"
     }
   ],
-  "foco": "Borde de border/width-focus-control (4 px) en semantic/color/focus con :focus-visible; el fondo y la etiqueta no cambian. Un outline transparente lo hace visible en el modo de contraste forzado.",
+  "foco": "Con :focus-visible, hueco de focus/control-offset (3 px) en semantic/color/surface y anillo exterior de border/width-focus-control (4 px) en semantic/color/focus; el botón no cambia. El anillo es un outline, visible también en el modo de contraste forzado. Sobresale 7 px por lado: el contenedor no debe recortarlo.",
   "atributos": [
     {
       "atributo": "<button> nativo",
@@ -116,7 +116,7 @@
     {
       "criterio": "1.4.11",
       "nombre": "Contraste sin texto",
-      "como": "Borde del secundario y foco en semantic/color/focus a 3:1 o más."
+      "como": "Borde del secundario a 3:1 o más. Anillo de foco 17,4:1 con el hueco blanco y con una página blanca; el hueco, 12:1 con el violeta del botón."
     },
     {
       "criterio": "1.4.12",
@@ -131,12 +131,12 @@
     {
       "criterio": "2.4.7",
       "nombre": "Foco visible",
-      "como": "Borde de 4 px en semantic/color/focus con :focus-visible, distinto del hover."
+      "como": "Anillo exterior de 4 px separado por un hueco blanco de 3 px con :focus-visible, distinto del hover."
     },
     {
       "criterio": "2.4.11",
       "nombre": "Foco no oculto (mínimo)",
-      "como": "Sin overflow que recorte el indicador."
+      "como": "Sin overflow que recorte el anillo, que sobresale 7 px."
     },
     {
       "criterio": "2.5.3",
@@ -183,6 +183,6 @@
   "aprobado": {
     "por": "Daniela Geli",
     "fecha": "2026-12-13",
-    "notas": "Aprobado con las recomendaciones: componente Boton en Boton/RetomoSistema; foco de 4 px con el token nuevo border/width-focus-control (enlazado en Figma y descripción corregida); disabled nativo; ancho según la etiqueta con relleno space/14 y alto mínimo size/control-md; API etiqueta, tipo, deshabilitado, nombreAccesible, type y onClick."
+    "notas": "Aprobado con las recomendaciones: componente Boton en Boton/RetomoSistema; foco de 4 px con el token nuevo border/width-focus-control (enlazado en Figma y descripción corregida); disabled nativo; ancho según la etiqueta con relleno space/14 y alto mínimo size/control-md; API etiqueta, tipo, deshabilitado, nombreAccesible, type y onClick. El 2026-12-28 Daniela Geli aprobó cambiar el foco: anillo exterior de 4 px con hueco blanco de 3 px (focus/control-offset), como en Figma, porque el borde interior solo daba 1,45:1 con el violeta."
   }
 }

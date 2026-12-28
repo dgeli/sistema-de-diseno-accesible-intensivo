@@ -19,14 +19,13 @@
   cursor: pointer;
 }
 
-/* «Foco»: borde de 4 px en semantic/color/focus; fondo y etiqueta no cambian. El borde
-   base se queda y el resto se suma por dentro, así la etiqueta no se mueve. */
+/* «Foco»: hueco blanco de 3 px y anillo exterior de 4 px en semantic/color/focus. El botón
+   no cambia ni se mueve. Sobresale 7 px: ningún contenedor debe recortarlo. El anillo es un
+   outline, así que se ve también en el modo de contraste forzado. */
 .retomo-boton:focus-visible {
-  border-color: var(--semantic-color-focus);
-  box-shadow: inset 0 0 0 calc(var(--border-width-focus-control) - var(--border-width-strong)) var(--semantic-color-focus);
-  /* Solo se ve en el modo de contraste forzado, donde box-shadow no se pinta. */
-  outline: var(--border-width-strong) solid transparent;
-  outline-offset: var(--border-width-strong);
+  outline: var(--border-width-focus-control) solid var(--semantic-color-focus);
+  outline-offset: var(--focus-control-offset);
+  box-shadow: 0 0 0 var(--focus-control-offset) var(--semantic-color-surface);
 }
 
 /* Primario */
@@ -62,17 +61,10 @@
   border-color: var(--semantic-color-focus);
 }
 
-/* Foco por encima de hover y presionado. */
-.retomo-boton--primario:focus-visible,
-.retomo-boton--secundario:focus-visible {
-  border-color: var(--semantic-color-focus);
-}
-
 /* «Deshabilitado» */
 .retomo-boton:disabled {
   border-color: var(--border-default);
   color: var(--semantic-color-subtle-text);
-  box-shadow: none;
   cursor: not-allowed;
 }
 

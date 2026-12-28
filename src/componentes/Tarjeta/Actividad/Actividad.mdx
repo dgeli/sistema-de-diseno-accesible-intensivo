@@ -1,0 +1,149 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import { Banner, RuleGrid } from '../../../foundations/blocks';
+import { CriteriosWcag, OrigenFigma, PruebasManuales, TablaAtributos, TablaTeclado } from '../../docs/bloques';
+import * as Historias from './Actividad.stories';
+import contrato from './Actividad.a11y.json';
+
+<Meta of={Historias} />
+
+<Banner title="Tarjeta / Actividad">
+  La tarjeta de Retomo. Presenta una actividad de la lista, con su estado, y permite retomarla.
+</Banner>
+
+<OrigenFigma contrato={contrato} />
+
+## Cuándo usarlo
+
+Para presentar una actividad dentro de una lista y permitir retomarla. Cada tarjeta reúne la ilustración, el título, una descripción breve, el estado de progreso y la acción «Retomar». En Retomo aparece en la pantalla «Elige una actividad».
+
+## Cuándo no usarlo
+
+No se usa para información sin una actividad asociada, para agrupar varias acciones ni como un enlace o botón que ocupe toda la tarjeta. Para avisos y resúmenes están los componentes de Resumen; para filtrar actividades, «Filtro / Selección semántica».
+
+## Anatomía
+
+<Canvas of={Historias.EnProgreso} />
+
+- **Contenedor**: superficie blanca con borde y esquinas redondeadas. Agrupa una sola actividad y se llama como su título.
+- **Ilustración**: imagen decorativa. Los lectores de pantalla no la anuncian.
+- **Título**: nombre de la actividad, encabezado de nivel 2 bajo el `h1` de la pantalla.
+- **Descripción**: frase breve que recuerda en qué consiste la actividad.
+- **Etiqueta de estado**: «Sin empezar», «En progreso» o «Finalizada». Es texto, no un control.
+- **Botón «Retomar»**: la única acción. Es la componente [Boton](?path=/docs/componentes-boton-retomosistema--docs).
+
+## Variantes
+
+Los estados de la ficha de Figma, con el mismo nombre. Hover, foco y presionado no son props: son los del botón, forzados en estas historias.
+
+### Sin empezar
+
+<Canvas of={Historias.SinEmpezar} />
+
+### En progreso
+
+<Canvas of={Historias.EnProgreso} />
+
+### Finalizada
+
+<Canvas of={Historias.Finalizada} />
+
+### Retomar · Hover
+
+<Canvas of={Historias.RetomarHover} />
+
+### Retomar · Foco
+
+<Canvas of={Historias.RetomarFoco} />
+
+### Retomar · Presionado
+
+<Canvas of={Historias.RetomarPresionado} />
+
+### Lista de actividades
+
+La pantalla pone la lista (`ul`) y un `li` por tarjeta.
+
+<Canvas of={Historias.ListaDeActividades} />
+
+### Texto largo
+
+La tarjeta crece en altura y no recorta el texto.
+
+<Canvas of={Historias.TextoLargo} />
+
+## Propiedades
+
+| En Figma | En código |
+| --- | --- |
+| `Título` | `titulo` |
+| `Descripción` | `descripcion` |
+| `Ilustración · elegir` | `ilustracion` (dirección de la imagen) |
+| `Estado · componente` | `estado`: `'Sin empezar'`, `'En progreso'` o `'Finalizada'` |
+| `Nombre accesible Retomar · handoff` | No es una prop: se forma con «Retomar: » y el `titulo` |
+| `Estado textual · documentación` | No es una prop: solo documenta en Figma |
+| — | `onRetomar` y `nivelEncabezado` (2 a 6, por defecto 2) |
+
+<Controls of={Historias.EnProgreso} />
+
+## Accesibilidad
+
+<RuleGrid
+  rules={[
+    {
+      title: 'Cada «Retomar» dice de qué actividad es',
+      text: 'En pantalla todos dicen «Retomar». Su nombre accesible añade el título: «Retomar: Organizar fotos en una carpeta».',
+      owners: 'Diseño, Desarrollo, QA',
+    },
+    {
+      title: 'Una sola acción',
+      text: 'Solo el botón recibe el foco y responde al clic. La tarjeta entera no es un enlace ni un botón.',
+      owners: 'Diseño, Desarrollo',
+    },
+    {
+      title: 'El foco, en la pantalla siguiente',
+      text: 'Al abrir «Retoma tu actividad», la pantalla lleva el foco a su encabezado principal. No lo hace la tarjeta.',
+      owners: 'Desarrollo, QA',
+    },
+  ]}
+/>
+
+### Patrón
+
+La APG no tiene patrón de tarjeta: es contenido con una acción. El botón sigue el patrón **Button**. «Retomar» es un botón y no un enlace porque pasa al paso siguiente del mismo proceso.
+
+### Teclado
+
+<TablaTeclado contrato={contrato} />
+
+### Semántica
+
+<TablaAtributos contrato={contrato} />
+
+### Criterios WCAG 2.2
+
+<CriteriosWcag contrato={contrato} />
+
+### Pruebas manuales pendientes
+
+<PruebasManuales contrato={contrato} />
+
+## Uso en código
+
+```tsx
+import { Tarjeta } from './componentes/Tarjeta/Actividad/Actividad';
+
+<h1>Elige una actividad</h1>
+<ul role="list">
+  {actividades.map((actividad) => (
+    <li key={actividad.id}>
+      <Tarjeta
+        titulo={actividad.titulo}
+        descripcion={actividad.descripcion}
+        ilustracion={actividad.ilustracion}
+        estado={actividad.estado}
+        onRetomar={() => retomar(actividad.id)}
+      />
+    </li>
+  ))}
+</ul>
+```
