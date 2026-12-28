@@ -221,6 +221,7 @@ export const measures: MeasureToken[] = [
   m('space/15', 15),
   m('size/field-min', 54, 'Altura mínima del campo de texto (Search / Campo · estados).'),
   m('border/width-focus-control', 4, 'Grosor del borde de foco de los botones (Botón / Retomo · sistema).'),
+  m('focus/control-offset', 3, 'Separación blanca entre el control y el anillo de foco de botones y filtros.'),
 ];
 
 const WEIGHT: Record<string, number> = { Regular: 400, 'Semi Bold': 600, Bold: 700 };

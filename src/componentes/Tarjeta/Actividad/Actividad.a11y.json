@@ -90,7 +90,7 @@
       "historia": "EnProgreso"
     }
   ],
-  "foco": "Solo recibe foco el botón, con el indicador ya aprobado de Boton: borde de border/width-focus-control (4 px) en semantic/color/focus. La tarjeta no lo recorta (sin overflow). Tras activar «Retomar», la pantalla de destino lleva el foco a su encabezado principal; no es tarea de la tarjeta.",
+  "foco": "Solo recibe foco el botón, con el indicador ya aprobado de Boton: hueco blanco de focus/control-offset (3 px) y anillo exterior de border/width-focus-control (4 px) en semantic/color/focus. La tarjeta no lo recorta (sin overflow). Tras activar «Retomar», la pantalla de destino lleva el foco a su encabezado principal; no es tarea de la tarjeta.",
   "atributos": [
     {
       "atributo": "<article>",
@@ -163,7 +163,7 @@
     {
       "criterio": "1.4.11",
       "nombre": "Contraste sin texto",
-      "como": "Borde de la tarjeta 6:1 y foco 17,4:1 sobre el blanco de la tarjeta. Pendiente en Boton: el foco frente a su fondo violeta es de 1,45:1 y se corregirá aparte, primero en Figma."
+      "como": "Borde de la tarjeta 6:1 y anillo de foco de Boton 17,4:1 sobre el blanco de la tarjeta; el hueco blanco, 12:1 con el violeta del botón."
     },
     {
       "criterio": "1.4.12",

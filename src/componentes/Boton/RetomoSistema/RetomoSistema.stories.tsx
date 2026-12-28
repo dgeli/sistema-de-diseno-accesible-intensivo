@@ -1,3 +1,4 @@
+import type { StoryContext } from '@storybook/react-vite';
 import { expect, fn } from 'storybook/test';
 import { iniciarLector } from '../../../../.storybook/lector-pantalla/lector';
 import preview from '../../../../.storybook/preview';
@@ -14,6 +15,18 @@ const meta = preview.meta({
   tags: ['!autodocs'],
   args: { etiqueta: 'Retomar', tipo: 'Primario', onClick: fn() },
 });
+
+// El anillo va separado del botón: pegado al violeta no se distinguiría (1,45:1).
+const comprobarAnillo = async ({ canvas, userEvent }: Pick<StoryContext, 'canvas' | 'userEvent'>) => {
+  const boton = canvas.getByRole('button');
+  await userEvent.tab();
+  await expect(boton).toHaveFocus();
+  const estilo = getComputedStyle(boton);
+  await expect(estilo.outlineStyle).toBe('solid');
+  await expect(estilo.outlineWidth).toBe(estilo.getPropertyValue('--border-width-focus-control'));
+  await expect(estilo.outlineOffset).toBe(estilo.getPropertyValue('--focus-control-offset'));
+  await expect(estilo.boxShadow).not.toBe('none');
+};
 
 export const PrimarioNormal = meta.story({
   name: 'Tipo=Primario, Estado=Normal',
@@ -39,6 +52,7 @@ export const PrimarioHover = meta.story({
 export const PrimarioFoco = meta.story({
   name: 'Tipo=Primario, Estado=Foco',
   parameters: { pseudo: { focusVisible: BOTON } },
+  play: comprobarAnillo,
 });
 
 export const PrimarioPresionado = meta.story({
@@ -81,6 +95,7 @@ export const SecundarioFoco = meta.story({
   name: 'Tipo=Secundario, Estado=Foco',
   args: { tipo: 'Secundario', etiqueta: 'Elige una actividad' },
   parameters: { pseudo: { focusVisible: BOTON } },
+  play: comprobarAnillo,
 });
 
 export const SecundarioPresionado = meta.story({
