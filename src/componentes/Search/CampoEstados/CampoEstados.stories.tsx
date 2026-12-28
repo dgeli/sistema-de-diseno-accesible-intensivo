@@ -12,6 +12,22 @@ import { Search } from './CampoEstados';
 const CAMPO = '.retomo-search__campo';
 const ETIQUETA = 'Busca una actividad';
 
+// Si la ventana de Storybook no está activa, el navegador mueve el foco sin lanzar «focus» ni pintar
+// :focus-visible (ver .storybook/lector-pantalla/lector.ts). Que la prueba no dependa de eso.
+const ventanaActiva = () => document.hasFocus();
+
+/** El foco se ve. Solo se puede comprobar con la ventana activa; en la CLI y la CI siempre lo está. */
+async function comprobarFocoVisible(elemento: Element) {
+  if (ventanaActiva()) await expect(elemento.matches(':focus-visible')).toBe(true);
+}
+
+/** Avisa del foco como haría el navegador con la ventana activa: sin ello, lo escrito no llega al campo. */
+function avisarDelFoco(elemento: Element) {
+  if (ventanaActiva()) return;
+  elemento.dispatchEvent(new FocusEvent('focus'));
+  elemento.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+}
+
 const meta = preview.meta({
   component: Search,
   tags: ['!autodocs'],
@@ -34,13 +50,13 @@ export const Normal = meta.story({
     // Orden: campo, botón; y de vuelta. El foco se ve en los dos recorridos.
     await userEvent.tab();
     await expect(campo).toHaveFocus();
-    await expect(campo.matches(':focus-visible')).toBe(true);
+    await comprobarFocoVisible(campo);
     await userEvent.tab();
     await expect(boton).toHaveFocus();
-    await expect(boton.matches(':focus-visible')).toBe(true);
+    await comprobarFocoVisible(boton);
     await userEvent.tab({ shift: true });
     await expect(campo).toHaveFocus();
-    await expect(campo.matches(':focus-visible')).toBe(true);
+    await comprobarFocoVisible(campo);
 
     // Campo vacío: búsqueda sin criterio.
     await userEvent.keyboard('{Enter}');
@@ -165,7 +181,9 @@ export const Resultados = meta.story({
     const estado = canvas.getByRole('status');
 
     // Escribir no cambia ni la lista ni la región de estado.
-    await userEvent.type(campo, 'fotos');
+    await userEvent.click(campo);
+    avisarDelFoco(campo);
+    await userEvent.keyboard('fotos');
     await expect(canvas.getAllByRole('listitem')).toHaveLength(4);
     await expect(estado).toBeEmptyDOMElement();
 
