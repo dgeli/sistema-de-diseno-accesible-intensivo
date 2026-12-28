@@ -144,7 +144,7 @@
     {
       "atributo": "role=\"status\" + aria-atomic=\"true\"",
       "donde": "p de resultados",
-      "motivo": "Anuncia «4 actividades encontradas» sin mover el foco; presente y vacía desde el principio.",
+      "motivo": "Anuncia la cantidad y lo buscado, como «1 actividad encontrada para “plantas”», sin mover el foco; con la consulta vacía, solo la cantidad. El texto cambia entre dos búsquedas con el mismo número de resultados. Presente y vacía desde el principio.",
       "fuente": "Ficha 03"
     },
     {
@@ -238,7 +238,7 @@
     {
       "criterio": "4.1.3",
       "nombre": "Mensajes de estado",
-      "como": "role=status anuncia el número de resultados sin mover el foco."
+      "como": "role=status anuncia el número de resultados y lo buscado sin mover el foco."
     }
   ],
   "noAplica": [
@@ -271,18 +271,18 @@
   "preguntas": [],
   "pruebasManuales": [
     "NVDA + Firefox/Chrome y VoiceOver + Safari: el campo se anuncia «Busca una actividad, búsqueda» con la ayuda; la región «Buscar actividades» aparece en la lista de regiones.",
-    "Al buscar, se anuncia una sola vez «4 actividades encontradas»; al escribir no se anuncia nada.",
+    "Al buscar, se anuncia una sola vez la cantidad y lo buscado, como «1 actividad encontrada para “plantas”»; al escribir no se anuncia nada.",
     "«Mostrar todas las actividades» devuelve el foco al campo y anuncia el número de actividades.",
     "Zoom al 200 % y al 400 % y reflujo a 320 CSS px: etiqueta, campo, ayuda y botón visibles sin desplazamiento horizontal.",
     "Espaciado de texto (1.4.12): la etiqueta, la ayuda, el texto escrito, el botón y el mensaje de resultados se leen enteros.",
     "En la pantalla real, al recorrerla con Tab y Shift+Tab, nada tapa el campo ni «Buscar» cuando tienen el foco, por ejemplo una cabecera fija (2.4.11).",
-    "Dos búsquedas seguidas con el mismo número de resultados: comprobar si la segunda se anuncia. Si no, decidir cómo cambia el mensaje, por ejemplo con lo buscado (4.1.3).",
+    "Dos búsquedas seguidas con el mismo número de resultados, como «fotos» y «plantas»: se anuncian las dos, cada una con lo buscado (4.1.3).",
     "Modo de contraste forzado de Windows: borde del campo y foco visibles.",
     "Teclado móvil (iOS y Android): la tecla de buscar envía el formulario."
   ],
   "aprobado": {
     "por": "Daniela Geli",
     "fecha": "2026-12-13",
-    "notas": "Aprobado con las recomendaciones: componente Search en Search/CampoEstados (patrón completo de la ficha 03); foco de 3 px (border/width-focus) en semantic/color/focus, enlazado en Figma sin la sombra; sin placeholder; «Con texto» con borde de 2 px; API etiqueta, ayuda, textoBoton, nombreRegion, contenidoInicial, onBuscar, mensajeResultados, deshabilitado, id y ref al campo. Tokens nuevos en Figma: space/15, size/field-min y border/width-focus-control; la ayuda de la pantalla usa Retomo / Body en text/primary. El 2026-12-28 aprobó completar el teclado según la ficha 03 actualizada: Enter y Espacio en «Buscar» y foco visible también con Shift+Tab. El mismo día, tras la auditoría independiente, aprobó añadir 1.4.1 y 2.5.3, tres pruebas manuales y dejar la «×» de borrar del navegador, y mantener role=\"search\"."
+    "notas": "Aprobado con las recomendaciones: componente Search en Search/CampoEstados (patrón completo de la ficha 03); foco de 3 px (border/width-focus) en semantic/color/focus, enlazado en Figma sin la sombra; sin placeholder; «Con texto» con borde de 2 px; API etiqueta, ayuda, textoBoton, nombreRegion, contenidoInicial, onBuscar, mensajeResultados, deshabilitado, id y ref al campo. Tokens nuevos en Figma: space/15, size/field-min y border/width-focus-control; la ayuda de la pantalla usa Retomo / Body en text/primary. El 2026-12-28 aprobó completar el teclado según la ficha 03 actualizada: Enter y Espacio en «Buscar» y foco visible también con Shift+Tab. El mismo día, tras la auditoría independiente, aprobó añadir 1.4.1 y 2.5.3, tres pruebas manuales y dejar la «×» de borrar del navegador, y mantener role=\"search\". También el 2026-12-28 pidió que el mensaje de resultados incluya lo buscado, en Figma y en código."
   }
 }

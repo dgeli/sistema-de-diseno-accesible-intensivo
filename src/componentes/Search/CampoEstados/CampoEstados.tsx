@@ -20,7 +20,11 @@ export interface SearchProps {
   contenidoInicial?: string;
   /** Se llama al enviar (Enter o «Buscar») con la consulta sin espacios sobrantes. */
   onBuscar?: (consulta: string) => void;
-  /** Mensaje de la región de estado, p. ej. «4 actividades encontradas». Lo pone la pantalla. */
+  /**
+   * Mensaje de la región de estado. Lo pone la pantalla. Que incluya lo buscado, p. ej.
+   * «1 actividad encontrada para “plantas”»: si el texto no cambia entre dos búsquedas, el lector
+   * de pantalla no anuncia la segunda.
+   */
   mensajeResultados?: string;
   /** Solo cuando de verdad no se puede buscar. */
   deshabilitado?: boolean;

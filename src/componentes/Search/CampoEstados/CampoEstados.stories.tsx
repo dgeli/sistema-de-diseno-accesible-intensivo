@@ -154,7 +154,7 @@ export const TextoLargo = meta.story({
     ayuda:
       'Puedes buscar por palabras clave o por el nombre de una actividad. Si no recuerdas el nombre completo, escribe solo la parte que recuerdes, como «carpeta», «plantas» o «receta», y revisa la lista de resultados.',
     textoBoton: 'Buscar en todas las actividades de este curso',
-    mensajeResultados: 'No hay actividades que coincidan con tu búsqueda. Prueba con otra palabra, con una más corta o muestra todas las actividades.',
+    mensajeResultados: 'No hay actividades que coincidan con “https://ejemplo.com/actividadesdefotografiaparaprincipiantesyavanzados”. Prueba con otra palabra, con una más corta o muestra todas las actividades.',
   },
   play: async ({ canvas, canvasElement, args }) => {
     const documento = canvasElement.ownerDocument.documentElement;
@@ -182,7 +182,13 @@ export const TextoLargo = meta.story({
 // «Mostrar todas las actividades» cuando no hay coincidencias.
 const ACTIVIDADES = ['Preparar materiales', 'Organizar fotos', 'Cuidado de plantas', 'Guardar receta'];
 
-const mensaje = (n: number) => (n === 1 ? '1 actividad encontrada' : `${n} actividades encontradas`);
+// El mensaje incluye lo buscado: dos búsquedas con el mismo número de resultados dan textos distintos
+// y el lector de pantalla anuncia las dos. Con la consulta vacía, solo la cantidad.
+const mensaje = (n: number, consulta: string) => {
+  if (n === 0) return `No hay actividades que coincidan con “${consulta}”.`;
+  const cantidad = n === 1 ? '1 actividad encontrada' : `${n} actividades encontradas`;
+  return consulta ? `${cantidad} para “${consulta}”` : cantidad;
+};
 
 function PantallaDeEjemplo({ contenidoInicial = '' }: { contenidoInicial?: string }) {
   const campo = useRef<HTMLInputElement>(null);
@@ -208,7 +214,7 @@ function PantallaDeEjemplo({ contenidoInicial = '' }: { contenidoInicial?: strin
         ref={campo}
         contenidoInicial={vuelta === 0 ? contenidoInicial : ''}
         onBuscar={setConsulta}
-        mensajeResultados={consulta === null || !regionLista ? '' : resultado.length ? mensaje(resultado.length) : 'No hay actividades que coincidan con tu búsqueda.'}
+        mensajeResultados={consulta === null || !regionLista ? '' : mensaje(resultado.length, consulta)}
       />
       {/* La separación de Figma entre el mensaje y la lista. Deja sitio al anillo de foco del botón. */}
       <div style={{ marginBlockStart: 'var(--space-20)' }}>
@@ -249,13 +255,23 @@ export const Resultados = meta.story({
     await expect(estado).toBeEmptyDOMElement();
 
     await userEvent.click(canvas.getByRole('button', { name: 'Buscar' }));
-    await expect(estado).toHaveTextContent('1 actividad encontrada');
+    await expect(estado.textContent).toBe('1 actividad encontrada para “fotos”');
     await expect(canvas.getAllByRole('listitem')).toHaveLength(1);
+
+    // Otra búsqueda con el mismo número de resultados. Al escribir, el mensaje sigue siendo el de la
+    // búsqueda hecha; al buscar, cambia en la misma región y hay algo nuevo que anunciar.
+    await userEvent.clear(campo);
+    await userEvent.type(campo, 'plantas');
+    await expect(estado.textContent).toBe('1 actividad encontrada para “fotos”');
+    await userEvent.click(canvas.getByRole('button', { name: 'Buscar' }));
+    await expect(estado.textContent).toBe('1 actividad encontrada para “plantas”');
+    await expect(canvas.getByRole('status')).toBe(estado);
+    await expect(canvas.getByRole('listitem')).toHaveTextContent('Cuidado de plantas');
 
     // Borrar y buscar vacío descarta la búsqueda anterior.
     await userEvent.clear(campo);
     await userEvent.click(canvas.getByRole('button', { name: 'Buscar' }));
-    await expect(estado).toHaveTextContent('4 actividades encontradas');
+    await expect(estado.textContent).toBe('4 actividades encontradas');
   },
 });
 
@@ -264,7 +280,7 @@ export const SinCoincidencias = meta.story({
   render: () => <PantallaDeEjemplo contenidoInicial="bicicleta" />,
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Buscar' }));
-    await expect(canvas.getByRole('status')).toHaveTextContent('No hay actividades que coincidan con tu búsqueda.');
+    await expect(canvas.getByRole('status')).toHaveTextContent('No hay actividades que coincidan con “bicicleta”.');
 
     // El anillo de foco del botón sobresale 7 px: no llega al mensaje.
     const mostrarTodas = canvas.getByRole('button', { name: 'Mostrar todas las actividades' });
@@ -307,8 +323,15 @@ export const LectorDePantalla = meta.story({
     // Escribir no anuncia resultados: la búsqueda se hace al enviar.
     await expect(await lector.escribir('fotos')).toEqual([]);
     // Al buscar, la región de estado anuncia el número de resultados una sola vez, sin mover el foco.
-    await expect(await lector.tecla('{Enter}')).toEqual(['polite: 1 actividad encontrada']);
+    await expect(await lector.tecla('{Enter}')).toEqual(['polite: 1 actividad encontrada para “fotos”']);
     await expect(await lector.anunciarFoco()).toEqual([campo('fotos')]);
+
+    // Otra búsqueda con un solo resultado: también se anuncia, porque el mensaje dice lo buscado.
+    await lector.paso('Borrar el campo y escribir «plantas»', async () => {
+      await contexto.userEvent.clear(contexto.canvas.getByRole('searchbox'));
+      await contexto.userEvent.keyboard('plantas');
+    });
+    await expect(await lector.tecla('{Enter}')).toEqual(['polite: 1 actividad encontrada para “plantas”']);
 
     // Sin coincidencias: se anuncia, y «Mostrar todas las actividades» devuelve el foco al campo.
     await lector.paso('Borrar el campo y escribir «bicicleta»', async () => {
@@ -316,7 +339,7 @@ export const LectorDePantalla = meta.story({
       await contexto.userEvent.keyboard('bicicleta');
     });
     await expect(await lector.tecla('{Enter}')).toEqual([
-      'polite: No hay actividades que coincidan con tu búsqueda.',
+      'polite: No hay actividades que coincidan con “bicicleta”.',
     ]);
     await lector.tab();
     await expect(await lector.tab()).toEqual(['button, Mostrar todas las actividades']);

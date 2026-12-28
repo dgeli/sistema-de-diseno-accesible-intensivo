@@ -1,5 +1,10 @@
 /* Search / Campo · estados (Figma 112:127) y ficha 03. Solo tokens. */
 
+/* El mensaje repite lo buscado: una palabra larga sin espacios salta de línea y no ensancha la página (1.4.10). */
+.retomo-search {
+  overflow-wrap: anywhere;
+}
+
 .retomo-search__formulario {
   margin: 0;
 }
