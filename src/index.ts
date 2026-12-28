@@ -11,3 +11,5 @@ export { CasillaYEtiqueta } from './componentes/Paso/CasillaYEtiqueta/CasillaYEt
 export type { CasillaYEtiquetaProps } from './componentes/Paso/CasillaYEtiqueta/CasillaYEtiqueta';
 export { Search } from './componentes/Search/CampoEstados/CampoEstados';
 export type { SearchProps } from './componentes/Search/CampoEstados/CampoEstados';
+export { Tarjeta } from './componentes/Tarjeta/Actividad/Actividad';
+export type { TarjetaProps } from './componentes/Tarjeta/Actividad/Actividad';

@@ -38,7 +38,14 @@ function Lista({ actividades }: { actividades: typeof ACTIVIDADES }) {
 const meta = preview.meta({
   component: Tarjeta,
   tags: ['!autodocs'],
-  args: { ...ACTIVIDADES[0], onRetomar: fn() },
+  // Uno a uno (no «...ACTIVIDADES[0]»): así el código de cada ejemplo lleva todas las props obligatorias.
+  args: {
+    titulo: TITULO,
+    descripcion: 'Reunir los materiales para la próxima clase.',
+    ilustracion: prepararMateriales,
+    estado: 'En progreso',
+    onRetomar: fn(),
+  },
   beforeEach: () => {
     alRetomar.mockClear();
   },

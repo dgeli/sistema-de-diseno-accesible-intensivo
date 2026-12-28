@@ -1,0 +1,53 @@
+# Publica @dgeli/retomo en GitHub Packages. Solo se lanza a mano (Actions → «Publicar el paquete» →
+# Run workflow): fusionar en main no publica nada. Publica la versión de package.json tal cual;
+# antes, `npx changeset version` en una PR sube la versión y escribe CHANGELOG.md.
+name: Publicar el paquete
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmar:
+        description: 'Escribe «publicar» para publicar la versión de package.json en GitHub Packages'
+        required: true
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publicar:
+    name: Publicar en GitHub Packages
+    if: inputs.confirmar == 'publicar'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+          registry-url: https://npm.pkg.github.com
+          scope: '@dgeli'
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Instalar Chromium para los tests de historias
+        run: npx playwright install --with-deps chromium
+
+      # Lo mismo que la CI: no se publica nada que no pase.
+      - name: Comprobar tipos, lint y tests
+        run: |
+          npx tsc -b
+          npm run lint
+          npm run build:lib
+          npm run docs
+          RETOMO_DOCS=obligatoria npm test
+          npm run test:paquete
+
+      # prepack vuelve a compilar la librería y a generar docs/ dentro del paquete.
+      - name: Publicar
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

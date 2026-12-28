@@ -22,8 +22,8 @@ const PAQUETE = JSON.parse(readFileSync(join(RAIZ, 'package.json'), 'utf8')) as 
 // ---------- Tipos de lo que se lee ----------
 
 export interface Contrato {
-  figma: { fileKey: string; nodeId: string; nombre: string; ficha: { id: string; nombre: string } };
-  apg: { patron: string | null; url?: string; ejemplos?: { nombre: string; url: string }[]; consultado: string; actualizado?: string; sinPatron?: string | null; partes?: { parte: string; patron: string; url: string }[] };
+  figma: { fileKey: string; nodeId: string; nombre: string; ficha: { id: string; nombre: string } | null; sinFicha?: string | null };
+  apg: { patron: string | null; url?: string | null; ejemplos?: { nombre: string; url: string }[]; consultado: string; actualizado?: string | null; sinPatron?: string | null; partes?: { parte: string; patron: string; url: string; motivo?: string }[] };
   html: { elemento: string; estructura?: string };
   nombreAccesible: { origen: string; excluye?: string[] };
   teclado: { tecla: string; efecto: string; fuente?: string; historia: string }[];
@@ -54,6 +54,8 @@ export interface Historia {
 /** Lo que necesita el traductor de MDX para una página. */
 export interface Contexto {
   archivo: string;
+  /** Nombre de la componente de la página: sus props obligatorias deben aparecer en cada ejemplo. */
+  componente?: string;
   /** Título del encabezado principal a partir del título del Banner. */
   titulo?: (tituloBanner: string) => string;
   contrato?: Contrato;
@@ -89,8 +91,10 @@ function origenFigma({ figma, apg }: Contrato): string {
   const ejemplos = apg.ejemplos?.map((e) => ` · [${e.nombre}](${e.url})`).join('') ?? '';
   return [
     `- **Componente en Figma:** [${figma.nombre}](${urlFigma(figma.fileKey, figma.nodeId)})`,
-    `- **Ficha:** [${figma.ficha.nombre}](${urlFigma(figma.fileKey, figma.ficha.id)})`,
+    `- **Ficha:** ${figma.ficha ? `[${figma.ficha.nombre}](${urlFigma(figma.fileKey, figma.ficha.id)})` : `Sin ficha. ${figma.sinFicha ?? ''}`.trim()}`,
     `- **Patrón APG:** ${apg.patron && apg.url ? `[${apg.patron}](${apg.url})` : 'Sin patrón propio'}${ejemplos}`,
+    ...(apg.sinPatron ? [`  - ${apg.sinPatron}`] : []),
+    ...(apg.partes ?? []).map((p) => `  - **${p.parte}:** [${p.patron}](${p.url})${p.motivo ? `. ${p.motivo}` : ''}`),
     `- **APG consultada:** ${apg.consultado}${apg.actualizado ? ` (página actualizada el ${apg.actualizado})` : ''}`,
   ].join('\n');
 }
@@ -226,6 +230,33 @@ function requerir<T>(valor: T | undefined, que: string, ctx: Contexto): T {
   return valor;
 }
 
+/**
+ * Un ejemplo no puede dejar fuera props obligatorias: un agente lo copiaría tal cual y no compilaría.
+ * Pasa cuando las historias reparten los args con «...objeto»: Storybook no sabe escribirlos en el código.
+ */
+export function comprobarEjemplo(historia: Historia, ctx: Contexto) {
+  if (!ctx.componente || !ctx.props) return;
+  const obligatorias = ctx.props.filter((p) => p.obligatoria).map((p) => p.nombre);
+  for (const m of historia.codigo.matchAll(new RegExp(`<${ctx.componente}\\b`, 'g'))) {
+    let i = m.index! + m[0].length;
+    let profundidad = 0;
+    for (; i < historia.codigo.length; i++) {
+      const c = historia.codigo[i];
+      if (c === '{') profundidad++;
+      else if (c === '}') profundidad--;
+      else if (c === '>' && profundidad === 0) break;
+    }
+    const etiqueta = historia.codigo.slice(m.index!, i);
+    if (etiqueta.includes('{...')) continue;
+    const faltan = obligatorias.filter((p) => !new RegExp(`\\s${p}=`).test(etiqueta));
+    if (faltan.length) {
+      throw new Error(
+        `${ctx.archivo}: el ejemplo de la historia ${historia.exportacion} no lleva ${faltan.join(', ')}, que son obligatorias. Escribe esos args uno a uno en la historia (no con «...objeto»), para que Storybook los ponga en el código.`,
+      );
+    }
+  }
+}
+
 function traducirBloque(etiqueta: string, bloque: string, ctx: Contexto): string | null {
   switch (etiqueta) {
     case 'Meta':
@@ -256,6 +287,7 @@ function traducirBloque(etiqueta: string, bloque: string, ctx: Contexto): string
       const exportacion = of.replace(/^Historias\./, '');
       const historia = ctx.historias?.get(exportacion);
       if (!historia) throw new Error(`${ctx.archivo}: la historia ${exportacion} no está en el manifiesto de Storybook`);
+      comprobarEjemplo(historia, ctx);
       return [`**${historia.nombre}**`, '', '```tsx', historia.codigo, '```'].join('\n');
     }
     case 'RoleTable':
@@ -305,9 +337,10 @@ export function mdxAMarkdown(fuente: string, ctx: Contexto): string {
 const abiertoEnLlaves = (texto: string) => (texto.match(/\{/g)?.length ?? 0) !== (texto.match(/\}/g)?.length ?? 0);
 
 function reescribirEnlaces(linea: string, enlaces: Map<string, string>): string {
-  return linea.replace(/\]\(\?path=\/docs\/([^)]+)\)/g, (todo, id: string) => {
+  return linea.replace(/\]\(\?path=\/docs\/([^)]+)\)/g, (_todo, id: string) => {
     const destino = enlaces.get(decodeURIComponent(id));
-    return destino ? `](${destino})` : todo;
+    if (!destino) throw new Error(`Enlace a una página de Storybook que no está en docs/: ?path=/docs/${id}`);
+    return `](${destino})`;
   });
 }
 
@@ -366,37 +399,75 @@ export function leerManifiesto(dirStorybook: string) {
   });
 }
 
+/** Páginas de documentación sueltas del Storybook compilado (Fundamentos): id y título. */
+function leerDocsStorybook(dirStorybook: string): { id: string; titulo: string }[] {
+  const archivo = join(dirStorybook, 'manifests', 'docs.json');
+  if (!existsSync(archivo)) return [];
+  const docs = (JSON.parse(readFileSync(archivo, 'utf8')) as { docs: Record<string, { id: string; title: string }> }).docs;
+  return Object.values(docs).map((d) => ({ id: d.id, titulo: d.title }));
+}
+
 // ---------- Código de apoyo de las historias ----------
 
 /**
  * Componentes de ejemplo que usan las historias y no son de la librería (p. ej. PantallaDeEjemplo):
  * se copia su código, con las constantes y funciones del archivo de historias de las que dependen.
  */
-export function codigoDeApoyo(fuenteHistorias: string, codigos: string[], exportadas: Set<string>): string[] {
+export function codigoDeApoyo(fuenteHistorias: string, codigos: string[], exportadas: Set<string>, paquete: string): string {
   const usadas = new Set(codigos.flatMap((c) => [...c.matchAll(/<([A-Z]\w*)/g)].map((m) => m[1])).filter((n) => !exportadas.has(n)));
-  if (usadas.size === 0) return [];
-  const declaraciones = new Map<string, string>();
+  if (usadas.size === 0) return '';
   const lineas = fuenteHistorias.replace(/\r\n/g, '\n').split('\n');
+
+  // Declaraciones de primer nivel (function o const), hasta que se cierran sus llaves y paréntesis.
+  const declaraciones = new Map<string, string>();
   for (let i = 0; i < lineas.length; i++) {
     const m = lineas[i].match(/^(?:function|const)\s+(\w+)/);
-    if (!m || lineas[i].startsWith('export')) continue;
+    if (!m) continue;
     const bloque = [lineas[i]];
-    while (!/^[}\]);]*;?$/.test(bloque[bloque.length - 1].trimEnd()) && !/;\s*$/.test(bloque[bloque.length - 1]) && i + 1 < lineas.length) bloque.push(lineas[++i]);
+    const abierto = () => {
+      const t = bloque.join('\n').replace(/'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`/g, '');
+      return (t.match(/[{[(]/g)?.length ?? 0) > (t.match(/[}\])]/g)?.length ?? 0);
+    };
+    while (abierto() && i + 1 < lineas.length) bloque.push(lineas[++i]);
     declaraciones.set(m[1], bloque.join('\n'));
   }
-  const incluidas: string[] = [];
+
+  const incluidas = new Set<string>();
   const pendientes = [...usadas];
   while (pendientes.length) {
     const nombre = pendientes.shift()!;
     const codigo = declaraciones.get(nombre);
-    if (!codigo || incluidas.includes(nombre)) continue;
-    incluidas.push(nombre);
+    if (!codigo || incluidas.has(nombre)) continue;
+    incluidas.add(nombre);
     for (const [otro] of declaraciones) if (otro !== nombre && new RegExp(`\\b${otro}\\b`).test(codigo)) pendientes.push(otro);
   }
   const faltan = [...usadas].filter((n) => !declaraciones.has(n));
   if (faltan.length) throw new Error(`Las historias usan ${faltan.join(', ')}, que no está en la librería ni en el archivo de historias`);
   // En el archivo, las dependencias van antes de quien las usa: se respeta ese orden.
-  return [...declaraciones.keys()].filter((n) => incluidas.includes(n)).map((n) => declaraciones.get(n)!);
+  // Un fn() de Storybook guardado en una constante se llama con argumentos: se cambia por una función que los acepta.
+  const cuerpo = limpiarCodigo(
+    [...declaraciones].filter(([n]) => incluidas.has(n)).map(([, c]) => c).join('\n\n').replace(/^(const \w+ = )fn\(\);$/gm, '$1(..._args: unknown[]) => {};'),
+  );
+
+  // Importaciones que usa ese código: React, las componentes (desde el paquete) y las imágenes .svg.
+  const usa = (nombre: string) => new RegExp(`\\b${nombre}\\b`).test(cuerpo);
+  const deLaLibreria = [...exportadas].filter(usa);
+  const importaciones: string[] = [];
+  for (const linea of lineas.filter((l) => l.startsWith('import '))) {
+    const desde = linea.match(/from '([^']+)'/)?.[1];
+    const nombrados = linea.match(/\{([^}]*)\}/)?.[1].split(',').map((n) => n.trim().replace(/^type\s+/, '')).filter(Boolean) ?? [];
+    if (desde === 'react') {
+      const usados = nombrados.filter(usa);
+      if (usados.length) importaciones.push(`import { ${usados.join(', ')} } from 'react';`);
+    } else if (desde?.endsWith('.svg')) {
+      const nombre = linea.match(/^import (\w+) from/)?.[1];
+      if (nombre && usa(nombre)) importaciones.push(`${linea} // una ilustración .svg de tu proyecto`);
+    } else if (desde?.startsWith('.') && !desde.includes('.storybook')) {
+      for (const n of nombrados) if (!exportadas.has(n) && /Props$/.test(n) && usa(n)) deLaLibreria.push(`type ${n}`);
+    }
+  }
+  if (deLaLibreria.length) importaciones.unshift(`import { ${[...new Set(deLaLibreria)].join(', ')} } from '${paquete}';`);
+  return `${importaciones.join('\n')}\n\n${cuerpo}`;
 }
 
 // ---------- Generación ----------
@@ -470,9 +541,17 @@ export function generar({ dirStorybook, salida = RAIZ }: { dirStorybook: string;
       const titulo = fuente.match(/<Meta title="([^"]+)"/)?.[1] ?? f;
       return { archivo: `src/foundations/${f}`, fuente, titulo, salida: `fundamentos/${slug(f.replace(/\.mdx$/, ''))}.md` };
     });
+  // Las páginas generadas están todas a un nivel de docs/ (componentes/ y fundamentos/): se enlazan con «../».
   const enlaces = new Map<string, string>();
-  for (const f of fundamentos) enlaces.set(`${slug(f.titulo)}--docs`.replace(/-+/g, '-'), `../${f.salida}`);
-  for (const f of fundamentos) enlaces.set(`${f.titulo.toLowerCase().replace(/\//g, '-')}--docs`, `../${f.salida}`);
+  const docsStorybook = leerDocsStorybook(dirStorybook);
+  for (const f of fundamentos) {
+    const id = docsStorybook.find((d) => d.titulo === f.titulo)?.id;
+    if (id) enlaces.set(id, `../${f.salida}`);
+  }
+  for (const exp of exportadas) {
+    const sb = manifiesto.find((m) => m.archivo === exp.archivo && m.exportacion === exp.nombre);
+    if (sb) enlaces.set(`${sb.id}--docs`, `../componentes/${exp.nombre}.md`);
+  }
 
   const fichas = exportadas.map((exp) => {
     const sb = manifiesto.find((m) => m.archivo === exp.archivo && m.exportacion === exp.nombre);
@@ -484,6 +563,7 @@ export function generar({ dirStorybook, salida = RAIZ }: { dirStorybook: string;
     const importacion = `import { ${exp.nombre} } from '${PAQUETE.name}';`;
     const ctx: Contexto = {
       archivo: `${base}.mdx`,
+      componente: exp.nombre,
       titulo: (t) => `${exp.nombre} · ${t}`,
       contrato,
       props: sb.props,
@@ -492,7 +572,7 @@ export function generar({ dirStorybook, salida = RAIZ }: { dirStorybook: string;
     };
     const cuerpo = mdxAMarkdown(mdx, ctx);
     const usados = [...mdx.matchAll(/<Canvas of=\{Historias\.(\w+)\}/g)].map((m) => sb.historias.get(m[1])!.codigo);
-    const apoyo = codigoDeApoyo(historias, usados, nombresExportados);
+    const apoyo = codigoDeApoyo(historias, usados, nombresExportados, PAQUETE.name);
     const md = [
       '---',
       `componente: ${exp.nombre}`,
@@ -506,14 +586,14 @@ export function generar({ dirStorybook, salida = RAIZ }: { dirStorybook: string;
       ENCABEZADO(`${base}.mdx, ${base}.a11y.json y las historias`).trimEnd(),
       '',
       cuerpo.replace(/^(# .*\n)/, `$1\n\`${importacion}\` · Estilos: \`import '${PAQUETE.name}/estilos.css';\`\n`),
-      ...(apoyo.length
+      ...(apoyo
         ? [
             '## Código de apoyo de los ejemplos',
             '',
             'Algunos ejemplos usan estas piezas del archivo de historias. No forman parte de la librería: muestran cómo combinar las componentes.',
             '',
             '```tsx',
-            apoyo.join('\n\n'),
+            apoyo,
             '```',
             '',
           ]
@@ -535,7 +615,7 @@ export function generar({ dirStorybook, salida = RAIZ }: { dirStorybook: string;
   });
 
   const paginas = fundamentos.map((f) => {
-    const md = mdxAMarkdown(f.fuente, { archivo: f.archivo, enlaces: new Map([...enlaces].map(([k, v]) => [k, v.replace('../fundamentos/', './')])) });
+    const md = mdxAMarkdown(f.fuente, { archivo: f.archivo, enlaces });
     writeFileSync(join(dirDocs, f.salida), ENCABEZADO(f.archivo) + md);
     return { titulo: f.titulo.replace(/^Fundamentos\//, ''), resumen: resumen(f.fuente), ruta: f.salida };
   });
@@ -570,7 +650,7 @@ export function generar({ dirStorybook, salida = RAIZ }: { dirStorybook: string;
     ].join('\n');
 
   const uso = [
-    `Instalación: \`${manifest.importacion}\`. Estilos, una vez en la aplicación: \`import '${PAQUETE.name}/fuentes.css';\` y \`import '${PAQUETE.name}/estilos.css';\`.`,
+    `Importación: \`${manifest.importacion}\`. Estilos, una vez en la aplicación: \`import '${PAQUETE.name}/fuentes.css';\` y \`import '${PAQUETE.name}/estilos.css';\`.`,
     '',
     'Antes de crear interfaz, lee la ficha de cada componente que vayas a usar: dice cuándo usarla y cuándo no, sus props, su teclado y su contrato de accesibilidad. Usa solo las props que documenta y, para estilos propios, solo tokens.',
   ].join('\n');

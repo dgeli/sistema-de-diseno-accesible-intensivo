@@ -13,8 +13,17 @@ export default defineConfig({
       {
         test: {
           name: 'unit',
-          include: ['scripts/**/*.test.ts'],
+          include: ['scripts/*.test.ts'],
           environment: 'node',
+        },
+      },
+      {
+        // Empaqueta la librería y la instala en un proyecto vacío (npm run test:paquete).
+        test: {
+          name: 'paquete',
+          include: ['scripts/paquete/*.test.ts'],
+          environment: 'node',
+          testTimeout: 60_000,
         },
       },
       {
