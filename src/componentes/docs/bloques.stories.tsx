@@ -1,6 +1,7 @@
 import { expect } from 'storybook/test';
 import preview from '../../../.storybook/preview';
 import contratoJson from '../Paso/CasillaYEtiqueta/CasillaYEtiqueta.a11y.json';
+import contratoTarjetaJson from '../Tarjeta/Actividad/Actividad.a11y.json';
 import { CriteriosWcag, OrigenFigma, PruebasManuales, TablaAtributos, TablaTeclado, type Contrato } from './bloques';
 
 // Bloques que pintan el contrato de accesibilidad en las páginas de componentes.
@@ -35,6 +36,17 @@ export const OrigenSinFicha = meta.story({
     await expect(canvas.getByText('Sin ficha. La persona decidió seguir con la descripción de Figma.')).toBeVisible();
     await expect(canvas.queryAllByRole('link', { name: /Ficha completa/ })).toHaveLength(0);
     await expect(canvas.getByRole('link', { name: 'Paso / Casilla y etiqueta' })).toBeVisible();
+  },
+});
+
+export const OrigenSinPatron = meta.story({
+  name: 'Origen sin patrón propio',
+  args: { contrato: contratoTarjetaJson as unknown as Contrato },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText(/Sin patrón propio/)).toBeVisible();
+    // Cada parte enlaza su página de la APG.
+    for (const { patron, url } of contratoTarjetaJson.apg.partes)
+      await expect(canvas.getByRole('link', { name: patron })).toHaveAttribute('href', url);
   },
 });
 

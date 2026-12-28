@@ -71,6 +71,14 @@ export function OrigenFigma({ contrato }: { contrato: Contrato }) {
               <a href={e.url}>{e.nombre}</a>
             </span>
           ))}
+          {/* Sin patrón propio: el de cada parte, con su enlace. */}
+          {!apg.patron &&
+            apg.partes?.map((p) => (
+              <span key={p.parte}>
+                {' · '}
+                {p.parte}: <a href={p.url}>{p.patron}</a>
+              </span>
+            ))}
         </dd>
       </div>
       <div>

@@ -129,12 +129,14 @@ export const ListaDeActividades = meta.story({
     await userEvent.tab({ shift: true });
     await expect(botones[2]).toHaveFocus();
 
-    // Cada botón retoma su propia actividad, con Enter y con Espacio.
+    // Cada botón retoma su propia actividad, con Enter y con Espacio, y la tarjeta no mueve el foco.
     await userEvent.keyboard('{Enter}');
     await expect(alRetomar).toHaveBeenLastCalledWith(ACTIVIDADES[2].titulo);
+    await expect(botones[2]).toHaveFocus();
     await userEvent.tab({ shift: true });
     await userEvent.keyboard(' ');
     await expect(alRetomar).toHaveBeenLastCalledWith(ACTIVIDADES[1].titulo);
+    await expect(botones[1]).toHaveFocus();
     await expect(alRetomar).toHaveBeenCalledTimes(2);
   },
 });
