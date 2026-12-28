@@ -49,11 +49,14 @@ const meta = preview.meta({
   beforeEach: () => {
     alRetomar.mockClear();
   },
-  // Contexto de la pantalla: su h1 y el ancho aproximado de Figma.
+  // Contexto de la pantalla: su h1 y el ancho aproximado de Figma. En la página de documentación no
+  // va el h1: se repetiría en cada ejemplo y estorbaría al navegar por encabezados.
   decorators: [
-    (Story) => (
+    (Story, { viewMode }) => (
       <div style={{ maxInlineSize: 'calc(var(--size-control-md) * 20)' }}>
-        <h1 style={{ font: 'var(--retomo-h1-font-weight) var(--retomo-h1-font-size) / var(--retomo-h1-line-height) var(--retomo-h1-font-family)' }}>Elige una actividad</h1>
+        {viewMode !== 'docs' && (
+          <h1 style={{ font: 'var(--retomo-h1-font-weight) var(--retomo-h1-font-size) / var(--retomo-h1-line-height) var(--retomo-h1-font-family)' }}>Elige una actividad</h1>
+        )}
         <Story />
       </div>
     ),
@@ -70,7 +73,7 @@ export const SinEmpezar = meta.story({
 
 export const EnProgreso = meta.story({
   name: 'En progreso',
-  play: async ({ canvas, userEvent, args }) => {
+  play: async ({ canvas, canvasElement, userEvent, args }) => {
     // Artículo y encabezado con el mismo nombre; la ilustración decorativa no se expone.
     await expect(canvas.getByRole('article', { name: TITULO })).toBeVisible();
     await expect(canvas.getByRole('heading', { level: 2, name: TITULO })).toBeVisible();
@@ -78,7 +81,9 @@ export const EnProgreso = meta.story({
     await expect(canvas.getByText('En progreso')).toBeVisible();
 
     // La tarjeta no es interactiva: solo responde el botón.
-    await userEvent.click(canvas.getByText(TITULO));
+    const ilustracion = canvasElement.querySelector('img')!;
+    for (const parte of [canvas.getByText(TITULO), canvas.getByText(args.descripcion), canvas.getByText('En progreso'), ilustracion])
+      await userEvent.click(parte);
     await expect(args.onRetomar).not.toHaveBeenCalled();
     const boton = canvas.getByRole('button', { name: `Retomar: ${TITULO}` });
     await expect(boton).toHaveTextContent(/^Retomar$/);
@@ -177,15 +182,29 @@ export const TextoLargo = meta.story({
 export const Reflujo = meta.story({
   name: 'Reflujo a 320 px',
   globals: { viewport: { value: 'mobile1', isRotated: false } },
+  // La página de documentación no cambia de ancho: ahí la lista ocupa lo que deja una pantalla de 320 px.
+  decorators: [
+    (Story, { viewMode }) => (
+      <div style={viewMode === 'docs' ? { maxInlineSize: 'calc(var(--size-control-md) * 6)' } : undefined}>
+        <Story />
+      </div>
+    ),
+  ],
   render: () => <Lista actividades={ACTIVIDADES.slice(0, 2)} />,
   play: async ({ canvas, canvasElement }) => {
     const tarjeta = canvas.getByRole('article', { name: TITULO });
     const ilustracion = tarjeta.querySelector('img')!;
     const titulo = canvas.getByRole('heading', { level: 2, name: TITULO });
-    // Sin desplazamiento horizontal y con la ilustración encima del título.
+    const descripcion = canvas.getByText(ACTIVIDADES[0].descripcion);
+    const estado = tarjeta.querySelector('.retomo-tarjeta__estado')!;
+    const boton = canvas.getByRole('button', { name: `Retomar: ${TITULO}` });
+    // Sin desplazamiento horizontal: ilustración, textos y, al final, el estado y el botón.
     const documento = canvasElement.ownerDocument.documentElement;
     await expect(documento.scrollWidth).toBeLessThanOrEqual(documento.clientWidth);
     await expect(titulo.getBoundingClientRect().top).toBeGreaterThanOrEqual(ilustracion.getBoundingClientRect().bottom);
+    await expect(descripcion.getBoundingClientRect().top).toBeGreaterThanOrEqual(titulo.getBoundingClientRect().bottom);
+    for (const parte of [estado, boton])
+      await expect(parte.getBoundingClientRect().top).toBeGreaterThanOrEqual(descripcion.getBoundingClientRect().bottom);
   },
 });
 
