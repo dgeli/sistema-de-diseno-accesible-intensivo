@@ -28,7 +28,7 @@ Si la lista es corta y todas las actividades se reconocen de un vistazo, no hace
 2. **Campo** `type="search"`, sin placeholder.
 3. **Ayuda** permanente bajo el campo: «Puedes buscar por palabras clave o por el nombre de una actividad.», enlazada con `aria-describedby`.
 4. **Botón «Buscar»**: el [Botón](?path=/docs/componentes-boton-retomosistema--docs) primario, de tipo `submit`.
-5. **Región de estado**: está en la página desde el principio, vacía. La pantalla escribe en ella el número de resultados.
+5. **Región de estado**: está en la página desde el principio, vacía. La pantalla escribe en ella el número de resultados y lo buscado.
 
 ## Variantes
 
@@ -62,7 +62,7 @@ Solo cuando de verdad no se puede buscar, y explicando por qué en la pantalla.
 
 ### Texto largo
 
-La etiqueta, la ayuda, el botón y el mensaje ocupan las líneas que necesitan. Nada se corta.
+La etiqueta, la ayuda, el botón y el mensaje ocupan las líneas que necesitan. Nada se corta, tampoco una palabra muy larga sin espacios, como una dirección web.
 
 <Canvas of={Historias.TextoLargo} />
 
@@ -70,11 +70,11 @@ La etiqueta, la ayuda, el botón y el mensaje ocupan las líneas que necesitan. 
 
 Escribir no cambia la lista ni anuncia nada: la búsqueda se hace al pulsar Enter o «Buscar». Con el campo vacío se muestran todas las actividades. La región de estado dice cuántas hay: «4 actividades encontradas».
 
-Cuando se ha buscado algo, el mensaje también lo dice: «1 actividad encontrada para “plantas”». Así cambia aunque dos búsquedas seguidas den el mismo número de resultados. Si el texto fuera idéntico, el lector de pantalla no tendría nada nuevo que anunciar y parecería que la segunda búsqueda no ha hecho nada.
+Cuando se ha buscado algo, el mensaje también lo dice: «1 actividad encontrada para “plantas”». Así cambia aunque dos búsquedas seguidas den el mismo número de resultados. Si el texto fuera idéntico, el lector de pantalla no tendría nada nuevo que anunciar y parecería que la segunda búsqueda no ha hecho nada. Si se repite la misma búsqueda, el mensaje no cambia, porque los resultados tampoco.
 
 <Canvas of={Historias.Resultados} />
 
-Si no hay coincidencias, la pantalla lo dice con texto, también con lo buscado, y ofrece «Mostrar todas las actividades». Ese botón vacía la búsqueda y devuelve el foco al campo.
+Si no hay coincidencias, la pantalla lo dice con texto, también con lo buscado, y ofrece «Mostrar todas las actividades». Ese botón vacía la búsqueda y devuelve el foco al campo. Si la pantalla vuelve a montar Search para vaciarlo, la región de estado tiene que aparecer vacía y recibir el mensaje después: si nace con el mensaje puesto, el lector de pantalla puede no anunciarlo.
 
 <Canvas of={Historias.SinCoincidencias} />
 
@@ -140,7 +140,7 @@ import { Search } from '@dgeli/retomo';
 
 const campo = useRef<HTMLInputElement>(null);
 
-// Con lo buscado, el mensaje cambia en cada búsqueda y el lector de pantalla lo anuncia.
+// El mensaje incluye lo buscado: cambia cuando cambia la búsqueda, y así el lector de pantalla lo anuncia.
 const mensaje = (n: number, consulta: string) => {
   if (n === 0) return `No hay actividades que coincidan con “${consulta}”.`;
   const cantidad = n === 1 ? '1 actividad encontrada' : `${n} actividades encontradas`;

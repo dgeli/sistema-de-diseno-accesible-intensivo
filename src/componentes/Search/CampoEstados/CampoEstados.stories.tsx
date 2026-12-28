@@ -154,7 +154,7 @@ export const TextoLargo = meta.story({
     ayuda:
       'Puedes buscar por palabras clave o por el nombre de una actividad. Si no recuerdas el nombre completo, escribe solo la parte que recuerdes, como «carpeta», «plantas» o «receta», y revisa la lista de resultados.',
     textoBoton: 'Buscar en todas las actividades de este curso',
-    mensajeResultados: 'No hay actividades que coincidan con “taller de fotografía para principiantes”. Prueba con otra palabra, con una más corta o muestra todas las actividades.',
+    mensajeResultados: 'No hay actividades que coincidan con “https://ejemplo.com/actividadesdefotografiaparaprincipiantesyavanzados”. Prueba con otra palabra, con una más corta o muestra todas las actividades.',
   },
   play: async ({ canvas, canvasElement, args }) => {
     const documento = canvasElement.ownerDocument.documentElement;
