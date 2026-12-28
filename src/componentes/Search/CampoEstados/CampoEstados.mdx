@@ -44,6 +44,10 @@ Una por cada valor de «Estado» en Figma, con el mismo nombre. «Con texto» sa
 
 ### Foco
 
+El campo vacío con el borde de foco. Al entrar en él, el navegador muestra el cursor de inserción; aquí el foco está forzado y no aparece, pero sí en la historia «Foco».
+
+**Orden de foco:** Campo de búsqueda → botón «Buscar».
+
 <Canvas of={Historias.Foco} />
 
 ### Con texto
@@ -55,6 +59,12 @@ Una por cada valor de «Estado» en Figma, con el mismo nombre. «Con texto» sa
 Solo cuando de verdad no se puede buscar, y explicando por qué en la pantalla.
 
 <Canvas of={Historias.Deshabilitado} />
+
+### Texto largo
+
+La etiqueta, la ayuda, el botón y el mensaje ocupan las líneas que necesitan. Nada se corta.
+
+<Canvas of={Historias.TextoLargo} />
 
 ## Comportamiento y resultados
 
@@ -131,6 +141,6 @@ const campo = useRef<HTMLInputElement>(null);
 <Search
   ref={campo}
   onBuscar={(consulta) => setConsulta(consulta)}
-  mensajeResultados={consulta === null ? '' : `${n} actividades encontradas`}
+  mensajeResultados={consulta === null ? '' : n === 1 ? '1 actividad encontrada' : `${n} actividades encontradas`}
 />
 ```

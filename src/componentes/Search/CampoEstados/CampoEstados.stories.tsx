@@ -7,10 +7,26 @@ import { Search } from './CampoEstados';
 
 // Una historia por variante de «Estado» de Figma (mismo nombre) y una prueba por
 // tecla del contrato (CampoEstados.a11y.json). Hover y foco se fuerzan con el addon
-// de pseudoestados, solo en el campo.
+// de pseudoestados, solo en el campo; «Foco» además pone el foco de verdad, para que se vea el cursor.
 
 const CAMPO = '.retomo-search__campo';
 const ETIQUETA = 'Busca una actividad';
+
+// Si la ventana de Storybook no está activa, el navegador mueve el foco sin lanzar «focus» ni pintar
+// :focus-visible (ver .storybook/lector-pantalla/lector.ts). Que la prueba no dependa de eso.
+const ventanaActiva = () => document.hasFocus();
+
+/** El foco se ve. Solo se puede comprobar con la ventana activa; en la CLI y la CI siempre lo está. */
+async function comprobarFocoVisible(elemento: Element) {
+  if (ventanaActiva()) await expect(elemento.matches(':focus-visible')).toBe(true);
+}
+
+/** Avisa del foco como haría el navegador con la ventana activa: sin ello, lo escrito no llega al campo. */
+function avisarDelFoco(elemento: Element) {
+  if (ventanaActiva()) return;
+  elemento.dispatchEvent(new FocusEvent('focus'));
+  elemento.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+}
 
 const meta = preview.meta({
   component: Search,
@@ -31,13 +47,16 @@ export const Normal = meta.story({
     await expect(campo).not.toHaveAttribute('placeholder');
     await expect(canvas.getByRole('status')).toBeEmptyDOMElement();
 
-    // Orden: campo, botón; y de vuelta.
+    // Orden: campo, botón; y de vuelta. El foco se ve en los dos recorridos.
     await userEvent.tab();
     await expect(campo).toHaveFocus();
+    await comprobarFocoVisible(campo);
     await userEvent.tab();
     await expect(boton).toHaveFocus();
+    await comprobarFocoVisible(boton);
     await userEvent.tab({ shift: true });
     await expect(campo).toHaveFocus();
+    await comprobarFocoVisible(campo);
 
     // Campo vacío: búsqueda sin criterio.
     await userEvent.keyboard('{Enter}');
@@ -53,6 +72,11 @@ export const Hover = meta.story({
 export const Foco = meta.story({
   name: 'Foco',
   parameters: { pseudo: { focusVisible: CAMPO } },
+  // Foco real: el navegador muestra el cursor de inserción, como en la variante de Figma.
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    await expect(canvas.getByRole('searchbox', { name: ETIQUETA })).toHaveFocus();
+  },
 });
 
 export const ConTexto = meta.story({
@@ -62,7 +86,7 @@ export const ConTexto = meta.story({
     const campo = canvas.getByRole('searchbox', { name: ETIQUETA });
     await expect(campo).toHaveValue('carpeta');
 
-    // Enter en el campo y clic en «Buscar» hacen lo mismo; el foco se queda donde estaba.
+    // Enter en el campo y clic, Enter o Espacio en «Buscar» hacen lo mismo; el foco se queda donde estaba.
     await userEvent.click(campo);
     await userEvent.keyboard('{Enter}');
     await expect(args.onBuscar).toHaveBeenLastCalledWith('carpeta');
@@ -73,17 +97,78 @@ export const ConTexto = meta.story({
     await expect(args.onBuscar).toHaveBeenCalledTimes(2);
     await expect(args.onBuscar).toHaveBeenLastCalledWith('carpeta');
     await expect(boton).toHaveFocus();
+
+    await userEvent.keyboard('{Enter}');
+    await expect(args.onBuscar).toHaveBeenCalledTimes(3);
+    await expect(args.onBuscar).toHaveBeenLastCalledWith('carpeta');
+    await expect(boton).toHaveFocus();
+    await userEvent.keyboard(' ');
+    await expect(args.onBuscar).toHaveBeenCalledTimes(4);
+    await expect(args.onBuscar).toHaveBeenLastCalledWith('carpeta');
+    await expect(boton).toHaveFocus();
   },
 });
 
 export const Deshabilitado = meta.story({
   name: 'Deshabilitado',
   args: { deshabilitado: true },
+  // Un control delante, para probar que Tab se salta el campo y el botón. En la documentación no hace falta.
+  decorators: [
+    (Story, { viewMode }) => (
+      <>
+        {viewMode !== 'docs' && (
+          <p style={{ margin: 0, paddingBlockEnd: 'var(--space-18)' }}>
+            <Boton etiqueta="Control anterior" tipo="Secundario" />
+          </p>
+        )}
+        <Story />
+      </>
+    ),
+  ],
   play: async ({ canvas, userEvent }) => {
-    await expect(canvas.getByRole('searchbox', { name: ETIQUETA })).toBeDisabled();
-    await expect(canvas.getByRole('button', { name: 'Buscar' })).toBeDisabled();
+    const campo = canvas.getByRole('searchbox', { name: ETIQUETA });
+    const boton = canvas.getByRole('button', { name: 'Buscar' });
+    await expect(campo).toBeDisabled();
+    await expect(boton).toBeDisabled();
+
+    const anterior = canvas.getByRole('button', { name: 'Control anterior' });
     await userEvent.tab();
-    await expect(canvas.getByRole('searchbox', { name: ETIQUETA })).not.toHaveFocus();
+    await expect(anterior).toHaveFocus();
+    await userEvent.tab();
+    await expect(anterior).not.toHaveFocus();
+    await expect(campo).not.toHaveFocus();
+    await expect(boton).not.toHaveFocus();
+  },
+});
+
+export const TextoLargo = meta.story({
+  name: 'Texto largo',
+  args: {
+    etiqueta: 'Busca una actividad entre todas las que has empezado, las que tienes pendientes y las que ya terminaste durante este curso',
+    ayuda:
+      'Puedes buscar por palabras clave o por el nombre de una actividad. Si no recuerdas el nombre completo, escribe solo la parte que recuerdes, como «carpeta», «plantas» o «receta», y revisa la lista de resultados.',
+    textoBoton: 'Buscar en todas las actividades de este curso',
+    mensajeResultados: 'No hay actividades que coincidan con tu búsqueda. Prueba con otra palabra, con una más corta o muestra todas las actividades.',
+  },
+  play: async ({ canvas, canvasElement, args }) => {
+    const documento = canvasElement.ownerDocument.documentElement;
+    const campo = canvas.getByRole('searchbox', { name: args.etiqueta });
+    const boton = canvas.getByRole('button', { name: args.textoBoton });
+    const partes = [canvas.getByText(args.etiqueta!), canvas.getByText(args.ayuda!), boton, canvas.getByRole('status')];
+    // A lo ancho de la pantalla y en 320 px: todo el texto se ve, dentro de su caja y sin desplazamiento horizontal.
+    const search = canvasElement.querySelector<HTMLElement>('.retomo-search')!;
+    for (const ancho of ['', 'calc(var(--size-control-md) * 6)']) {
+      search.style.maxInlineSize = ancho;
+      for (const parte of partes) {
+        await expect(parte.scrollHeight).toBeLessThanOrEqual(parte.clientHeight);
+        await expect(parte.scrollWidth).toBeLessThanOrEqual(parte.clientWidth);
+        await expect(parte.getBoundingClientRect().right).toBeLessThanOrEqual(search.getBoundingClientRect().right + 1);
+      }
+      await expect(documento.scrollWidth).toBeLessThanOrEqual(documento.clientWidth);
+    }
+    // En estrecho, el botón queda debajo del campo, sin taparlo.
+    await expect(boton.getBoundingClientRect().top).toBeGreaterThanOrEqual(campo.getBoundingClientRect().bottom);
+    search.style.maxInlineSize = '';
   },
 });
 
@@ -148,7 +233,9 @@ export const Resultados = meta.story({
     const estado = canvas.getByRole('status');
 
     // Escribir no cambia ni la lista ni la región de estado.
-    await userEvent.type(campo, 'fotos');
+    await userEvent.click(campo);
+    avisarDelFoco(campo);
+    await userEvent.keyboard('fotos');
     await expect(canvas.getAllByRole('listitem')).toHaveLength(4);
     await expect(estado).toBeEmptyDOMElement();
 
