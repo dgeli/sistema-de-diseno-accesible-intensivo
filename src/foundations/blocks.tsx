@@ -274,7 +274,7 @@ export function MeasureTable({ group }: { group: MeasureGroup }) {
     space: 'Espaciados (space/*), de menor a mayor. La barra muestra el valor a escala ×4.',
     radius: 'Radios de esquina (radius/*), de menor a mayor.',
     size: 'Tamaños de controles y superficies de interacción (size/*).',
-    grosor: 'Grosores de borde (border/width-*) y del anillo de foco (focus/ring-width).',
+    grosor: 'Grosores de borde (border/width-*) y del anillo de foco (focus/ring-width), y separación entre el control y el anillo (focus/control-offset).',
   }[group];
   return (
     <div className="sb-unstyled fd fd-table-wrap" role="region" aria-label={caption} tabIndex={0}>
