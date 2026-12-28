@@ -41,7 +41,13 @@ export function revisarContrato(c) {
   if (!esTexto(f.fileKey)) e.push('figma.fileKey falta');
   if (!/^\d+:\d+$/.test(f.nodeId ?? '')) e.push('figma.nodeId debe ser un id de Figma («101:134»)');
   if (!esTexto(f.nombre)) e.push('figma.nombre falta (nombre exacto en Figma)');
-  if (!f.ficha || !/^\d+:\d+$/.test(f.ficha.id ?? '') || !esTexto(f.ficha.nombre)) e.push('figma.ficha necesita id y nombre');
+  if (f.ficha === null) {
+    if (!esTexto(f.sinFicha)) e.push('figma.sinFicha debe decir quién decidió seguir sin ficha y por qué');
+  } else if (!f.ficha || !/^\d+:\d+$/.test(f.ficha.id ?? '') || !esTexto(f.ficha.nombre)) {
+    e.push('figma.ficha necesita id y nombre (o null con figma.sinFicha)');
+  } else if (f.ficha.id === f.nodeId) {
+    e.push('figma.ficha apunta a la propia componente: si no hay ficha, usa null y figma.sinFicha');
+  }
   if (!f.propiedades || typeof f.propiedades !== 'object') e.push('figma.propiedades falta');
   if (!esLista(f.variantes) || f.variantes.length === 0) e.push('figma.variantes debe listar las variantes de Figma');
 
