@@ -1,0 +1,264 @@
+{
+  "figma": {
+    "fileKey": "OUjThXVPzo0oHoNTt2yRTE",
+    "nodeId": "88:19",
+    "nombre": "Tarjeta / Actividad",
+    "ficha": {
+      "id": "526:105",
+      "nombre": "06 · Tarjeta · Ficha completa"
+    },
+    "propiedades": {
+      "Título": "titulo",
+      "Descripción": "descripcion",
+      "Ilustración · elegir": "ilustracion (dirección de la imagen)",
+      "Estado · componente": "estado: 'Sin empezar' | 'En progreso' | 'Finalizada'",
+      "Estado textual · documentación": "No es una prop: en Figma es solo documentación. El texto visible sale de estado.",
+      "Nombre accesible Retomar · handoff": "No es una prop: se construye siempre como «Retomar: » + titulo, así no puede quedar desactualizado.",
+      "Ilustración": "No es una prop: es un carácter de texto (▤) que ya no se ve; lo sustituye «Ilustración · elegir».",
+      "Nivel del encabezado (no está en Figma)": "nivelEncabezado: 2 a 6, por defecto 2"
+    },
+    "variantes": [
+      "Sin empezar",
+      "En progreso",
+      "Finalizada",
+      "Retomar · Hover",
+      "Retomar · Foco",
+      "Retomar · Presionado"
+    ]
+  },
+  "apg": {
+    "patron": null,
+    "url": null,
+    "ejemplos": [],
+    "consultado": "2026-12-28",
+    "actualizado": null,
+    "sinPatron": "La APG no tiene patrón de tarjeta ni de artículo: la tarjeta no es un widget, sino contenido estático con una acción. Solo su botón sigue un patrón.",
+    "partes": [
+      {
+        "parte": "Botón «Retomar»",
+        "patron": "Button",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
+        "motivo": "«Retomar» pasa al paso siguiente del mismo proceso. La APG pone el siguiente paso de un asistente como ejemplo de acción de un botón."
+      },
+      {
+        "parte": "Nombres del artículo y del botón",
+        "patron": "Práctica: Providing Accessible Names and Descriptions",
+        "url": "https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/"
+      }
+    ]
+  },
+  "html": {
+    "elemento": "<article aria-labelledby> con <img alt=\"\">, encabezado (h2 por defecto), <p> de descripción, <p> de estado y la componente Boton (<button> nativo)",
+    "estructura": "La componente es el <article>. La pantalla pone el <h1> «Elige una actividad», el <ul> y un <li> por tarjeta; si quita los marcadores con CSS, el <ul> lleva role=\"list\". El orden del código es el visual: ilustración, título, descripción, estado y botón. En pantallas estrechas la ilustración queda arriba, después los textos y al final el estado y el botón. La etiqueta de estado es una parte interna hasta que «Etiqueta / Progreso» (84:26) tenga ficha."
+  },
+  "nombreAccesible": {
+    "origen": "Botón: «Retomar: » + título de la actividad, por ejemplo «Retomar: Organizar fotos en una carpeta». Empieza por el texto visible (2.5.3) y es distinto en cada tarjeta. Artículo: su título, con aria-labelledby.",
+    "excluye": [
+      "El estado y la descripción: se leen como texto antes del botón, no dentro de su nombre.",
+      "La ilustración, que es decorativa."
+    ]
+  },
+  "teclado": [
+    {
+      "tecla": "Tab",
+      "efecto": "Lleva el foco al botón «Retomar» de la tarjeta siguiente. La tarjeta, el título y la etiqueta de estado no reciben foco.",
+      "fuente": "Ficha 06",
+      "historia": "ListaDeActividades"
+    },
+    {
+      "tecla": "Shift+Tab",
+      "efecto": "Vuelve al botón «Retomar» de la tarjeta anterior.",
+      "fuente": "Ficha 06",
+      "historia": "ListaDeActividades"
+    },
+    {
+      "tecla": "Enter",
+      "efecto": "Activa «Retomar» de esa actividad y de ninguna otra.",
+      "fuente": "APG (Button) y ficha 06",
+      "historia": "ListaDeActividades"
+    },
+    {
+      "tecla": "Espacio",
+      "efecto": "Activa «Retomar», igual que Enter.",
+      "fuente": "APG (Button) y ficha 06",
+      "historia": "ListaDeActividades"
+    },
+    {
+      "tecla": "Clic",
+      "efecto": "Activa «Retomar». Un clic en el resto de la tarjeta no hace nada.",
+      "fuente": "Ficha 06",
+      "historia": "EnProgreso"
+    }
+  ],
+  "foco": "Solo recibe foco el botón, con el indicador ya aprobado de Boton: borde de border/width-focus-control (4 px) en semantic/color/focus. La tarjeta no lo recorta (sin overflow). Tras activar «Retomar», la pantalla de destino lleva el foco a su encabezado principal; no es tarea de la tarjeta.",
+  "atributos": [
+    {
+      "atributo": "<article>",
+      "donde": "contenedor",
+      "motivo": "Agrupa todo lo de una actividad.",
+      "fuente": "Ficha 06"
+    },
+    {
+      "atributo": "aria-labelledby",
+      "donde": "article",
+      "motivo": "Le da como nombre el título visible. La APG recomienda nombrar los artículos para distinguirlos.",
+      "fuente": "APG (nombres) y ficha 06"
+    },
+    {
+      "atributo": "id",
+      "donde": "encabezado",
+      "motivo": "Destino de aria-labelledby; se genera con useId para que sea único en cada tarjeta.",
+      "fuente": "Ficha 06"
+    },
+    {
+      "atributo": "<h2>",
+      "donde": "título",
+      "motivo": "Permite saltar de una actividad a otra por encabezados, debajo del <h1> de la pantalla.",
+      "fuente": "Ficha 06"
+    },
+    {
+      "atributo": "alt=\"\"",
+      "donde": "img",
+      "motivo": "La ilustración es decorativa: el título ya dice qué actividad es.",
+      "fuente": "Ficha 06"
+    },
+    {
+      "atributo": "aria-label",
+      "donde": "button (lo pone Boton con nombreAccesible)",
+      "motivo": "Diferencia los botones «Retomar» que se repiten.",
+      "fuente": "APG (nombres) y ficha 06"
+    }
+  ],
+  "wcag": [
+    {
+      "criterio": "1.1.1",
+      "nombre": "Contenido no textual",
+      "como": "Ilustración decorativa con alt vacío."
+    },
+    {
+      "criterio": "1.3.1",
+      "nombre": "Información y relaciones",
+      "como": "Artículo con nombre, encabezado y párrafos; la pantalla pone la lista."
+    },
+    {
+      "criterio": "1.3.2",
+      "nombre": "Secuencia significativa",
+      "como": "El orden del código es el visual: título, descripción, estado y botón."
+    },
+    {
+      "criterio": "1.4.1",
+      "nombre": "Uso del color",
+      "como": "El estado se lee como texto en la etiqueta, además del color."
+    },
+    {
+      "criterio": "1.4.3",
+      "nombre": "Contraste mínimo",
+      "como": "Título 17,4:1; descripción 9,9:1; etiquetas 11,9:1, 8,1:1 y 7,5:1; botón 12:1."
+    },
+    {
+      "criterio": "1.4.10",
+      "nombre": "Reflujo",
+      "como": "A 320 CSS px las partes se apilan, sin desplazamiento horizontal."
+    },
+    {
+      "criterio": "1.4.11",
+      "nombre": "Contraste sin texto",
+      "como": "Borde de la tarjeta 6:1 y foco 17,4:1 sobre el blanco de la tarjeta. Pendiente en Boton: el foco frente a su fondo violeta es de 1,45:1 y se corregirá aparte, primero en Figma."
+    },
+    {
+      "criterio": "1.4.12",
+      "nombre": "Espaciado del texto",
+      "como": "Sin alturas fijas ni recortes: la tarjeta crece con el texto."
+    },
+    {
+      "criterio": "2.1.1",
+      "nombre": "Teclado",
+      "como": "Enter y Espacio del botón nativo."
+    },
+    {
+      "criterio": "2.4.3",
+      "nombre": "Orden del foco",
+      "como": "Un botón por tarjeta, en el orden visual de la lista."
+    },
+    {
+      "criterio": "2.4.6",
+      "nombre": "Encabezados y etiquetas",
+      "como": "El encabezado es el nombre de la actividad y el nombre de cada botón la incluye."
+    },
+    {
+      "criterio": "2.4.7",
+      "nombre": "Foco visible",
+      "como": "Indicador de foco de Boton."
+    },
+    {
+      "criterio": "2.4.11",
+      "nombre": "Foco no oculto (mínimo)",
+      "como": "La tarjeta no recorta ni tapa el botón."
+    },
+    {
+      "criterio": "2.5.3",
+      "nombre": "Etiqueta en el nombre",
+      "como": "El nombre empieza por «Retomar», el texto visible: por voz funciona «pulsar Retomar»."
+    },
+    {
+      "criterio": "2.5.8",
+      "nombre": "Tamaño del objetivo (mínimo)",
+      "como": "Alto mínimo del botón size/control-md (48 px)."
+    },
+    {
+      "criterio": "4.1.2",
+      "nombre": "Nombre, función y valor",
+      "como": "Botón nativo con nombre único."
+    }
+  ],
+  "noAplica": [
+    {
+      "punto": "tabindex o clic en toda la tarjeta",
+      "motivo": "La ficha lo descarta: la única acción es «Retomar»."
+    },
+    {
+      "punto": "role=\"status\" en la etiqueta de estado",
+      "motivo": "Es texto fijo, no un aviso. Solo cambia al volver a la pantalla."
+    },
+    {
+      "punto": "aria-live del contador de resultados",
+      "motivo": "Pertenece a la pantalla, no a la tarjeta (ficha 06)."
+    },
+    {
+      "punto": "aria-labelledby en el botón (su texto + el título)",
+      "motivo": "La APG lo muestra y daría casi el mismo nombre, pero la ficha pide aria-label y Boton ya lo resuelve con nombreAccesible. Como se calcula a partir del título, no puede desincronizarse."
+    },
+    {
+      "punto": "aria-describedby en el botón",
+      "motivo": "La descripción se puede desactivar y no sale en la lista de botones del lector de pantalla; el título tiene que estar en el nombre."
+    },
+    {
+      "punto": "Alto mínimo de 174 px y alturas y anchos fijos de Figma (942, 762, 135 × 34)",
+      "motivo": "El contenido ya da ese alto y en web la tarjeta ocupa el ancho disponible. La etiqueta mide 34 px con space/6, su texto y su borde."
+    },
+    {
+      "punto": "Enlace (<a href>) para «Retomar»",
+      "motivo": "Aprobado: es un botón, porque avanza al paso siguiente del mismo proceso. Sería un enlace si cada actividad tuviera su propia dirección web."
+    },
+    {
+      "punto": "Ancho de 185 px del botón",
+      "motivo": "Aprobado: ancho según la etiqueta, como en Boton; no se crea token."
+    }
+  ],
+  "tokensQueFaltan": [],
+  "preguntas": [],
+  "pruebasManuales": [
+    "NVDA + Firefox/Chrome y VoiceOver + Safari: se anuncian la lista y su número de elementos, cada título como encabezado de nivel 2 y la etiqueta de estado como texto; la ilustración no se anuncia.",
+    "Lista de botones del lector de pantalla: cada uno aparece como «Retomar: <título de la actividad>».",
+    "Comprobar si oír el título en el artículo, el encabezado y el botón resulta repetitivo.",
+    "Control por voz: «pulsar Retomar» encuentra los botones y permite elegir uno.",
+    "Zoom al 200 % y al 400 %, reflujo a 320 CSS px y espaciado de texto: no se pierde contenido ni hay desplazamiento horizontal.",
+    "Modo de contraste forzado de Windows: se ven el borde de la tarjeta, la etiqueta y el foco.",
+    "En la pantalla real: «Retomar» abre la actividad correcta y el foco llega al encabezado principal."
+  ],
+  "aprobado": {
+    "por": "Daniela Geli",
+    "fecha": "2026-12-28",
+    "notas": "Aprobado con las recomendaciones: «Retomar» es un botón y se aclara la documentación de Boton; el foco de Boton (1,45:1 frente a su fondo) se corrige aparte, primero en Figma; etiqueta de estado interna hasta que tenga ficha; en pantallas estrechas, ilustración arriba, textos y al final estado y botón; «Finalizada» mantiene «Retomar», como en Figma; ancho del botón según la etiqueta; componente Tarjeta con nivelEncabezado 2–6, 2 por defecto."
+  }
+}

@@ -1,0 +1,83 @@
+/* Tarjeta / Actividad (Figma 88:19). Solo tokens. */
+
+/* Ilustración a la izquierda y contenido a la derecha; si no caben, la ilustración queda
+   arriba (1.4.10). Sin alto fijo ni overflow: crece con el texto y no recorta el foco. */
+.retomo-tarjeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-22);
+  padding: var(--space-20) var(--space-22) var(--space-20) var(--space-18);
+  border: var(--border-width-default) solid var(--border-card);
+  border-radius: var(--radius-activity-card);
+  background: var(--surface-white);
+}
+
+.retomo-tarjeta__ilustracion {
+  flex: none;
+}
+
+.retomo-tarjeta__contenido {
+  flex: 1 1 calc(var(--size-control-md) * 5);
+  min-inline-size: 0;
+}
+
+.retomo-tarjeta__titulo {
+  margin: 0;
+  font-family: var(--retomo-heading-compact-font-family);
+  font-weight: var(--retomo-heading-compact-font-weight);
+  font-size: var(--retomo-heading-compact-font-size);
+  line-height: var(--retomo-heading-compact-line-height);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.retomo-tarjeta__descripcion {
+  margin: var(--space-16) 0 0;
+  font-family: var(--retomo-label-font-family);
+  font-weight: var(--retomo-label-font-weight);
+  font-size: var(--retomo-label-font-size);
+  line-height: var(--retomo-label-line-height);
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* Estado a la izquierda y «Retomar» a la derecha; si no caben, uno debajo del otro. */
+.retomo-tarjeta__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  margin-block-start: var(--space-30);
+}
+
+/* «Etiqueta / Progreso» (84:26): texto informativo, no un control. */
+.retomo-tarjeta__estado {
+  margin: 0;
+  padding: var(--space-6) var(--space-14);
+  border: var(--border-width-strong) solid;
+  border-radius: var(--radius-panel);
+  font-family: var(--retomo-status-badge-font-family);
+  font-weight: var(--retomo-status-badge-font-weight);
+  font-size: var(--retomo-status-badge-font-size);
+  line-height: var(--retomo-status-badge-line-height);
+}
+
+.retomo-tarjeta__estado--sin-empezar {
+  background: var(--status-none-bg);
+  border-color: var(--status-none-border);
+  color: var(--status-none-text);
+}
+
+.retomo-tarjeta__estado--en-progreso {
+  background: var(--status-progress-bg);
+  border-color: var(--status-progress-border);
+  color: var(--status-progress-text);
+}
+
+.retomo-tarjeta__estado--finalizada {
+  background: var(--status-success-bg);
+  border-color: var(--status-success-border);
+  color: var(--status-success-text);
+}
