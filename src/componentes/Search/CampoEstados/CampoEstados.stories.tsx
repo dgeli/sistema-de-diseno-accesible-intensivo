@@ -16,9 +16,15 @@ const ETIQUETA = 'Busca una actividad';
 // :focus-visible (ver .storybook/lector-pantalla/lector.ts). Que la prueba no dependa de eso.
 const ventanaActiva = () => document.hasFocus();
 
-/** El foco se ve. Solo se puede comprobar con la ventana activa; en la CLI y la CI siempre lo está. */
-async function comprobarFocoVisible(elemento: Element) {
-  if (ventanaActiva()) await expect(elemento.matches(':focus-visible')).toBe(true);
+type Paso = (nombre: string, hacer: () => Promise<void>) => Promise<void> | void;
+
+/**
+ * El foco se ve. Con la ventana inactiva no se puede comprobar: en Storybook queda un paso que lo dice;
+ * en la CLI y la CI (modo «test») la prueba falla, para que no pase sin haberse hecho.
+ */
+async function comprobarFocoVisible(elemento: Element, step: Paso) {
+  if (ventanaActiva() || import.meta.env.MODE === 'test') await expect(elemento.matches(':focus-visible')).toBe(true);
+  else await step('Foco visible SIN COMPROBAR: la ventana no está activa. Haz clic en la historia y repítela.', async () => {});
 }
 
 /** Avisa del foco como haría el navegador con la ventana activa: sin ello, lo escrito no llega al campo. */
@@ -38,7 +44,7 @@ const meta = preview.meta({
 
 export const Normal = meta.story({
   name: 'Normal',
-  play: async ({ canvas, userEvent, args }) => {
+  play: async ({ canvas, userEvent, args, step }) => {
     const region = canvas.getByRole('search', { name: 'Buscar actividades' });
     const campo = canvas.getByRole('searchbox', { name: ETIQUETA });
     const boton = canvas.getByRole('button', { name: 'Buscar' });
@@ -50,13 +56,13 @@ export const Normal = meta.story({
     // Orden: campo, botón; y de vuelta. El foco se ve en los dos recorridos.
     await userEvent.tab();
     await expect(campo).toHaveFocus();
-    await comprobarFocoVisible(campo);
+    await comprobarFocoVisible(campo, step);
     await userEvent.tab();
     await expect(boton).toHaveFocus();
-    await comprobarFocoVisible(boton);
+    await comprobarFocoVisible(boton, step);
     await userEvent.tab({ shift: true });
     await expect(campo).toHaveFocus();
-    await comprobarFocoVisible(campo);
+    await comprobarFocoVisible(campo, step);
 
     // Campo vacío: búsqueda sin criterio.
     await userEvent.keyboard('{Enter}');
@@ -204,23 +210,26 @@ function PantallaDeEjemplo({ contenidoInicial = '' }: { contenidoInicial?: strin
         onBuscar={setConsulta}
         mensajeResultados={consulta === null || !regionLista ? '' : resultado.length ? mensaje(resultado.length) : 'No hay actividades que coincidan con tu búsqueda.'}
       />
-      {consulta !== null && resultado.length === 0 ? (
-        <Boton
-          etiqueta="Mostrar todas las actividades"
-          tipo="Secundario"
-          onClick={() => {
-            setConsulta('');
-            setRegionLista(false);
-            setVuelta((v) => v + 1);
-          }}
-        />
-      ) : (
-        <ul aria-label="Actividades">
-          {resultado.map((a) => (
-            <li key={a}>{a}</li>
-          ))}
-        </ul>
-      )}
+      {/* La separación de Figma entre el mensaje y la lista. Deja sitio al anillo de foco del botón. */}
+      <div style={{ marginBlockStart: 'var(--space-20)' }}>
+        {consulta !== null && resultado.length === 0 ? (
+          <Boton
+            etiqueta="Mostrar todas las actividades"
+            tipo="Secundario"
+            onClick={() => {
+              setConsulta('');
+              setRegionLista(false);
+              setVuelta((v) => v + 1);
+            }}
+          />
+        ) : (
+          <ul aria-label="Actividades">
+            {resultado.map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ul>
+        )}
+      </div>
     </>
   );
 }
@@ -257,7 +266,12 @@ export const SinCoincidencias = meta.story({
     await userEvent.click(canvas.getByRole('button', { name: 'Buscar' }));
     await expect(canvas.getByRole('status')).toHaveTextContent('No hay actividades que coincidan con tu búsqueda.');
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Mostrar todas las actividades' }));
+    // El anillo de foco del botón sobresale 7 px: no llega al mensaje.
+    const mostrarTodas = canvas.getByRole('button', { name: 'Mostrar todas las actividades' });
+    const mensajeAbajo = canvas.getByRole('status').getBoundingClientRect().bottom;
+    await expect(mostrarTodas.getBoundingClientRect().top - mensajeAbajo).toBeGreaterThan(7);
+
+    await userEvent.click(mostrarTodas);
     const campo = canvas.getByRole('searchbox', { name: ETIQUETA });
     await expect(campo).toHaveValue('');
     await expect(campo).toHaveFocus();
