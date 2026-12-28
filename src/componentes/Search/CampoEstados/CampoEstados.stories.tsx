@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { expect, fn } from 'storybook/test';
+import { iniciarLector } from '../../../../.storybook/lector-pantalla/lector';
 import preview from '../../../../.storybook/preview';
 import { Boton } from '../../Boton/RetomoSistema/RetomoSistema';
 import { Search } from './CampoEstados';
@@ -96,11 +97,17 @@ function PantallaDeEjemplo({ contenidoInicial = '' }: { contenidoInicial?: strin
   const campo = useRef<HTMLInputElement>(null);
   const [consulta, setConsulta] = useState<string | null>(null);
   const [vuelta, setVuelta] = useState(0);
+  // Si la región de estado está en la página y vacía cuando llega el mensaje, se anuncia.
+  const [regionLista, setRegionLista] = useState(true);
   const resultado = ACTIVIDADES.filter((a) => a.toLowerCase().includes((consulta ?? '').toLowerCase()));
 
-  // Tras «Mostrar todas las actividades», el campo vuelve vacío y recibe el foco.
+  // Tras «Mostrar todas las actividades», el campo vuelve vacío y recibe el foco. El Search se
+  // vuelve a montar (key) para vaciar el campo, y con él su región de estado: primero aparece
+  // vacía y luego se escribe el mensaje. Si naciera ya con el mensaje, los lectores no lo dirían.
   useEffect(() => {
-    if (vuelta > 0) campo.current?.focus();
+    if (vuelta === 0) return;
+    campo.current?.focus();
+    setRegionLista(true);
   }, [vuelta]);
 
   return (
@@ -110,7 +117,7 @@ function PantallaDeEjemplo({ contenidoInicial = '' }: { contenidoInicial?: strin
         ref={campo}
         contenidoInicial={vuelta === 0 ? contenidoInicial : ''}
         onBuscar={setConsulta}
-        mensajeResultados={consulta === null ? '' : resultado.length ? mensaje(resultado.length) : 'No hay actividades que coincidan con tu búsqueda.'}
+        mensajeResultados={consulta === null || !regionLista ? '' : resultado.length ? mensaje(resultado.length) : 'No hay actividades que coincidan con tu búsqueda.'}
       />
       {consulta !== null && resultado.length === 0 ? (
         <Boton
@@ -118,6 +125,7 @@ function PantallaDeEjemplo({ contenidoInicial = '' }: { contenidoInicial?: strin
           tipo="Secundario"
           onClick={() => {
             setConsulta('');
+            setRegionLista(false);
             setVuelta((v) => v + 1);
           }}
         />
@@ -177,5 +185,44 @@ export const Reflujo = meta.story({
   play: async ({ canvasElement }) => {
     const search = canvasElement.querySelector('.retomo-search') as HTMLElement;
     await expect(search.scrollWidth).toBeLessThanOrEqual(search.clientWidth);
+  },
+});
+
+// Lo que anunciaría un lector de pantalla (pestaña «Lector de pantalla»). Sigue la prueba manual del
+// contrato con NVDA y VoiceOver; el lector virtual dice los roles en inglés.
+export const LectorDePantalla = meta.story({
+  name: 'Lector de pantalla',
+  render: () => <PantallaDeEjemplo />,
+  play: async (contexto) => {
+    const lector = await iniciarLector(contexto);
+    const ayuda = 'Puedes buscar por palabras clave o por el nombre de una actividad.';
+    // El lector lee el campo con su valor, si tiene: «searchbox, etiqueta, valor, ayuda».
+    const campo = (valor = '') => ['searchbox', ETIQUETA, valor, ayuda].filter(Boolean).join(', ');
+
+    // La región de búsqueda con su nombre (lista de regiones, D en NVDA).
+    await expect(await lector.siguienteRegion()).toEqual(['search, Buscar actividades']);
+    // El campo: etiqueta, rol y ayuda.
+    await expect(await lector.tab()).toEqual([campo()]);
+    // Escribir no anuncia resultados: la búsqueda se hace al enviar.
+    await expect(await lector.escribir('fotos')).toEqual([]);
+    // Al buscar, la región de estado anuncia el número de resultados una sola vez, sin mover el foco.
+    await expect(await lector.tecla('{Enter}')).toEqual(['polite: 1 actividad encontrada']);
+    await expect(await lector.anunciarFoco()).toEqual([campo('fotos')]);
+
+    // Sin coincidencias: se anuncia, y «Mostrar todas las actividades» devuelve el foco al campo.
+    await lector.paso('Borrar el campo y escribir «bicicleta»', async () => {
+      await contexto.userEvent.clear(contexto.canvas.getByRole('searchbox'));
+      await contexto.userEvent.keyboard('bicicleta');
+    });
+    await expect(await lector.tecla('{Enter}')).toEqual([
+      'polite: No hay actividades que coincidan con tu búsqueda.',
+    ]);
+    await lector.tab();
+    await expect(await lector.tab()).toEqual(['button, Mostrar todas las actividades']);
+    // Se anuncian el campo y el número de actividades. El orden depende de si la ventana tiene el
+    // foco (CLI o Storybook abierto), así que no se comprueba.
+    const alVolver = await lector.tecla('{Enter}');
+    await expect(alVolver).toHaveLength(2);
+    await expect(alVolver).toEqual(expect.arrayContaining([campo(), 'polite: 4 actividades encontradas']));
   },
 });
