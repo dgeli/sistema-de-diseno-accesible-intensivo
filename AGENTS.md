@@ -31,3 +31,4 @@ Archivo de Figma: https://www.figma.com/design/OUjThXVPzo0oHoNTt2yRTE/Retomo (p�
 - Si el código y Figma no coinciden, pregunta antes de cambiar nada.
 - Para crear una componente nueva en Figma, con su ficha de documentación, usa la skill `/crear-componente-figma`.
 - Para pasar una componente de Figma a código (React, historias y documentación en Storybook), usa la skill `/crear-componente-codigo`. Antes de escribir código, busca su patrón en la APG y escribe el contrato de accesibilidad, que la persona tiene que aprobar.
+- La accesibilidad la revisa siempre el subagente `auditor-accesibilidad` (`.claude/agents/auditor-accesibilidad.md`), nunca quien construye la componente. Empieza con el contexto limpio y solo puede leer. Lánzalo con `Agent` y `subagent_type: "auditor-accesibilidad"` (nunca `fork`), pasándole solo la carpeta y la fase (`contrato` o `final`).
