@@ -60,6 +60,12 @@ Solo cuando de verdad no se puede buscar, y explicando por qué en la pantalla.
 
 <Canvas of={Historias.Deshabilitado} />
 
+### Texto largo
+
+La etiqueta, la ayuda, el botón y el mensaje ocupan las líneas que necesitan. Nada se corta.
+
+<Canvas of={Historias.TextoLargo} />
+
 ## Comportamiento y resultados
 
 Escribir no cambia la lista ni anuncia nada: la búsqueda se hace al pulsar Enter o «Buscar». Con el campo vacío se muestran todas las actividades. La región de estado dice cuántas hay: «1 actividad encontrada», «4 actividades encontradas».
@@ -135,6 +141,6 @@ const campo = useRef<HTMLInputElement>(null);
 <Search
   ref={campo}
   onBuscar={(consulta) => setConsulta(consulta)}
-  mensajeResultados={consulta === null ? '' : `${n} actividades encontradas`}
+  mensajeResultados={consulta === null ? '' : n === 1 ? '1 actividad encontrada' : `${n} actividades encontradas`}
 />
 ```

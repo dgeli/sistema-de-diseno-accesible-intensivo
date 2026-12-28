@@ -112,11 +112,63 @@ export const ConTexto = meta.story({
 export const Deshabilitado = meta.story({
   name: 'Deshabilitado',
   args: { deshabilitado: true },
+  // Un control delante, para probar que Tab se salta el campo y el botón. En la documentación no hace falta.
+  decorators: [
+    (Story, { viewMode }) => (
+      <>
+        {viewMode !== 'docs' && (
+          <p style={{ margin: 0, paddingBlockEnd: 'var(--space-18)' }}>
+            <Boton etiqueta="Control anterior" tipo="Secundario" />
+          </p>
+        )}
+        <Story />
+      </>
+    ),
+  ],
   play: async ({ canvas, userEvent }) => {
-    await expect(canvas.getByRole('searchbox', { name: ETIQUETA })).toBeDisabled();
-    await expect(canvas.getByRole('button', { name: 'Buscar' })).toBeDisabled();
+    const campo = canvas.getByRole('searchbox', { name: ETIQUETA });
+    const boton = canvas.getByRole('button', { name: 'Buscar' });
+    await expect(campo).toBeDisabled();
+    await expect(boton).toBeDisabled();
+
+    const anterior = canvas.getByRole('button', { name: 'Control anterior' });
     await userEvent.tab();
-    await expect(canvas.getByRole('searchbox', { name: ETIQUETA })).not.toHaveFocus();
+    await expect(anterior).toHaveFocus();
+    await userEvent.tab();
+    await expect(anterior).not.toHaveFocus();
+    await expect(campo).not.toHaveFocus();
+    await expect(boton).not.toHaveFocus();
+  },
+});
+
+export const TextoLargo = meta.story({
+  name: 'Texto largo',
+  args: {
+    etiqueta: 'Busca una actividad entre todas las que has empezado, las que tienes pendientes y las que ya terminaste durante este curso',
+    ayuda:
+      'Puedes buscar por palabras clave o por el nombre de una actividad. Si no recuerdas el nombre completo, escribe solo la parte que recuerdes, como «carpeta», «plantas» o «receta», y revisa la lista de resultados.',
+    textoBoton: 'Buscar en todas las actividades de este curso',
+    mensajeResultados: 'No hay actividades que coincidan con tu búsqueda. Prueba con otra palabra, con una más corta o muestra todas las actividades.',
+  },
+  play: async ({ canvas, canvasElement, args }) => {
+    const documento = canvasElement.ownerDocument.documentElement;
+    const campo = canvas.getByRole('searchbox', { name: args.etiqueta });
+    const boton = canvas.getByRole('button', { name: args.textoBoton });
+    const partes = [canvas.getByText(args.etiqueta!), canvas.getByText(args.ayuda!), boton, canvas.getByRole('status')];
+    // A lo ancho de la pantalla y en 320 px: todo el texto se ve, dentro de su caja y sin desplazamiento horizontal.
+    const search = canvasElement.querySelector<HTMLElement>('.retomo-search')!;
+    for (const ancho of ['', 'calc(var(--size-control-md) * 6)']) {
+      search.style.maxInlineSize = ancho;
+      for (const parte of partes) {
+        await expect(parte.scrollHeight).toBeLessThanOrEqual(parte.clientHeight);
+        await expect(parte.scrollWidth).toBeLessThanOrEqual(parte.clientWidth);
+        await expect(parte.getBoundingClientRect().right).toBeLessThanOrEqual(search.getBoundingClientRect().right + 1);
+      }
+      await expect(documento.scrollWidth).toBeLessThanOrEqual(documento.clientWidth);
+    }
+    // En estrecho, el botón queda debajo del campo, sin taparlo.
+    await expect(boton.getBoundingClientRect().top).toBeGreaterThanOrEqual(campo.getBoundingClientRect().bottom);
+    search.style.maxInlineSize = '';
   },
 });
 
