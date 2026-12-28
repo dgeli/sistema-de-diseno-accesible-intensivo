@@ -7,7 +7,7 @@ import { Search } from './CampoEstados';
 
 // Una historia por variante de «Estado» de Figma (mismo nombre) y una prueba por
 // tecla del contrato (CampoEstados.a11y.json). Hover y foco se fuerzan con el addon
-// de pseudoestados, solo en el campo.
+// de pseudoestados, solo en el campo; «Foco» además pone el foco de verdad, para que se vea el cursor.
 
 const CAMPO = '.retomo-search__campo';
 const ETIQUETA = 'Busca una actividad';
@@ -31,13 +31,16 @@ export const Normal = meta.story({
     await expect(campo).not.toHaveAttribute('placeholder');
     await expect(canvas.getByRole('status')).toBeEmptyDOMElement();
 
-    // Orden: campo, botón; y de vuelta.
+    // Orden: campo, botón; y de vuelta. El foco se ve en los dos recorridos.
     await userEvent.tab();
     await expect(campo).toHaveFocus();
+    await expect(campo.matches(':focus-visible')).toBe(true);
     await userEvent.tab();
     await expect(boton).toHaveFocus();
+    await expect(boton.matches(':focus-visible')).toBe(true);
     await userEvent.tab({ shift: true });
     await expect(campo).toHaveFocus();
+    await expect(campo.matches(':focus-visible')).toBe(true);
 
     // Campo vacío: búsqueda sin criterio.
     await userEvent.keyboard('{Enter}');
@@ -53,6 +56,11 @@ export const Hover = meta.story({
 export const Foco = meta.story({
   name: 'Foco',
   parameters: { pseudo: { focusVisible: CAMPO } },
+  // Foco real: el navegador muestra el cursor de inserción, como en la variante de Figma.
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    await expect(canvas.getByRole('searchbox', { name: ETIQUETA })).toHaveFocus();
+  },
 });
 
 export const ConTexto = meta.story({
@@ -62,7 +70,7 @@ export const ConTexto = meta.story({
     const campo = canvas.getByRole('searchbox', { name: ETIQUETA });
     await expect(campo).toHaveValue('carpeta');
 
-    // Enter en el campo y clic en «Buscar» hacen lo mismo; el foco se queda donde estaba.
+    // Enter en el campo y clic, Enter o Espacio en «Buscar» hacen lo mismo; el foco se queda donde estaba.
     await userEvent.click(campo);
     await userEvent.keyboard('{Enter}');
     await expect(args.onBuscar).toHaveBeenLastCalledWith('carpeta');
@@ -71,6 +79,15 @@ export const ConTexto = meta.story({
     const boton = canvas.getByRole('button', { name: 'Buscar' });
     await userEvent.click(boton);
     await expect(args.onBuscar).toHaveBeenCalledTimes(2);
+    await expect(args.onBuscar).toHaveBeenLastCalledWith('carpeta');
+    await expect(boton).toHaveFocus();
+
+    await userEvent.keyboard('{Enter}');
+    await expect(args.onBuscar).toHaveBeenCalledTimes(3);
+    await expect(args.onBuscar).toHaveBeenLastCalledWith('carpeta');
+    await expect(boton).toHaveFocus();
+    await userEvent.keyboard(' ');
+    await expect(args.onBuscar).toHaveBeenCalledTimes(4);
     await expect(args.onBuscar).toHaveBeenLastCalledWith('carpeta');
     await expect(boton).toHaveFocus();
   },

@@ -56,7 +56,7 @@
     },
     {
       "tecla": "Shift+Tab",
-      "efecto": "Vuelve del botón al campo.",
+      "efecto": "Vuelve del botón «Buscar» al campo; el foco es visible en los dos.",
       "fuente": "Ficha 03 (QA · Teclado y foco)",
       "historia": "Normal"
     },
@@ -64,6 +64,18 @@
       "tecla": "Enter",
       "efecto": "En el campo, ejecuta la búsqueda (envía el formulario sin recargar); el foco se queda en el campo.",
       "fuente": "Ficha 03 (Comportamiento 2)",
+      "historia": "ConTexto"
+    },
+    {
+      "tecla": "Enter",
+      "efecto": "En «Buscar», ejecuta la misma búsqueda que Enter en el campo; el foco se queda en el botón.",
+      "fuente": "Ficha 03 (QA · Teclado y foco) y APG Button",
+      "historia": "ConTexto"
+    },
+    {
+      "tecla": "Espacio",
+      "efecto": "En «Buscar», ejecuta la misma búsqueda que Enter en el campo; el foco se queda en el botón.",
+      "fuente": "Ficha 03 (QA · Teclado y foco) y APG Button",
       "historia": "ConTexto"
     },
     {
@@ -254,6 +266,6 @@
   "aprobado": {
     "por": "Daniela Geli",
     "fecha": "2026-12-13",
-    "notas": "Aprobado con las recomendaciones: componente Search en Search/CampoEstados (patrón completo de la ficha 03); foco de 3 px (border/width-focus) en semantic/color/focus, enlazado en Figma sin la sombra; sin placeholder; «Con texto» con borde de 2 px; API etiqueta, ayuda, textoBoton, nombreRegion, contenidoInicial, onBuscar, mensajeResultados, deshabilitado, id y ref al campo. Tokens nuevos en Figma: space/15, size/field-min y border/width-focus-control; la ayuda de la pantalla usa Retomo / Body en text/primary."
+    "notas": "Aprobado con las recomendaciones: componente Search en Search/CampoEstados (patrón completo de la ficha 03); foco de 3 px (border/width-focus) en semantic/color/focus, enlazado en Figma sin la sombra; sin placeholder; «Con texto» con borde de 2 px; API etiqueta, ayuda, textoBoton, nombreRegion, contenidoInicial, onBuscar, mensajeResultados, deshabilitado, id y ref al campo. Tokens nuevos en Figma: space/15, size/field-min y border/width-focus-control; la ayuda de la pantalla usa Retomo / Body en text/primary. El 2026-12-28 aprobó completar el teclado según la ficha 03 actualizada: Enter y Espacio en «Buscar» y foco visible también con Shift+Tab."
   }
 }
