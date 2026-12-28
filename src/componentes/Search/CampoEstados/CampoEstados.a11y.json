@@ -106,7 +106,7 @@
       "tecla": "Enter",
       "efecto": "En «Mostrar todas las actividades» (de la pantalla), hace lo mismo que el clic: vacía la consulta y devuelve el foco al campo.",
       "fuente": "Ficha 03 (Implementación de la interacción) y APG Button",
-      "historia": "SinCoincidencias"
+      "historia": "SinCoincidenciasConTeclado"
     },
     {
       "tecla": "Tab",

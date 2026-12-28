@@ -292,19 +292,29 @@ export const SinCoincidencias = meta.story({
     await expect(campo).toHaveValue('');
     await expect(campo).toHaveFocus();
     await expect(canvas.getByRole('status')).toHaveTextContent('4 actividades encontradas');
+  },
+});
 
-    // Con teclado, Enter en «Mostrar todas las actividades» hace lo mismo que el clic.
-    await userEvent.keyboard('bicicleta');
+// Con teclado, Enter en «Mostrar todas las actividades» hace lo mismo que el clic. Va aparte y con el
+// campo ya relleno: escribir de forma simulada en el campo recién creado falla si la ventana no tiene el foco.
+export const SinCoincidenciasConTeclado = meta.story({
+  name: 'Sin coincidencias con teclado',
+  render: () => <PantallaDeEjemplo contenidoInicial="bicicleta" />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab();
+    await expect(canvas.getByRole('searchbox', { name: ETIQUETA })).toHaveFocus();
     await userEvent.keyboard('{Enter}');
     await expect(canvas.getByRole('status')).toHaveTextContent('No hay actividades que coincidan con “bicicleta”.');
+
     await userEvent.tab();
     await userEvent.tab();
     await expect(canvas.getByRole('button', { name: 'Mostrar todas las actividades' })).toHaveFocus();
     await userEvent.keyboard('{Enter}');
+
     // Search se vuelve a montar: el campo es otro elemento.
-    const campoNuevo = canvas.getByRole('searchbox', { name: ETIQUETA });
-    await expect(campoNuevo).toHaveValue('');
-    await expect(campoNuevo).toHaveFocus();
+    const campo = canvas.getByRole('searchbox', { name: ETIQUETA });
+    await expect(campo).toHaveValue('');
+    await expect(campo).toHaveFocus();
     await expect(canvas.getByRole('status')).toHaveTextContent('4 actividades encontradas');
   },
 });
