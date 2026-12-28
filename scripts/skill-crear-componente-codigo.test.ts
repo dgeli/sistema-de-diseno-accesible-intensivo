@@ -143,3 +143,33 @@ describe.skipIf(carpetas.length === 0).each(carpetas)('componente %s', (carpeta)
     expect(r.errores).toEqual([]);
   });
 });
+
+describe('auditar: la componente entra en la librería y en su documentación', () => {
+  function enProyecto(indice: string) {
+    const raiz = mkdtempSync(path.join(tmpdir(), 'auditar-proyecto-'));
+    const dir = path.join(raiz, 'src', 'componentes', 'Prueba', 'Boton');
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(path.join(raiz, 'src', 'index.ts'), indice);
+    const origen = componente(contratoValido(), { 'Boton.tsx': "import './Boton.css';\nexport function Boton() { return <button aria-pressed=\"false\">Hola</button>; }\n" });
+    for (const f of readdirSync(origen)) writeFileSync(path.join(dir, f), readFileSync(path.join(origen, f)));
+    return dir;
+  }
+
+  it('falla si src/index.ts no la exporta', () => {
+    expect(auditar(enProyecto('')).errores.join('\n')).toMatch(/src\/index\.ts no exporta la componente: añade export \{ Boton \} from '\.\/componentes\/Prueba\/Boton\/Boton'/);
+  });
+
+  it('pasa si src/index.ts la exporta', () => {
+    expect(auditar(enProyecto("export { Boton } from './componentes/Prueba/Boton/Boton';\n")).errores).toEqual([]);
+  });
+
+  it('falla si las historias reparten los args con «...objeto»', () => {
+    const r = auditar(componente(contratoValido(), { 'Boton.stories.tsx': "const meta = preview.meta({ args: { ...DATOS } });\nexport const Normal = meta.story({\n  name: 'Normal',\n  play: async ({ userEvent }) => {\n    await userEvent.keyboard('{Enter}');\n  },\n});\n" }));
+    expect(r.errores.join('\n')).toMatch(/args de las historias van uno a uno/);
+  });
+
+  it('falla si «Uso en código» importa por ruta y no del paquete', () => {
+    const mdx = '<Meta of={H} />\n<Banner title="Prueba / Botón" />\n## Cuándo usarlo\n## Variantes\n## Accesibilidad\n### Teclado\n<TablaTeclado />\n### Pruebas manuales pendientes\n<PruebasManuales />\n```tsx\nimport { Boton } from \'./componentes/Prueba/Boton/Boton\';\n```\n';
+    expect(auditar(componente(contratoValido(), { 'Boton.mdx': mdx })).errores.join('\n')).toMatch(/importa por ruta/);
+  });
+});

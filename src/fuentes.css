@@ -1,0 +1,5 @@
+/* Fuentes de Retomo: Inter (400 y 600), sus símbolos e IBM Plex Mono. En la librería va aparte: @dgeli/retomo/fuentes.css. */
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/600.css';
+@import './inter-simbolos.css';
+@import '@fontsource/ibm-plex-mono/400.css';

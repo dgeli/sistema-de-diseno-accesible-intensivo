@@ -25,3 +25,8 @@ dist-ssr
 
 *storybook.log
 storybook-static
+
+# Documentación del paquete: la genera `npm run docs` (no se edita a mano)
+/docs
+/skills
+*.tgz

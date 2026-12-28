@@ -107,6 +107,14 @@ export function valoresEnCrudo(css) {
   return hallazgos;
 }
 
+/** Raíz del proyecto (la carpeta con src/index.ts) si la componente está en su src/componentes. */
+function raizDelProyecto(carpeta) {
+  for (let dir = path.dirname(carpeta); dir !== path.dirname(dir); dir = path.dirname(dir)) {
+    if (existsSync(path.join(dir, 'src/index.ts'))) return carpeta.startsWith(path.join(dir, 'src', 'componentes')) ? dir : null;
+  }
+  return null;
+}
+
 export function auditar(carpeta, { fase } = {}) {
   const errores = [];
   const avisos = [];
@@ -155,6 +163,8 @@ export function auditar(carpeta, { fase } = {}) {
     }
     if (/a11y\s*:\s*\{[^}]*test\s*:\s*['"](todo|off)['"]/.test(historias)) errores.push('una historia baja axe a todo/off: necesita el visto bueno y una entrada en noAplica');
     if (/tags:\s*\[[^\]]*['"]autodocs['"]/.test(historias)) errores.push("las historias no llevan 'autodocs': la documentación es el MDX");
+    if (/\bargs:\s*\{\s*\.\.\./.test(historias))
+      errores.push('los args de las historias van uno a uno, sin «...objeto»: si no, el código de los ejemplos de docs/ (npm run docs) sale sin esas props');
   }
 
   if (tsx !== null) {
@@ -172,6 +182,16 @@ export function auditar(carpeta, { fase } = {}) {
     for (const h of MDX_ENCABEZADOS) if (!mdx.split('\n').some((l) => l.trim() === h)) errores.push(`el MDX no tiene el apartado «${h}»`);
     for (const b of MDX_BLOQUES) if (!mdx.includes(b)) errores.push(`el MDX no usa ${b}`);
     if (!mdx.includes(contrato.figma?.nombre ?? '\u0000')) errores.push('el MDX no muestra el nombre de Figma');
+    if (/^import .* from '\.{1,2}\/componentes\//m.test(mdx)) errores.push("«Uso en código» importa por ruta: usa el paquete, import { … } from '@dgeli/retomo'");
+  }
+
+  // La librería: la componente se exporta en src/index.ts, que es lo que documenta docs/ (npm run docs).
+  const raiz = raizDelProyecto(carpeta);
+  if (raiz && tsx !== null) {
+    const indice = readFileSync(path.join(raiz, 'src/index.ts'), 'utf8');
+    const ruta = `./${path.relative(path.join(raiz, 'src'), path.join(carpeta, nombre)).replace(/\\/g, '/')}`;
+    const exportada = tsx.match(/^export function (\w+)/m)?.[1];
+    if (!indice.includes(`from '${ruta}'`)) errores.push(`src/index.ts no exporta la componente: añade export { ${exportada ?? '…'} } from '${ruta}' y su tipo de props`);
   }
 
   return { ok: errores.length === 0, errores, avisos };

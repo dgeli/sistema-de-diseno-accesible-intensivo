@@ -85,10 +85,11 @@ Sigue [documentacion-mdx.md](references/documentacion-mdx.md): una página MDX e
 ### 7. Verificar
 1. `node .claude/skills/crear-componente-codigo/scripts/auditar.mjs src/componentes/<Categoría>/<Nombre>` → tiene que dar `ok: true`.
 2. `npx tsc -b`, `npm run lint` y `npm test`: los tests de la skill pasan `auditar` por todas las componentes de `src/componentes`.
-3. `npx storybook tools test run --changed` (axe en modo error y las `play`). Si una regla de axe falla, se arregla la componente; no se desactiva la regla.
-4. Compara la historia con la captura de Figma: arranca Storybook (`preview_start`) y haz una captura de cada variante.
-5. **Auditoría independiente final.** Con Storybook abierto, lanza el subagente `auditor-accesibilidad` con la fase `final` ([Auditoría independiente](#auditoría-independiente)). Arregla cada hallazgo bloqueante e importante y vuelve a lanzarlo, con un subagente nuevo cada vez, hasta que dé **APTA** o **APTA CON CAMBIOS** solo por cosas que tiene que decidir la persona.
-6. Resume a la persona: el último informe del auditor tal cual, archivos creados, patrón APG, qué tecla prueba cada historia, lo que queda **pendiente de prueba manual** (lector de pantalla, zoom al 400 %, reflujo a 320 px, espaciado de texto) y lo que se haya preguntado o decidido. Recuérdale: «Usa la skill /ui-review para ver las componentes cambiadas en Storybook».
+3. **Librería y documentación del paquete.** Exporta la componente y su tipo de props en `src/index.ts` (`auditar` lo comprueba), y en «Uso en código» del MDX importa desde `@dgeli/retomo`. Después `npm run build:lib && npm run docs`: genera su ficha en `docs/componentes/<Nombre>.md` y falla si un bloque del MDX no se puede traducir o si un ejemplo deja fuera props obligatorias (por eso los `args` de las historias van uno a uno, sin `...objeto`).
+4. `npx storybook tools test run --changed` (axe en modo error y las `play`). Si una regla de axe falla, se arregla la componente; no se desactiva la regla.
+5. Compara la historia con la captura de Figma: arranca Storybook (`preview_start`) y haz una captura de cada variante.
+6. **Auditoría independiente final.** Con Storybook abierto, lanza el subagente `auditor-accesibilidad` con la fase `final` ([Auditoría independiente](#auditoría-independiente)). Arregla cada hallazgo bloqueante e importante y vuelve a lanzarlo, con un subagente nuevo cada vez, hasta que dé **APTA** o **APTA CON CAMBIOS** solo por cosas que tiene que decidir la persona.
+7. Resume a la persona: el último informe del auditor tal cual, archivos creados, patrón APG, qué tecla prueba cada historia, lo que queda **pendiente de prueba manual** (lector de pantalla, zoom al 400 %, reflujo a 320 px, espaciado de texto) y lo que se haya preguntado o decidido. Recuérdale: «Usa la skill /ui-review para ver las componentes cambiadas en Storybook».
 
 ## Auditoría independiente
 
