@@ -292,6 +292,20 @@ export const SinCoincidencias = meta.story({
     await expect(campo).toHaveValue('');
     await expect(campo).toHaveFocus();
     await expect(canvas.getByRole('status')).toHaveTextContent('4 actividades encontradas');
+
+    // Con teclado, Enter en «Mostrar todas las actividades» hace lo mismo que el clic.
+    await userEvent.keyboard('bicicleta');
+    await userEvent.keyboard('{Enter}');
+    await expect(canvas.getByRole('status')).toHaveTextContent('No hay actividades que coincidan con “bicicleta”.');
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect(canvas.getByRole('button', { name: 'Mostrar todas las actividades' })).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    // Search se vuelve a montar: el campo es otro elemento.
+    const campoNuevo = canvas.getByRole('searchbox', { name: ETIQUETA });
+    await expect(campoNuevo).toHaveValue('');
+    await expect(campoNuevo).toHaveFocus();
+    await expect(canvas.getByRole('status')).toHaveTextContent('4 actividades encontradas');
   },
 });
 
