@@ -5,7 +5,8 @@
 import React, { useState } from 'react';
 import { AddonPanel, Badge, Button } from 'storybook/internal/components';
 import { addons, types, useChannel, useStorybookState } from 'storybook/manager-api';
-import { styled } from 'storybook/theming';
+import { styled, themes } from 'storybook/theming';
+import logoRetomo from './logo-retomo.svg';
 import { ADDON_ID, EVENTO_REGISTRO, PANEL_ID, type PasoLector, type RegistroLector } from './lector-pantalla/constantes';
 
 type Registros = Record<string, { prueba: PasoLector[]; lectura: PasoLector[] }>;
@@ -135,6 +136,17 @@ function PanelLector() {
     </Contenedor>
   );
 }
+
+// Logo de Retomo en el menú: enlaza a la introducción. El resto del tema es el de Storybook, claro u oscuro según el sistema.
+addons.setConfig({
+  theme: {
+    ...themes.normal,
+    brandTitle: 'Retomo · Sistema de diseño',
+    brandImage: logoRetomo,
+    brandUrl: './',
+    brandTarget: '_self',
+  },
+});
 
 addons.register(ADDON_ID, () => {
   addons.add(PANEL_ID, {
