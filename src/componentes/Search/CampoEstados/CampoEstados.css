@@ -55,7 +55,7 @@
 
 /* «Hover»: fondo lavanda y borde de 2 px. */
 .retomo-search__campo:hover:enabled {
-  background: var(--surface-lavender);
+  background: var(--semantic-color-subtle-surface);
   border-color: var(--semantic-color-border-control);
   box-shadow: inset 0 0 0 calc(var(--border-width-strong) - var(--border-width-default)) var(--semantic-color-border-control);
 }
@@ -71,7 +71,7 @@
 
 /* «Deshabilitado». */
 .retomo-search__campo:disabled {
-  background: var(--surface-lavender);
+  background: var(--semantic-color-subtle-surface);
   border-color: var(--semantic-color-border-control);
   cursor: not-allowed;
 }

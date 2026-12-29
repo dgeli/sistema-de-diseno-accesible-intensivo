@@ -48,6 +48,9 @@
   --semantic-color-border-control: var(--border-strong);
   --semantic-color-focus: var(--border-focus);
   --semantic-color-info-surface: var(--surface-soft);
+  --semantic-color-action-subtle: var(--brand-violet-light);
+  --semantic-color-subtle-surface: var(--surface-lavender);
+  --semantic-color-subtle-border: var(--border-default);
 
   /* Retomo / Medidas (modo Base) */
   --space-4: 4px;

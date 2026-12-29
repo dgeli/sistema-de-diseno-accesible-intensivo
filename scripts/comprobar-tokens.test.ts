@@ -78,13 +78,13 @@ describe('comprobar-tokens: solo tokens, ni colores ni medidas a mano', () => {
     expect(revisarContenido('src/componentes/X/X.mdx', '```css\n.a { color: var(--brand-violet); }\n```').map((h) => h.linea)).toEqual([2]);
 
     // Con el rol, sin rol todavía, o fuera de las componentes (la documentación de la paleta), pasa.
-    expect(revisarContenido('src/componentes/X/X.css', '.a { color: var(--semantic-color-body-text); background: var(--surface-lavender); }')).toEqual([]);
+    expect(revisarContenido('src/componentes/X/X.css', '.a { color: var(--semantic-color-body-text); background: var(--surface-illustration); }')).toEqual([]);
     expect(revisarContenido('src/foundations/foundations.css', '.a { background: var(--brand-violet); }')).toEqual([]);
   });
 
   it('avisa de la paleta sin rol, salvo si el nombre ya dice para qué es', () => {
-    const css = '.a { background: var(--surface-lavender); border-color: var(--border-card); color: var(--status-none-text); }';
-    expect(paletaSinRol('src/componentes/X/X.css', css)).toEqual([{ token: 'surface/lavender', archivo: 'src/componentes/X/X.css', linea: 1 }]);
+    const css = '.a { background: var(--surface-illustration); border-color: var(--border-card); color: var(--status-none-text); }';
+    expect(paletaSinRol('src/componentes/X/X.css', css)).toEqual([{ token: 'surface/illustration', archivo: 'src/componentes/X/X.css', linea: 1 }]);
     expect(paletaSinRol('src/foundations/foundations.css', css)).toEqual([]);
   });
 

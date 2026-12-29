@@ -161,6 +161,9 @@ export const semanticColor: SemanticColorToken[] = [
   s('semantic/color/border-control', 'border/strong'),
   s('semantic/color/focus', 'border/focus'),
   s('semantic/color/info-surface', 'surface/soft'),
+  s('semantic/color/action-subtle', 'brand/violet-light'),
+  s('semantic/color/subtle-surface', 'surface/lavender'),
+  s('semantic/color/subtle-border', 'border/default'),
 ];
 
 const m = (name: string, value: number, description?: string): MeasureToken => {
