@@ -1,4 +1,5 @@
 import { expect, fn } from 'storybook/test';
+import { comprobarFocoVisible, FOCO_BOTON } from '../../../../.storybook/foco-visible';
 import { iniciarLector } from '../../../../.storybook/lector-pantalla/lector';
 import preview from '../../../../.storybook/preview';
 import { Tarjeta, type TarjetaProps } from './Actividad';
@@ -108,6 +109,10 @@ export const RetomarHover = meta.story({
 export const RetomarFoco = meta.story({
   name: 'Retomar · Foco',
   parameters: { pseudo: { focusVisible: BOTON } },
+  play: async ({ canvas, userEvent, step }) => {
+    await userEvent.tab();
+    await comprobarFocoVisible({ control: canvas.getByRole('button', { name: `Retomar: ${TITULO}` }), indicador: FOCO_BOTON, step });
+  },
 });
 
 export const RetomarPresionado = meta.story({
