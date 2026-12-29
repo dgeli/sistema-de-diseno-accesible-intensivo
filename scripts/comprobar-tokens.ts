@@ -1,4 +1,5 @@
-// Comprueba que los estilos solo usan tokens: ni colores ni medidas escritos a mano.
+// Comprueba que los estilos solo usan tokens: ni colores ni medidas escritos a mano. En las componentes,
+// además, que se usa el rol (semantic/color/…) y no el color de la paleta al que apunta.
 // Uso: npm run lint:tokens            (todo el repositorio)
 //      node scripts/comprobar-tokens.ts <archivo…>   (solo esos archivos)
 //
@@ -290,6 +291,44 @@ export function revisarJsx(fuente: string, { mdx = false } = {}): Array<Parcial 
   });
 }
 
+/* ---------- Paleta en las componentes ---------- */
+
+/** Si cambia el color de un rol, tienen que cambiar todas las componentes: usan el rol, no la paleta. */
+const rolesDe = (base: string) => semanticColor.filter((r) => r.alias === base).map((r) => ref(r.name));
+
+/** Color de la paleta por su variable CSS (`brand-violet`) o por su nombre de Figma (`brand/violet`). */
+const PALETA = new Map(color.flatMap((c) => [[cssVar(c.name), c], [c.name, c]] as const));
+
+/** Los que ya dicen para qué son (`status/…`, o alias como `border/card`) no necesitan un rol. */
+const conFuncion = (c: (typeof color)[number]) => Boolean(c.alias) || c.name.startsWith('status/');
+
+/** Usos de la paleta. Los ejemplos de código de un MDX también cuentan: los agentes los copian. */
+function usosDePaleta(contenido: string) {
+  const texto = contenido.replace(/\/\*[\s\S]*?\*\//g, enBlanco).replace(/(^|[\s;{}])\/\/[^\n]*/g, enBlanco);
+  return [...texto.matchAll(/var\(\s*--([\w-]+)|cssVarRef\(\s*['"`]([^'"`]+)/g)].flatMap((m) => {
+    const token = PALETA.get(m[1] ?? m[2]);
+    return token ? [{ token, linea: lineaDe(texto, m.index) }] : [];
+  });
+}
+
+const esComponente = (rel: string) => rel.startsWith('src/componentes/');
+
+function revisarPaleta(contenido: string): Array<Parcial & { linea: number }> {
+  return usosDePaleta(contenido).flatMap(({ token, linea }) => {
+    const roles = rolesDe(token.name);
+    return roles.length ? [{ valor: ref(token.name), linea, mensaje: `es un color de la paleta que ya tiene rol: usa ${roles.join(' o ')}` }] : [];
+  });
+}
+
+/** Colores de la paleta sin rol que usan las componentes: no es un fallo, pero falta decidir su rol en Figma. */
+export function paletaSinRol(archivo: string, contenido: string): Array<{ token: string; archivo: string; linea: number }> {
+  const rel = relativa(archivo);
+  if (!esComponente(rel) || !seRevisa(rel)) return [];
+  return usosDePaleta(contenido)
+    .filter(({ token }) => !rolesDe(token.name).length && !conFuncion(token))
+    .map(({ token, linea }) => ({ token: token.name, archivo: rel, linea }));
+}
+
 /* ---------- Archivos ---------- */
 
 const relativa = (archivo: string) => path.relative(RAIZ, path.resolve(RAIZ, archivo)).split(path.sep).join('/');
@@ -307,6 +346,7 @@ export function revisarContenido(archivo: string, contenido: string): Hallazgo[]
   const rel = relativa(archivo);
   const ext = path.extname(rel);
   const parciales = ext === '.css' ? revisarCss(contenido) : revisarJsx(contenido, { mdx: ext === '.mdx' });
+  if (esComponente(rel)) parciales.push(...revisarPaleta(contenido));
   return parciales.map((h) => ({ archivo: rel, ...h })).sort((a, b) => a.linea - b.linea);
 }
 
@@ -341,6 +381,7 @@ export function formatear(hallazgos: Hallazgo[]): string {
 
 export const AYUDA =
   'Regla del sistema de diseño: solo tokens. Sustituye cada valor por su token (var(--…) de src/tokens/tokens.css). ' +
+  'En las componentes, si el color tiene un rol (semantic/color/…), usa el rol y no la paleta. ' +
   'Si no existe el token, no lo inventes ni dejes el valor: pregunta a la persona (el diseño está en Figma).';
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
@@ -349,8 +390,16 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const hallazgos = archivos.flatMap(revisarArchivo);
   if (hallazgos.length) {
     console.error(formatear(hallazgos));
-    console.error(`\n${hallazgos.length} valor(es) sin token. ${AYUDA}`);
+    console.error(`\n${hallazgos.length} valor(es) que corregir. ${AYUDA}`);
     process.exit(1);
   }
   console.log(`Tokens: ${archivos.length} archivo(s) revisados, ningún color ni medida escritos a mano.`);
+  const sinRol = new Map<string, string[]>();
+  for (const a of archivos)
+    for (const { token, archivo, linea } of paletaSinRol(a, readFileSync(path.resolve(RAIZ, a), 'utf8')))
+      sinRol.set(token, [...(sinRol.get(token) ?? []), `${path.basename(archivo)}:${linea}`]);
+  if (sinRol.size) {
+    console.log('\nAviso: estas componentes usan colores de la paleta que no tienen rol. No es un fallo; el rol se decide en Figma.');
+    for (const [token, usos] of sinRol) console.log(`  ${token}: ${usos.join(', ')}`);
+  }
 }

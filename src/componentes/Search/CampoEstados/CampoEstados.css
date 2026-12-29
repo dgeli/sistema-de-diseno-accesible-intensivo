@@ -9,7 +9,7 @@
   margin: 0;
 }
 
-/* Etiqueta visible siempre («Retomo / Label / Large» en text/primary). */
+/* Etiqueta visible siempre («Retomo / Label / Large» en semantic/color/body-text). */
 .retomo-search__etiqueta {
   display: block;
   margin-block-end: var(--space-15);
@@ -17,7 +17,7 @@
   font-weight: var(--retomo-label-large-font-weight);
   font-size: var(--retomo-label-large-font-size);
   line-height: var(--retomo-label-large-line-height);
-  color: var(--text-primary);
+  color: var(--semantic-color-body-text);
 }
 
 /* Campo y botón en fila; a 320 px el botón pasa debajo (1.4.10). */
@@ -36,10 +36,10 @@
   min-block-size: var(--size-field-min);
   margin: 0;
   padding: 0 var(--space-15);
-  border: var(--border-width-default) solid var(--border-strong);
+  border: var(--border-width-default) solid var(--semantic-color-border-control);
   border-radius: var(--radius-control);
-  background: var(--surface-white);
-  color: var(--text-secondary);
+  background: var(--semantic-color-surface);
+  color: var(--semantic-color-subtle-text);
   font-family: var(--retomo-body-font-family);
   font-weight: var(--retomo-body-font-weight);
   font-size: var(--retomo-body-font-size);
@@ -76,14 +76,14 @@
   cursor: not-allowed;
 }
 
-/* Instrucción permanente («Retomo / Body» en text/primary). */
+/* Instrucción permanente («Retomo / Body» en semantic/color/body-text). */
 .retomo-search__ayuda {
   margin: var(--space-9) 0 0;
   font-family: var(--retomo-body-font-family);
   font-weight: var(--retomo-body-font-weight);
   font-size: var(--retomo-body-font-size);
   line-height: var(--retomo-body-line-height);
-  color: var(--text-primary);
+  color: var(--semantic-color-body-text);
 }
 
 /* Región de estado: siempre en el DOM; vacía no ocupa sitio. */
@@ -93,7 +93,7 @@
   font-weight: var(--retomo-status-counter-font-weight);
   font-size: var(--retomo-status-counter-font-size);
   line-height: var(--retomo-status-counter-line-height);
-  color: var(--text-primary);
+  color: var(--semantic-color-body-text);
 }
 
 .retomo-search__estado:empty {

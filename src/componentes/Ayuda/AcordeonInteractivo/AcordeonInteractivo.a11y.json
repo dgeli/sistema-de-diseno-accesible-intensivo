@@ -146,7 +146,7 @@
     {
       "criterio": "1.4.3",
       "nombre": "Contraste mínimo",
-      "como": "Pregunta y respuesta en text/primary sobre blanco."
+      "como": "Pregunta y respuesta en semantic/color/body-text sobre blanco."
     },
     {
       "criterio": "1.4.10",
@@ -244,6 +244,6 @@
   "aprobado": {
     "por": "Daniela Geli",
     "fecha": "2026-12-13",
-    "notas": "Aprobado con las recomendaciones: foco como borde de 3 px en toda la tarjeta (descripción de Figma corregida); el botón es la fila de la pregunta y el panel va fuera; sin hover propio (descripción corregida); nivelEncabezado 2–6, 3 por defecto; API pregunta, respuesta, expandido + alCambiar, expandidoInicial, nivelEncabezado e id. Tokens nuevos en Figma y enlazados en 101:170: space/23, size/accordion-row-min y border/width-focus."
+    "notas": "Aprobado con las recomendaciones: foco como borde de 3 px en toda la tarjeta (descripción de Figma corregida); el botón es la fila de la pregunta y el panel va fuera; sin hover propio (descripción corregida); nivelEncabezado 2–6, 3 por defecto; API pregunta, respuesta, expandido + alCambiar, expandidoInicial, nivelEncabezado e id. Tokens nuevos en Figma y enlazados en 101:170: space/23, size/accordion-row-min y border/width-focus. El 2026-12-28 aprobó que los colores se nombren por su rol (semantic/color/…) y no por la paleta, en Figma y en código; los valores no cambian."
   }
 }
