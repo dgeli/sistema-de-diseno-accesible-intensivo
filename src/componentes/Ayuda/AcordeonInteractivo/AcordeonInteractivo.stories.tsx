@@ -1,4 +1,5 @@
 import { expect, fn } from 'storybook/test';
+import { comprobarFocoVisible, FOCO_BASE } from '../../../../.storybook/foco-visible';
 import { iniciarLector } from '../../../../.storybook/lector-pantalla/lector';
 import preview from '../../../../.storybook/preview';
 import { AcordeonInteractivo } from './AcordeonInteractivo';
@@ -8,6 +9,15 @@ import { AcordeonInteractivo } from './AcordeonInteractivo';
 // de pseudoestados, solo en el botón.
 
 const BOTON = '.retomo-acordeon__boton';
+
+// El foco se pinta en la tarjeta: su borde pasa a 3 px. El outline transparente del botón solo se ve
+// en el modo de contraste forzado, donde box-shadow no se pinta.
+const FOCO_TARJETA = {
+  borderColor: 'var(--semantic-color-focus)',
+  boxShadow: 'inset 0 0 0 calc(var(--border-width-focus) - var(--border-width-default)) var(--semantic-color-focus)',
+};
+const FOCO_CONTRASTE_FORZADO = { outline: 'var(--border-width-focus) solid transparent' };
+
 const PREGUNTA = '¿Cómo puedo continuar este paso?';
 const RESPUESTA = 'Consulta la información del paso y los materiales que necesitas. Si lo completaste, marca su casilla.';
 
@@ -79,8 +89,12 @@ export const Expandido = meta.story({
 export const ContraidoConFoco = meta.story({
   name: 'Contraído con foco',
   parameters: { pseudo: { focusVisible: BOTON } },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('button', { name: PREGUNTA })).toHaveAttribute('aria-expanded', 'false');
+  play: async ({ canvas, userEvent, step }) => {
+    const boton = canvas.getByRole('button', { name: PREGUNTA });
+    await expect(boton).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.tab();
+    await comprobarFocoVisible({ control: boton, donde: boton.closest('.retomo-acordeon')!, indicador: FOCO_TARJETA, step });
+    await comprobarFocoVisible({ control: boton, indicador: FOCO_CONTRASTE_FORZADO, step });
   },
 });
 
@@ -88,8 +102,12 @@ export const ExpandidoConFoco = meta.story({
   name: 'Expandido con foco',
   args: { expandidoInicial: true },
   parameters: { pseudo: { focusVisible: BOTON } },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('button', { name: PREGUNTA })).toHaveAttribute('aria-expanded', 'true');
+  play: async ({ canvas, userEvent, step }) => {
+    const boton = canvas.getByRole('button', { name: PREGUNTA });
+    await expect(boton).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.tab();
+    await comprobarFocoVisible({ control: boton, donde: boton.closest('.retomo-acordeon')!, indicador: FOCO_TARJETA, step });
+    await comprobarFocoVisible({ control: boton, indicador: FOCO_CONTRASTE_FORZADO, step });
   },
 });
 
@@ -144,7 +162,7 @@ export const RespuestaConEnlace = meta.story({
       </p>
     ),
   },
-  play: async ({ canvas, userEvent }) => {
+  play: async ({ canvas, userEvent, step }) => {
     const boton = canvas.getByRole('button', { name: '¿Dónde están los materiales?' });
     // Contraído: el enlace del panel no recibe el foco.
     await userEvent.tab();
@@ -155,7 +173,7 @@ export const RespuestaConEnlace = meta.story({
 
     await userEvent.click(boton);
     await userEvent.tab();
-    await expect(canvas.getByRole('link', { name: 'Ver los materiales' })).toHaveFocus();
+    await comprobarFocoVisible({ control: canvas.getByRole('link', { name: 'Ver los materiales' }), indicador: FOCO_BASE, step });
   },
 });
 

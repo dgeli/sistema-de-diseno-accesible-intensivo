@@ -26,6 +26,9 @@ export const TECLAS = {
   Clic: [/userEvent\.click\(/],
 };
 
+/** La comprobación de .storybook/foco-visible.ts. */
+const COMPRUEBA_FOCO = /\bcomprobarFocoVisible\(/;
+
 const MDX_ENCABEZADOS = ['## Cuándo usarlo', '## Variantes', '## Accesibilidad', '### Teclado', '### Pruebas manuales pendientes'];
 const MDX_BLOQUES = ['<Meta of=', '<TablaTeclado', '<PruebasManuales'];
 const FECHA = /^\d{4}-\d{2}-\d{2}$/;
@@ -161,6 +164,13 @@ export function auditar(carpeta, { fase } = {}) {
       else if (!/\bplay\s*:/.test(bloque)) errores.push(`teclado «${t.tecla}»: la historia ${t.historia} no tiene play`);
       else if (!(TECLAS[t.tecla] ?? []).some((re) => re.test(bloque))) errores.push(`teclado «${t.tecla}»: la play de ${t.historia} no pulsa esa tecla`);
     }
+    // Que el control tenga el foco no dice si se ve (2.4.7): cada historia de foco mira el indicador.
+    for (const [, h] of historias.matchAll(/^export const (\w+)/gm)) {
+      const bloque = bloqueHistoria(historias, h);
+      if (/\bfocusVisible\s*:/.test(bloque) && !(COMPRUEBA_FOCO.test(bloque) && TECLAS.Tab.some((re) => re.test(bloque))))
+        errores.push(`foco visible: la play de ${h} no llega con Tab y comprueba el indicador con comprobarFocoVisible`);
+    }
+    if (contrato.teclado?.length && !COMPRUEBA_FOCO.test(historias)) errores.push('foco visible: ninguna historia comprueba el indicador con comprobarFocoVisible');
     if (/a11y\s*:\s*\{[^}]*test\s*:\s*['"](todo|off)['"]/.test(historias)) errores.push('una historia baja axe a todo/off: necesita el visto bueno y una entrada en noAplica');
     if (/tags:\s*\[[^\]]*['"]autodocs['"]/.test(historias)) errores.push("las historias no llevan 'autodocs': la documentación es el MDX");
     if (/\bargs:\s*\{\s*\.\.\./.test(historias))

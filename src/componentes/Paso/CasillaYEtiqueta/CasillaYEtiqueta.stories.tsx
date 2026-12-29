@@ -1,4 +1,5 @@
 import { expect, fn } from 'storybook/test';
+import { comprobarFocoVisible } from '../../../../.storybook/foco-visible';
 import { iniciarLector } from '../../../../.storybook/lector-pantalla/lector';
 import preview from '../../../../.storybook/preview';
 import { CasillaYEtiqueta } from './CasillaYEtiqueta';
@@ -10,6 +11,14 @@ import { CasillaYEtiqueta } from './CasillaYEtiqueta';
 // Los pseudoestados se fuerzan solo en la casilla: con `true` se aplicarían a todo
 // (también al foco global de index.css en la lista).
 const CASILLA = '.retomo-casilla-y-etiqueta__casilla';
+
+// Doble anillo: borde blanco junto a la casilla y anillo exterior. El outline transparente solo se ve
+// en el modo de contraste forzado, donde box-shadow no se pinta.
+const FOCO = {
+  border: 'var(--border-width-strong) solid var(--semantic-color-surface)',
+  boxShadow: '0 0 0 var(--focus-ring-width) var(--semantic-color-focus)',
+  outline: 'var(--border-width-strong) solid transparent',
+};
 
 const meta = preview.meta({
   component: CasillaYEtiqueta,
@@ -61,8 +70,11 @@ export const MarcadoConFoco = meta.story({
   name: 'Marcado con foco',
   args: { marcadoInicial: true },
   parameters: { pseudo: { focusVisible: CASILLA } },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('checkbox', { name: 'Preparar el cuaderno' })).toBeChecked();
+  play: async ({ canvas, userEvent, step }) => {
+    const casilla = canvas.getByRole('checkbox', { name: 'Preparar el cuaderno' });
+    await expect(casilla).toBeChecked();
+    await userEvent.tab();
+    await comprobarFocoVisible({ control: casilla, indicador: FOCO, step });
   },
 });
 
@@ -70,8 +82,11 @@ export const SinMarcarConFoco = meta.story({
   name: 'Sin marcar con foco',
   args: { numero: '3.', texto: 'Encontrar la carpeta con las hojas' },
   parameters: { pseudo: { focusVisible: CASILLA } },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('checkbox', { name: 'Encontrar la carpeta con las hojas' })).not.toBeChecked();
+  play: async ({ canvas, userEvent, step }) => {
+    const casilla = canvas.getByRole('checkbox', { name: 'Encontrar la carpeta con las hojas' });
+    await expect(casilla).not.toBeChecked();
+    await userEvent.tab();
+    await comprobarFocoVisible({ control: casilla, indicador: FOCO, step });
   },
 });
 

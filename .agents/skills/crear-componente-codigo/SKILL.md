@@ -76,6 +76,7 @@ Sigue [patron-apg.md](references/patron-apg.md):
 Sigue [historias.md](references/historias.md) y las reglas de `/write-stories` (CSF Factories, `play` con `canvas`):
 - **Una historia por variante de Figma**, con `name` igual al valor de `Estado` (o de la propiedad que la defina). Los estados de interacción se fuerzan con `parameters.pseudo`.
 - **Una prueba por cada fila de `teclado`** del contrato, en la historia que diga `historia`, con la tecla de verdad (`userEvent.tab()`, `userEvent.keyboard(' ')`…), comprobando el resultado y el foco.
+- **Una prueba de que el foco se ve en cada historia de foco**: llega con `userEvent.tab()` y compara el borde, la sombra o el contorno con los tokens, con `comprobarFocoVisible` ([historias.md](references/historias.md#que-el-foco-se-ve)). `toHaveFocus()` no basta: sigue en verde aunque el indicador desaparezca. `auditar` lo comprueba.
 - Pruebas de semántica: nombre accesible (`getByRole(rol, { name })`), estado (`toBeChecked`, `toHaveAttribute('aria-expanded', …)`), y que lo que no forma parte del nombre no está en él.
 - Una historia con texto largo y una en una pantalla estrecha (reflujo).
 
@@ -109,6 +110,7 @@ Automática (`auditar` → `ok: true`):
 - [ ] El contrato enlaza un patrón APG (o justifica que no hay) y dice cuándo se consultó.
 - [ ] Cada variante de Figma tiene una historia con el mismo nombre.
 - [ ] Cada tecla del contrato se prueba en su historia con la tecla real.
+- [ ] Cada historia de foco llega con Tab y comprueba que el indicador se ve.
 - [ ] Cada `role` y `aria-*` del `.tsx` está justificado en el contrato.
 - [ ] El CSS no tiene valores en crudo.
 - [ ] El MDX tiene los apartados obligatorios y enlaza la APG y Figma.

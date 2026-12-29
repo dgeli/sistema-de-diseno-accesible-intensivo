@@ -47,6 +47,9 @@ const contratoValido = () => ({
   aprobado: { por: 'Persona', fecha: '2026-12-13' } as null | { por: string; fecha: string },
 });
 
+const HISTORIA_FOCO =
+  "export const Foco = meta.story({\n  name: 'Foco',\n  parameters: { pseudo: { focusVisible: '.retomo-boton' } },\n  play: async ({ userEvent }) => {\n    await userEvent.tab();\n    await comprobarFocoVisible({ control, indicador, step });\n  },\n});\n";
+
 function componente(contrato: object, extra: Record<string, string> = {}) {
   const dir = path.join(mkdtempSync(path.join(tmpdir(), 'auditar-')), 'Boton');
   mkdirSync(dir);
@@ -55,7 +58,7 @@ function componente(contrato: object, extra: Record<string, string> = {}) {
     'Boton.tsx': "import './Boton.css';\nexport const Boton = () => <button aria-pressed=\"false\">Hola</button>;\n",
     'Boton.css': '.retomo-boton { padding: var(--space-12); border: 0; inline-size: 100%; }\n',
     'Boton.stories.tsx':
-      "export const Normal = meta.story({\n  name: 'Normal',\n  play: async ({ userEvent }) => {\n    await userEvent.keyboard('{Enter}');\n  },\n});\n",
+      "export const Normal = meta.story({\n  name: 'Normal',\n  play: async ({ userEvent }) => {\n    await userEvent.keyboard('{Enter}');\n  },\n});\n" + HISTORIA_FOCO,
     'Boton.mdx':
       '<Meta of={H} />\n<Banner title="Prueba / Botón" />\n## Cuándo usarlo\n## Variantes\n## Accesibilidad\n### Teclado\n<TablaTeclado />\n### Pruebas manuales pendientes\n<PruebasManuales />\n',
     ...extra,
@@ -119,6 +122,19 @@ describe('skill crear-componente-codigo', () => {
     const r = auditar(componente(c, { 'Boton.stories.tsx': "export const Normal = meta.story({ name: 'Normal', play: async () => {} });\n" }));
     expect(r.errores).toContain("la variante de Figma «Deshabilitado» no tiene historia con name: 'Deshabilitado'");
     expect(r.errores).toContain('teclado «Enter»: la play de Normal no pulsa esa tecla');
+  });
+
+  it('falla si una historia de foco no comprueba que el indicador se ve', () => {
+    const normal = "export const Normal = meta.story({\n  name: 'Normal',\n  play: async ({ userEvent }) => {\n    await userEvent.keyboard('{Enter}');\n  },\n});\n";
+    const error = 'foco visible: la play de Foco no llega con Tab y comprueba el indicador con comprobarFocoVisible';
+    const con = (historias: string) => auditar(componente(contratoValido(), { 'Boton.stories.tsx': historias })).errores;
+
+    const soloFoco = HISTORIA_FOCO.replace('comprobarFocoVisible({ control, indicador, step })', 'expect(boton).toHaveFocus()');
+    expect(con(normal + soloFoco)).toContain(error);
+    const sinTab = HISTORIA_FOCO.replace('userEvent.tab()', 'userEvent.click(boton)');
+    expect(con(normal + sinTab)).toEqual([error]);
+    expect(con(normal)).toEqual(['foco visible: ninguna historia comprueba el indicador con comprobarFocoVisible']);
+    expect(con(normal + HISTORIA_FOCO)).toEqual([]);
   });
 
   it('falla si el tsx usa ARIA que no está en el contrato', () => {

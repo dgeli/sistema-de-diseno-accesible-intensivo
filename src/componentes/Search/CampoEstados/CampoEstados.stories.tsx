@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { expect, fn } from 'storybook/test';
+import { comprobarFocoVisible, FOCO_BOTON } from '../../../../.storybook/foco-visible';
 import { iniciarLector } from '../../../../.storybook/lector-pantalla/lector';
 import preview from '../../../../.storybook/preview';
 import { Boton } from '../../Boton/RetomoSistema/RetomoSistema';
@@ -16,16 +17,12 @@ const ETIQUETA = 'Busca una actividad';
 // :focus-visible (ver .storybook/lector-pantalla/lector.ts). Que la prueba no dependa de eso.
 const ventanaActiva = () => document.hasFocus();
 
-type Paso = (nombre: string, hacer: () => Promise<void>) => Promise<void> | void;
-
-/**
- * El foco se ve. Con la ventana inactiva no se puede comprobar: en Storybook queda un paso que lo dice;
- * en la CLI y la CI (modo «test») la prueba falla, para que no pase sin haberse hecho.
- */
-async function comprobarFocoVisible(elemento: Element, step: Paso) {
-  if (ventanaActiva() || import.meta.env.MODE === 'test') await expect(elemento.matches(':focus-visible')).toBe(true);
-  else await step('Foco visible SIN COMPROBAR: la ventana no está activa. Haz clic en la historia y repítela.', async () => {});
-}
+// Borde de 3 px. El outline transparente solo se ve en el modo de contraste forzado, donde box-shadow no se pinta.
+const FOCO_CAMPO = {
+  borderColor: 'var(--semantic-color-focus)',
+  boxShadow: 'inset 0 0 0 calc(var(--border-width-focus) - var(--border-width-default)) var(--semantic-color-focus)',
+  outline: 'var(--border-width-strong) solid transparent',
+};
 
 /** Avisa del foco como haría el navegador con la ventana activa: sin ello, lo escrito no llega al campo. */
 function avisarDelFoco(elemento: Element) {
@@ -55,14 +52,11 @@ export const Normal = meta.story({
 
     // Orden: campo, botón; y de vuelta. El foco se ve en los dos recorridos.
     await userEvent.tab();
-    await expect(campo).toHaveFocus();
-    await comprobarFocoVisible(campo, step);
+    await comprobarFocoVisible({ control: campo, indicador: FOCO_CAMPO, step });
     await userEvent.tab();
-    await expect(boton).toHaveFocus();
-    await comprobarFocoVisible(boton, step);
+    await comprobarFocoVisible({ control: boton, indicador: FOCO_BOTON, step });
     await userEvent.tab({ shift: true });
-    await expect(campo).toHaveFocus();
-    await comprobarFocoVisible(campo, step);
+    await comprobarFocoVisible({ control: campo, indicador: FOCO_CAMPO, step });
 
     // Campo vacío: búsqueda sin criterio.
     await userEvent.keyboard('{Enter}');
@@ -79,9 +73,9 @@ export const Foco = meta.story({
   name: 'Foco',
   parameters: { pseudo: { focusVisible: CAMPO } },
   // Foco real: el navegador muestra el cursor de inserción, como en la variante de Figma.
-  play: async ({ canvas, userEvent }) => {
+  play: async ({ canvas, userEvent, step }) => {
     await userEvent.tab();
-    await expect(canvas.getByRole('searchbox', { name: ETIQUETA })).toHaveFocus();
+    await comprobarFocoVisible({ control: canvas.getByRole('searchbox', { name: ETIQUETA }), indicador: FOCO_CAMPO, step });
   },
 });
 
