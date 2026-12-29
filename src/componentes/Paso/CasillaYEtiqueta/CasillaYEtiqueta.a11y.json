@@ -131,7 +131,7 @@
     {
       "criterio": "1.4.3",
       "nombre": "Contraste mínimo",
-      "como": "Etiqueta con text/primary y número con text/secondary sobre blanco."
+      "como": "Etiqueta con semantic/color/body-text y número con semantic/color/subtle-text sobre blanco."
     },
     {
       "criterio": "1.4.10",
@@ -141,7 +141,7 @@
     {
       "criterio": "1.4.11",
       "nombre": "Contraste sin texto",
-      "como": "Borde de la casilla (brand/violet) y anillo de foco (semantic/color/focus) a 3:1 o más sobre blanco."
+      "como": "Borde de la casilla (semantic/color/action-default) y anillo de foco (semantic/color/focus) a 3:1 o más sobre blanco."
     },
     {
       "criterio": "1.4.12",
@@ -224,6 +224,6 @@
   "aprobado": {
     "por": "Daniela Geli",
     "fecha": "2026-12-13",
-    "notas": "Aprobado con las recomendaciones: foco 2 + 5 px (descripción de Figma corregida); casilla 24 × 24 con la etiqueta como área activable; la componente es el <li> y la pantalla pone el <ol>; marcado y deshabilitado independientes; API numero, texto, marcado, marcadoInicial, deshabilitado + id, name y onChange. Tokens nuevos creados en Figma y enlazados en 101:134: space/3, space/5, space/11, size/step-number, size/step-row-min, border/width-default, border/width-strong y focus/ring-width."
+    "notas": "Aprobado con las recomendaciones: foco 2 + 5 px (descripción de Figma corregida); casilla 24 × 24 con la etiqueta como área activable; la componente es el <li> y la pantalla pone el <ol>; marcado y deshabilitado independientes; API numero, texto, marcado, marcadoInicial, deshabilitado + id, name y onChange. Tokens nuevos creados en Figma y enlazados en 101:134: space/3, space/5, space/11, size/step-number, size/step-row-min, border/width-default, border/width-strong y focus/ring-width. El 2026-12-28 aprobó que los colores se nombren por su rol (semantic/color/…) y no por la paleta, en Figma y en código; los valores no cambian."
   }
 }

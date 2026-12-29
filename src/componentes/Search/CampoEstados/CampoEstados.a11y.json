@@ -174,7 +174,7 @@
     {
       "criterio": "1.4.3",
       "nombre": "Contraste mínimo",
-      "como": "Etiqueta y ayuda en text/primary, valor en text/secondary sobre blanco y lavanda."
+      "como": "Etiqueta y ayuda en semantic/color/body-text, valor en semantic/color/subtle-text sobre blanco y lavanda."
     },
     {
       "criterio": "1.4.10",
@@ -184,7 +184,7 @@
     {
       "criterio": "1.4.11",
       "nombre": "Contraste sin texto",
-      "como": "Borde del campo en border/strong y foco en semantic/color/focus a 3:1 o más."
+      "como": "Borde del campo en semantic/color/border-control y foco en semantic/color/focus a 3:1 o más."
     },
     {
       "criterio": "1.4.12",
@@ -289,6 +289,6 @@
   "aprobado": {
     "por": "Daniela Geli",
     "fecha": "2026-12-13",
-    "notas": "Aprobado con las recomendaciones: componente Search en Search/CampoEstados (patrón completo de la ficha 03); foco de 3 px (border/width-focus) en semantic/color/focus, enlazado en Figma sin la sombra; sin placeholder; «Con texto» con borde de 2 px; API etiqueta, ayuda, textoBoton, nombreRegion, contenidoInicial, onBuscar, mensajeResultados, deshabilitado, id y ref al campo. Tokens nuevos en Figma: space/15, size/field-min y border/width-focus-control; la ayuda de la pantalla usa Retomo / Body en text/primary. El 2026-12-28 aprobó completar el teclado según la ficha 03 actualizada: Enter y Espacio en «Buscar» y foco visible también con Shift+Tab. El mismo día, tras la auditoría independiente, aprobó añadir 1.4.1 y 2.5.3, tres pruebas manuales y dejar la «×» de borrar del navegador, y mantener role=\"search\". También el 2026-12-28 pidió que el mensaje de resultados incluya lo buscado, en Figma y en código, y aprobó añadir al teclado Enter en «Mostrar todas las actividades»."
+    "notas": "Aprobado con las recomendaciones: componente Search en Search/CampoEstados (patrón completo de la ficha 03); foco de 3 px (border/width-focus) en semantic/color/focus, enlazado en Figma sin la sombra; sin placeholder; «Con texto» con borde de 2 px; API etiqueta, ayuda, textoBoton, nombreRegion, contenidoInicial, onBuscar, mensajeResultados, deshabilitado, id y ref al campo. Tokens nuevos en Figma: space/15, size/field-min y border/width-focus-control; la ayuda de la pantalla usa Retomo / Body en text/primary. El 2026-12-28 aprobó completar el teclado según la ficha 03 actualizada: Enter y Espacio en «Buscar» y foco visible también con Shift+Tab. El mismo día, tras la auditoría independiente, aprobó añadir 1.4.1 y 2.5.3, tres pruebas manuales y dejar la «×» de borrar del navegador, y mantener role=\"search\". También el 2026-12-28 pidió que el mensaje de resultados incluya lo buscado, en Figma y en código, y aprobó añadir al teclado Enter en «Mostrar todas las actividades». El 2026-12-28 aprobó que los colores se nombren por su rol (semantic/color/…) y no por la paleta, en Figma y en código; los valores no cambian."
   }
 }
