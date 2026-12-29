@@ -10,7 +10,7 @@
   padding: var(--space-20) var(--space-22) var(--space-20) var(--space-18);
   border: var(--border-width-default) solid var(--border-card);
   border-radius: var(--radius-activity-card);
-  background: var(--surface-white);
+  background: var(--semantic-color-surface);
 }
 
 .retomo-tarjeta__ilustracion {
@@ -28,7 +28,7 @@
   font-weight: var(--retomo-heading-compact-font-weight);
   font-size: var(--retomo-heading-compact-font-size);
   line-height: var(--retomo-heading-compact-line-height);
-  color: var(--text-primary);
+  color: var(--semantic-color-body-text);
   overflow-wrap: anywhere;
 }
 
@@ -38,7 +38,7 @@
   font-weight: var(--retomo-label-font-weight);
   font-size: var(--retomo-label-font-size);
   line-height: var(--retomo-label-line-height);
-  color: var(--text-secondary);
+  color: var(--semantic-color-subtle-text);
   overflow-wrap: anywhere;
 }
 

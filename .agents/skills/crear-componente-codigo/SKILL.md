@@ -65,7 +65,7 @@ Sigue [patron-apg.md](references/patron-apg.md):
 
 ### 4. Implementar la componente
 - Elemento nativo del contrato, en una componente React con props tipadas ([nombres.md](references/nombres.md)).
-- CSS en `<Nombre>.css`, importado desde el `.tsx`. Solo `var(--…)`. Los estados visuales van con pseudoclases reales (`:hover`, `:focus-visible`, `:active`, `:checked`, `:disabled`), **nunca con props de estado visual**. Así el addon de pseudoestados puede forzarlos en las historias.
+- CSS en `<Nombre>.css`, importado desde el `.tsx`. Solo `var(--…)`. Los colores van por su rol (`--semantic-color-…`) siempre que lo haya, aunque la capa de Figma esté enlazada a la paleta: `npm run lint:tokens` lo comprueba. Si no hay rol, usa el color de la paleta y díselo a la persona. Los estados visuales van con pseudoclases reales (`:hover`, `:focus-visible`, `:active`, `:checked`, `:disabled`), **nunca con props de estado visual**. Así el addon de pseudoestados puede forzarlos en las historias.
 - El foco visible tiene que coincidir con Figma, tener contraste de 3:1 y no quedar recortado (`overflow`).
 - Objetivo de al menos 24 × 24 CSS px (2.5.8), o la excepción anotada en el contrato. Se recomienda 44 × 44 (`size/target-min`, 2.5.5) para los controles principales y táctiles: si la componente no llega, no es un error, pero el contrato dice por qué.
 - Los textos largos ocupan varias líneas: nada de alturas fijas ni `white-space: nowrap` en textos.

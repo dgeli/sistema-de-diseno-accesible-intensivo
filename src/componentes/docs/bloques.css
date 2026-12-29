@@ -8,7 +8,7 @@
   padding: var(--space-16);
   border: thin solid var(--border-default);
   border-radius: var(--radius-card);
-  background: var(--surface-soft);
+  background: var(--semantic-color-info-surface);
 }
 
 .cd-origen dt {

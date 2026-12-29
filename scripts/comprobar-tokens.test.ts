@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { archivosDelRepositorio, revisarArchivo, revisarContenido, seRevisa } from './comprobar-tokens.ts';
+import { archivosDelRepositorio, paletaSinRol, revisarArchivo, revisarContenido, seRevisa } from './comprobar-tokens.ts';
 
 const css = (texto: string) => revisarContenido('src/x.css', texto).map((h) => h.valor);
 const tsx = (texto: string) => revisarContenido('src/x.tsx', texto).map((h) => h.valor);
@@ -65,6 +65,27 @@ describe('comprobar-tokens: solo tokens, ni colores ni medidas a mano', () => {
     expect(tsx(`const id = '#main'; const ok = 'var(--brand-violet)';`)).toEqual([]);
     const mdx = revisarContenido('src/x.mdx', 'El violeta #482078.\n\n<div style="padding: 8px">x</div>\n\n```css\n.a{color:#fff}\n```\n');
     expect(mdx.map((h) => [h.linea, h.valor])).toEqual([[3, '8px']]);
+  });
+
+  it('en las componentes no deja usar la paleta si el color tiene rol', () => {
+    const css = '.a { color: var(--text-primary); }\n/* var(--brand-violet) */\n.b { border: var(--border-width-default) solid var( --brand-violet ); }';
+    const hallazgos = revisarContenido('src/componentes/X/X.css', css);
+    expect(hallazgos.map((h) => [h.linea, h.valor])).toEqual([[1, 'var(--text-primary)'], [3, 'var(--brand-violet)']]);
+    expect(hallazgos[1].mensaje).toContain('usa var(--semantic-color-action-default)');
+
+    const enTsx = "const A = { boxShadow: '0 0 0 var(--space-4) var(--border-focus)' }; // var(--brand-violet)\nconst B = cssVarRef('surface/white');";
+    expect(revisarContenido('src/componentes/X/X.tsx', enTsx).map((h) => h.linea)).toEqual([1, 2]);
+    expect(revisarContenido('src/componentes/X/X.mdx', '```css\n.a { color: var(--brand-violet); }\n```').map((h) => h.linea)).toEqual([2]);
+
+    // Con el rol, sin rol todavía, o fuera de las componentes (la documentación de la paleta), pasa.
+    expect(revisarContenido('src/componentes/X/X.css', '.a { color: var(--semantic-color-body-text); background: var(--surface-lavender); }')).toEqual([]);
+    expect(revisarContenido('src/foundations/foundations.css', '.a { background: var(--brand-violet); }')).toEqual([]);
+  });
+
+  it('avisa de la paleta sin rol, salvo si el nombre ya dice para qué es', () => {
+    const css = '.a { background: var(--surface-lavender); border-color: var(--border-card); color: var(--status-none-text); }';
+    expect(paletaSinRol('src/componentes/X/X.css', css)).toEqual([{ token: 'surface/lavender', archivo: 'src/componentes/X/X.css', linea: 1 }]);
+    expect(paletaSinRol('src/foundations/foundations.css', css)).toEqual([]);
   });
 
   it('solo vigila los estilos del proyecto, no la fuente de los tokens', () => {

@@ -3,7 +3,7 @@
 /* Tarjeta: ancho fluido y sin alturas fijas; crece con el texto (1.4.10, 1.4.12). */
 .retomo-acordeon {
   padding: var(--space-16) var(--space-12) var(--space-23);
-  background: var(--surface-white);
+  background: var(--semantic-color-surface);
   border: var(--border-width-default) solid var(--border-accordion);
   border-radius: var(--radius-control);
 }
@@ -36,7 +36,7 @@
   border: 0;
   background: none;
   text-align: start;
-  color: var(--text-primary);
+  color: var(--semantic-color-body-text);
   font-family: var(--retomo-accordion-question-font-family);
   font-weight: var(--retomo-accordion-question-font-weight);
   font-size: var(--retomo-accordion-question-font-size);
@@ -64,7 +64,7 @@
   font-weight: var(--retomo-icon-disclosure-font-weight);
   font-size: var(--retomo-icon-disclosure-font-size);
   line-height: var(--retomo-icon-disclosure-line-height);
-  color: var(--brand-violet-hover);
+  color: var(--semantic-color-action-hover);
 }
 
 /* Panel: sin display propio, para que hidden lo oculte de la vista, del árbol

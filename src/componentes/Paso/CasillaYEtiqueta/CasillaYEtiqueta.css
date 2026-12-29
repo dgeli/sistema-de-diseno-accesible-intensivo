@@ -11,13 +11,13 @@
   font-weight: var(--retomo-label-font-weight);
   font-size: var(--retomo-label-font-size);
   line-height: var(--retomo-label-line-height);
-  color: var(--text-primary);
+  color: var(--semantic-color-body-text);
 }
 
 .retomo-casilla-y-etiqueta__numero {
   flex: none;
   inline-size: var(--size-step-number);
-  color: var(--text-secondary);
+  color: var(--semantic-color-subtle-text);
 }
 
 /* Casilla de 24 × 24 (2.5.8). La marca va encima y no recibe el puntero. */
@@ -34,8 +34,8 @@
   margin: 0;
   inline-size: 100%;
   block-size: 100%;
-  background: var(--surface-white);
-  border: var(--border-width-default) solid var(--brand-violet);
+  background: var(--semantic-color-surface);
+  border: var(--border-width-default) solid var(--semantic-color-action-default);
   border-radius: var(--radius-checkbox);
   cursor: pointer;
 }
@@ -78,7 +78,7 @@
   font-weight: var(--retomo-icon-check-font-weight);
   font-size: var(--retomo-icon-check-font-size);
   line-height: var(--retomo-icon-check-line-height);
-  color: var(--brand-violet);
+  color: var(--semantic-color-action-default);
 }
 
 .retomo-casilla-y-etiqueta__casilla:checked + .retomo-casilla-y-etiqueta__marca {

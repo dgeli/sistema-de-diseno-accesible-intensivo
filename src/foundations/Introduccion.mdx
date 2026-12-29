@@ -63,13 +63,13 @@ La colección «Retomo / Prototipo dinámico» no forma parte del sistema: Figma
 **Solo se usan tokens**: nada de colores en hexadecimal, píxeles ni tamaños de letra escritos a mano.
 
 - **Mismos nombres que en Figma.** En TypeScript, el nombre es exacto (`brand/violet`). En CSS se cambian `/` y espacios por `-` y se pasa a minúsculas (`--brand-violet`).
-- **Roles antes que colores base.** Si existe un rol para la función (`semantic/color/action-default`), se usa el rol.
+- **Roles antes que colores base.** Si existe un rol para la función (`semantic/color/action-default`), se usa el rol. En las componentes se comprueba solo.
 - **Estilos de texto completos.** Cada estilo da cuatro variables: `-font-family`, `-font-weight`, `-font-size` y `-line-height`.
 
 ```css
 .boton-primario {
   background: var(--semantic-color-action-default);
-  color: var(--surface-white);
+  color: var(--semantic-color-surface);
   min-height: var(--size-control-md);
   padding: var(--space-12) var(--space-20);
   border-radius: var(--radius-control);
