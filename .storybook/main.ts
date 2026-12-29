@@ -19,6 +19,18 @@ export default defineMain({
     "storybook-addon-pseudo-states"
   ],
   "framework": "@storybook/react-vite",
+  // Storybook se abre en la primera página del menú: la introducción.
+  storySorts: [
+    {
+      order: [
+        'Fundamentos',
+        ['Introducción', 'Color', 'Tipografía', 'Medidas'],
+        'componentes',
+        ['*', 'docs'],
+        '*',
+      ],
+    },
+  ],
   features: { componentsManifest: true },
   // Pestaña «Lector de pantalla»: el lector virtual usa la misma copia de user-event que las
   // historias (ver lector-pantalla/user-event.ts). El lector no se preempaqueta: si Vite lo
