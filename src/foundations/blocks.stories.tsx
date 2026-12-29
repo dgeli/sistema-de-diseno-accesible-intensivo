@@ -44,7 +44,7 @@ export const PaletaEstados = meta.story({
 export const Roles = meta.story({
   render: () => <RoleTable />,
   play: async ({ canvas }) => {
-    await expect(canvas.getAllByRole('row')).toHaveLength(9);
+    await expect(canvas.getAllByRole('row')).toHaveLength(12);
     await expect(canvas.getByRole('rowheader', { name: /^semantic\/color\/focus/ })).toBeVisible();
   },
 });

@@ -159,6 +159,9 @@ const ROLE_USE: Record<string, string> = {
   'semantic/color/border-control': 'Borde de controles interactivos (campos, casillas, filtros).',
   'semantic/color/focus': 'Indicador de foco visible del teclado.',
   'semantic/color/info-surface': 'Fondo de bloques informativos y de ayuda.',
+  'semantic/color/action-subtle': 'Fondo suave de los botones: secundario al pasar el puntero y primario deshabilitado.',
+  'semantic/color/subtle-surface': 'Fondo suave de los controles al pasar el puntero, al presionar o deshabilitados.',
+  'semantic/color/subtle-border': 'Borde suave: controles deshabilitados y contenedores.',
 };
 
 export function RoleTable() {

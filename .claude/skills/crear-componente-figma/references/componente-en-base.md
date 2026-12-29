@@ -18,7 +18,7 @@ Estados habituales, en este orden: Normal, Hover, Foco, Presionado, Deshabilitad
 
 ## Tokens
 
-- Rellenos y bordes con `semantic/color/*` cuando exista el rol (`action-default`, `action-hover`, `body-text`, `subtle-text`, `surface`, `border-control`, `focus`, `info-surface`); si no, la variable base de la paleta (`border/…`, `status/…`, `surface/…`).
+- Rellenos y bordes con `semantic/color/*` cuando exista el rol (`action-default`, `action-hover`, `body-text`, `subtle-text`, `surface`, `border-control`, `focus`, `info-surface`, `action-subtle`, `subtle-surface`, `subtle-border`); si no, la variable base de la paleta (`border/…`, `status/…`, `surface/…`).
 - Radios con `radius/*`, espacios y padding con `space/*`, alto de controles con `size/control-md` y objetivo mínimo con `size/target-min`.
 - Textos con estilos `Retomo / …`.
 - El foco usa `semantic/color/focus` (`border/focus`) y no debe quedar recortado: deja margen o usa un trazo exterior.

@@ -53,25 +53,25 @@
 }
 
 .retomo-boton--secundario:hover {
-  background: var(--brand-violet-light);
+  background: var(--semantic-color-action-subtle);
 }
 
 .retomo-boton--secundario:active {
-  background: var(--surface-lavender);
+  background: var(--semantic-color-subtle-surface);
   border-color: var(--semantic-color-focus);
 }
 
 /* «Deshabilitado» */
 .retomo-boton:disabled {
-  border-color: var(--border-default);
+  border-color: var(--semantic-color-subtle-border);
   color: var(--semantic-color-subtle-text);
   cursor: not-allowed;
 }
 
 .retomo-boton--primario:disabled {
-  background: var(--brand-violet-light);
+  background: var(--semantic-color-action-subtle);
 }
 
 .retomo-boton--secundario:disabled {
-  background: var(--surface-lavender);
+  background: var(--semantic-color-subtle-surface);
 }

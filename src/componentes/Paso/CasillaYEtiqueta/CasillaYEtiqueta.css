@@ -42,7 +42,7 @@
 
 /* Hover: fondo lavanda y borde fuerte («… con hover»). */
 .retomo-casilla-y-etiqueta__casilla:hover:not(:disabled) {
-  background: var(--surface-lavender);
+  background: var(--semantic-color-subtle-surface);
   border-width: var(--border-width-strong);
   border-color: var(--semantic-color-border-control);
 }
@@ -60,8 +60,8 @@
 
 /* «Sin marcar · deshabilitado». */
 .retomo-casilla-y-etiqueta__casilla:disabled {
-  background: var(--surface-lavender);
-  border-color: var(--border-default);
+  background: var(--semantic-color-subtle-surface);
+  border-color: var(--semantic-color-subtle-border);
   cursor: default;
 }
 
